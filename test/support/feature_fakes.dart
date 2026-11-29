@@ -92,7 +92,26 @@ class FakeEditRepository extends Fake implements ContentEditRepository {
   }
 }
 
-class FakeChatExtrasRepository extends Fake implements ChatExtrasRepository, PostLinkRepository {
+class FakeChatExtrasRepository extends Fake implements ChatExtrasRepository, PostLinkRepository, ProfileLinkRepository {
+  ProfileLink? profileLinkAnswer;
+  final resolvedProfiles = <String, String>{};
+  final profileLinkRequests = <String?>[];
+  final profileResolveRequests = <String>[];
+
+  @override
+  Future<ProfileLink> profileLink(String? userId) async {
+    profileLinkRequests.add(userId);
+    final failure = linkError;
+    if (failure != null) throw failure;
+    return profileLinkAnswer ?? ProfileLink(handle: 'alice', url: Uri.parse('https://share.olt.test/u/alice'));
+  }
+
+  @override
+  Future<String?> resolveProfileLink(String handle) async {
+    profileResolveRequests.add(handle);
+    return resolvedProfiles[handle];
+  }
+
   PostLink? link;
   Object? linkError;
   final resolvedLinks = <String, String>{};

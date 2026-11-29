@@ -14,7 +14,7 @@ dependencies:
   rendezvous_community:
     git:
       url: https://github.com/dayat123123/rendezvous_community.git
-      ref: v1.67.0            # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
+      ref: v1.68.0            # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
   flutter_localizations:
     sdk: flutter
 ```
@@ -393,6 +393,27 @@ await RendezvousCommunity.initialize(
 ```
 
 Popup ditutup dan event `click` dicatat sebelum callback dipanggil, jadi `context` adalah halaman host (aman untuk `Navigator.push`). Tampilan kartu bisa diganti lewat slot `system.popup` ([customization.md](customization.md#popup-promo)).
+
+### Tautan profil (1.68.0)
+
+Butuh server dengan migrasi `0217` dan layanan `share-link` 0.1.7. Memakai pengaturan dan flag yang sama dengan tautan post (`post_links`, lihat [Tautan berbagi post](#tautan-berbagi-post-1660)), jadi tidak ada pengaturan baru di Hub.
+
+**Yang otomatis.**
+- Menu ⋮ di halaman profil mendapat **Salin tautan profil** dan, di Android/iOS/macOS, **Bagikan profil**. Berlaku untuk profil sendiri (menunya hanya berisi aksi tautan), profil orang lain, dan akun resmi. Tidak muncul untuk profil yang diblokir atau bila flag mati.
+- Bentuk tautannya `https://<domain>/u/<handle>` (handle huruf kecil) dan `<skema>://u/<handle>`. Halaman web sebuah profil biasa baru terbuka setelah seseorang membuat tautannya dari app; akun resmi selalu tampil.
+- Tautan profil yang diklik di dalam app langsung membuka profil tanpa dialog "buka tautan luar". Tautan `/u/...` dari situs lain tetap lewat dialog.
+
+**Yang dikerjakan OLT.** Ganti `openCommunityPostLink` dengan `openCommunityShareLink` di handler tautan masuk. Fungsi ini menangani `/p/<kode>` dan `/u/<handle>`, dan mengembalikan `false` untuk tautan lain:
+
+```dart
+if (await openCommunityShareLink(context, uri)) return;
+```
+
+Profil dibuka lewat `CommunityNavigator.openUser` (memakai `onUserTap` bila diisi). Profil yang tidak tersedia (dihapus, di-ban, saling blokir, staf) menampilkan "Profil dari tautan ini tidak tersedia."
+
+**Platform.** Android: tambahkan `pathPrefix="/u/"` di `intent-filter` App Links `https`, dan host `u` di `intent-filter` skema `rendezvous-olt` (`assetlinks.json` tidak berubah). iOS/macOS: `apple-app-site-association` dari server sudah memuat `/u/*`, tanpa perubahan entitlement. Windows: tidak ada perubahan, `rendezvous-olt://u/<handle>` datang lewat `main(args)` seperti tautan post.
+
+**API.** `ProfileLink(handle, url, appUrl)`, `ProfileLinkRepository` (`profileLink(userId)`, `resolveProfileLink(handle)`, diimplementasikan repository `chatExtras` bawaan), `communityProfileLinkHandle(uri)`, `communityProfileLinks(context)`, `openCommunityProfileLink`, `openCommunityShareLink`, serta callback `CommunityProfileDetails.onCopyLink` / `onShareLink` untuk header profil kustom. Kode error `profile_not_found` punya teks sendiri.
 
 ### Kutip post (1.67.0)
 

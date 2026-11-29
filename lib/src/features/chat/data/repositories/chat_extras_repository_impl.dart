@@ -11,12 +11,14 @@ import 'package:rendezvous_community/src/features/chat/domain/entities/stock_roo
 import 'package:rendezvous_community/src/features/chat/domain/repositories/chat_extras_repository.dart';
 import 'package:rendezvous_community/src/features/moderation/domain/entities/report.dart';
 import 'package:rendezvous_community/src/features/post_links/domain/post_link.dart';
+import 'package:rendezvous_community/src/features/post_links/domain/profile_link.dart';
 import 'package:rendezvous_community/src/shared/domain/entities/user.dart';
 import 'package:uuid/uuid.dart';
 
 const _uuid = Uuid();
 
-class ChatExtrasRepositoryImpl implements ChatExtrasRepository, MultiShareRepository, PostLinkRepository {
+class ChatExtrasRepositoryImpl
+    implements ChatExtrasRepository, MultiShareRepository, PostLinkRepository, ProfileLinkRepository {
   ChatExtrasRepositoryImpl(this._api);
 
   final SocialRemoteDataSource _api;
@@ -57,6 +59,24 @@ class ChatExtrasRepositoryImpl implements ChatExtrasRepository, MultiShareReposi
   @override
   Future<String?> resolvePostLink(String code) async {
     final id = await _api.rpcValue('resolve_post_share', {'p_code': code});
+    return id is String && id.isNotEmpty ? id : null;
+  }
+
+  @override
+  Future<ProfileLink> profileLink(String? userId) async {
+    final json = jsonMap(await _api.rpcValue('profile_share_link', {'p_user_id': userId}));
+    final handle = json['handle'];
+    final url = Uri.tryParse(json['url'] as String? ?? '');
+    if (handle is! String || url == null || !url.hasScheme) {
+      throw const CommunityException(CommunityErrorKind.unknown, message: 'profile_share_link returned no link');
+    }
+    final app = json['app_url'];
+    return ProfileLink(handle: handle, url: url, appUrl: app is String ? Uri.tryParse(app) : null);
+  }
+
+  @override
+  Future<String?> resolveProfileLink(String handle) async {
+    final id = await _api.rpcValue('resolve_profile_share', {'p_handle': handle});
     return id is String && id.isNotEmpty ? id : null;
   }
 

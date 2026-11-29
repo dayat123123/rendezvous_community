@@ -1585,6 +1585,15 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get postLinkUnavailable => 'The post from this link is not available.';
 
   @override
+  String get profileLinkCopy => 'Copy profile link';
+
+  @override
+  String get profileLinkShare => 'Share profile';
+
+  @override
+  String get profileLinkUnavailable => 'The profile from this link is not available.';
+
+  @override
   String get sharedPostUnavailable => 'Post unavailable';
 
   @override

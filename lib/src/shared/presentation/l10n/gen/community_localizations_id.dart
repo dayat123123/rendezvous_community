@@ -1576,6 +1576,15 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get postLinkUnavailable => 'Postingan dari tautan ini tidak tersedia.';
 
   @override
+  String get profileLinkCopy => 'Salin tautan profil';
+
+  @override
+  String get profileLinkShare => 'Bagikan profil';
+
+  @override
+  String get profileLinkUnavailable => 'Profil dari tautan ini tidak tersedia.';
+
+  @override
   String get sharedPostUnavailable => 'Post tidak tersedia';
 
   @override

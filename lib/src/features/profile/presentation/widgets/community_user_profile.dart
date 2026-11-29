@@ -11,6 +11,8 @@ import 'package:rendezvous_community/src/features/feed/presentation/widgets/edit
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/post_skeletons.dart';
 import 'package:rendezvous_community/src/features/moderation/domain/entities/report.dart';
 import 'package:rendezvous_community/src/features/moderation/presentation/widgets/moderation_actions.dart';
+import 'package:rendezvous_community/src/features/post_links/presentation/post_link_actions.dart';
+import 'package:rendezvous_community/src/features/post_links/presentation/profile_link_actions.dart';
 import 'package:rendezvous_community/src/features/profile/domain/entities/user_profile.dart';
 import 'package:rendezvous_community/src/features/profile/domain/repositories/profile_repository.dart';
 import 'package:rendezvous_community/src/features/profile/presentation/builders/community_profile_builders.dart';
@@ -112,6 +114,7 @@ class _ProfileHeader extends StatelessWidget {
         final parts = CommunityProfileBuilders.of(context);
         final canOpenLists =
             !profile.isBlocked && user.id.isNotEmpty && CommunityScope.of(context).profiles is FollowListRepository;
+        final links = profile.isBlocked || user.id.isEmpty ? null : communityProfileLinks(context);
         final details = CommunityProfileDetails(
           profile: profile,
           busy: state.busy,
@@ -146,6 +149,10 @@ class _ProfileHeader extends StatelessWidget {
           onOpenFollowing: canOpenLists && !official
               ? () => CommunityNavigator.openFollowList(context, user, FollowListKind.following)
               : null,
+          onCopyLink: links == null ? null : () => copyCommunityProfileLink(context, links, user.id),
+          onShareLink: links == null || !communityCanShareToApps
+              ? null
+              : () => shareCommunityProfileLink(context, links, user.id),
         );
         return buildCommunityPart(parts.header, context, details, _defaultHeader(context, details, parts));
       },
@@ -233,7 +240,7 @@ class _ProfileHeader extends StatelessWidget {
                   ],
                 ),
               ),
-              if (!profile.isMe) buildCommunityPart(parts.menu, context, details, _ProfileMenu(details: details)),
+              if (details.hasMenu) buildCommunityPart(parts.menu, context, details, _ProfileMenu(details: details)),
             ],
           ),
           if (bio != null && bio.isNotEmpty) ...[
@@ -333,17 +340,25 @@ class _ProfileMenu extends StatelessWidget {
     return PopupMenuButton<String>(
       icon: Icon(style.icons.more, color: style.textSecondary),
       onSelected: (action) => switch (action) {
+        'copy_link' => details.onCopyLink?.call(),
+        'share_link' => details.onShareLink?.call(),
         'report' => details.onReport?.call(),
         'block' => details.onBlock?.call(),
         'unblock' => details.onUnblock?.call(),
         _ => null,
       },
       itemBuilder: (menuContext) => [
-        communityMenuItem(menuContext, value: 'report', icon: style.icons.report, label: l10n.report),
-        if (blocked)
-          communityMenuItem(menuContext, value: 'unblock', icon: style.icons.unblock, label: l10n.unblock)
-        else
-          communityMenuItem(menuContext, value: 'block', icon: style.icons.block, label: l10n.block, danger: true),
+        if (details.onCopyLink != null)
+          communityMenuItem(menuContext, value: 'copy_link', icon: Icons.link, label: l10n.profileLinkCopy),
+        if (details.onShareLink != null)
+          communityMenuItem(menuContext, value: 'share_link', icon: Icons.share_outlined, label: l10n.profileLinkShare),
+        if (!details.isMe) ...[
+          communityMenuItem(menuContext, value: 'report', icon: style.icons.report, label: l10n.report),
+          if (blocked)
+            communityMenuItem(menuContext, value: 'unblock', icon: style.icons.unblock, label: l10n.unblock)
+          else
+            communityMenuItem(menuContext, value: 'block', icon: style.icons.block, label: l10n.block, danger: true),
+        ],
       ],
     );
   }

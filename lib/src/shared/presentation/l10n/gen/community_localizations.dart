@@ -2876,6 +2876,24 @@ abstract class CommunityLocalizations {
   /// **'Postingan dari tautan ini tidak tersedia.'**
   String get postLinkUnavailable;
 
+  /// No description provided for @profileLinkCopy.
+  ///
+  /// In id, this message translates to:
+  /// **'Salin tautan profil'**
+  String get profileLinkCopy;
+
+  /// No description provided for @profileLinkShare.
+  ///
+  /// In id, this message translates to:
+  /// **'Bagikan profil'**
+  String get profileLinkShare;
+
+  /// No description provided for @profileLinkUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Profil dari tautan ini tidak tersedia.'**
+  String get profileLinkUnavailable;
+
   /// No description provided for @sharedPostUnavailable.
   ///
   /// In id, this message translates to:
