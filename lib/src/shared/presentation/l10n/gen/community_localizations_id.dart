@@ -1594,6 +1594,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get ideaStockLabel => 'Kode saham';
 
   @override
+  String get ideaStockHint => 'Cari kode saham, mis. BBCA';
+
+  @override
   String get ideaDirectionLabel => 'Arah';
 
   @override
@@ -1634,7 +1637,7 @@ class CommunityLocalizationsId extends CommunityLocalizations {
 
   @override
   String get ideaComposeNote =>
-      'Ide dinilai dari harga penutupan harian dan tidak bisa diubah setelah terbit. Sentimen postingan mengikuti arah ide.';
+      'Pilih arah ide lewat Sentimen di bawah. Ide dinilai dari harga penutupan harian dan tidak bisa diubah setelah terbit.';
 
   @override
   String ideaOpenCount(int open, int max) {

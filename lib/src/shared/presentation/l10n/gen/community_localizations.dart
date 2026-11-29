@@ -2912,6 +2912,12 @@ abstract class CommunityLocalizations {
   /// **'Kode saham'**
   String get ideaStockLabel;
 
+  /// No description provided for @ideaStockHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Cari kode saham, mis. BBCA'**
+  String get ideaStockHint;
+
   /// No description provided for @ideaDirectionLabel.
   ///
   /// In id, this message translates to:
@@ -2981,7 +2987,7 @@ abstract class CommunityLocalizations {
   /// No description provided for @ideaComposeNote.
   ///
   /// In id, this message translates to:
-  /// **'Ide dinilai dari harga penutupan harian dan tidak bisa diubah setelah terbit. Sentimen postingan mengikuti arah ide.'**
+  /// **'Pilih arah ide lewat Sentimen di bawah. Ide dinilai dari harga penutupan harian dan tidak bisa diubah setelah terbit.'**
   String get ideaComposeNote;
 
   /// No description provided for @ideaOpenCount.

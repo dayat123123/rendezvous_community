@@ -14,7 +14,7 @@ dependencies:
   rendezvous_community:
     git:
       url: https://github.com/dayat123123/rendezvous_community.git
-      ref: v1.69.2            # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
+      ref: v1.70.0            # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
   flutter_localizations:
     sdk: flutter
 ```
@@ -399,10 +399,12 @@ Popup ditutup dan event `click` dicatat sebelum callback dipanggil, jadi `contex
 Butuh server dengan migrasi `0218`. Bawaannya **mati** sampai Super Admin menyalakannya di Hub, setelah data harga harian OLT masuk. Backend OLT mengirim harga harian ke `POST /integration/v1/market/daily-prices` (izin `market_data`, panduan di repo server `docs/integration/harga-pasar.md`).
 
 **Yang otomatis.**
-- Composer mendapat tombol **Ide** bila `idea_config().can_create` bernilai true (fitur aktif dan bukan akun baru). Editornya berisi kode saham, arah (Bullish/Bearish), jangka dari `horizons`, serta target dan harga batas opsional. Harga divalidasi dengan fraksi harga BEI sebelum dikirim. Pencarian kode di editor ide memakai `stockSearch` OLT dan hanya menampilkan saham: hasil bertipe indeks dan kode yang ada di daftar indeks server (termasuk aliasnya, mis. `IHSG` → `COMPOSITE`) dibuang. Kode indeks yang diketik manual ditandai "Jejak ide hanya untuk saham, bukan indeks." dan tidak dikirim. Ide tidak bisa digabung polling, dan sentimen postingan terkunci mengikuti arah ide. Bila isi postingan belum menyebut `$KODE`, kode itu ditambahkan di akhir saat dikirim.
+- Composer mendapat tombol **Ide** bila `idea_config().can_create` bernilai true (fitur aktif dan bukan akun baru). Editornya berisi kode saham (dengan pencarian), jangka dari `horizons`, serta target dan harga batas opsional. Arah ide dipilih lewat baris Sentimen di composer, yang selama ide aktif hanya menampilkan Bullish dan Bearish. Harga divalidasi dengan fraksi harga BEI sebelum dikirim. Pencarian kode di editor ide memakai `stockSearch` OLT dan hanya menampilkan saham: hasil bertipe indeks dan kode yang ada di daftar indeks server (termasuk aliasnya, mis. `IHSG` → `COMPOSITE`) dibuang. Kode indeks yang diketik manual ditandai "Jejak ide hanya untuk saham, bukan indeks." dan tidak dikirim. Ide tidak bisa digabung polling. Bila isi postingan belum menyebut `$KODE`, kode itu ditambahkan di akhir saat dikirim.
 - Postingan dengan ide menampilkan kartu **Jejak ide**: status, target, batas, jangka, harga acuan, penutupan terakhir dan hari ke berapa (saat berjalan), harga hasil dan perubahan dari harga acuan (saat selesai), atau alasan bila tidak dinilai. Kartu selalu berlabel "Catatan pengguna, bukan rekomendasi investasi". Tidak ada skor akurasi atau peringkat. Perubahan harga ditulis netral, bukan untung/rugi.
 - Pembaca bisa **Ikuti ide**. Penulis melihat jumlah pengikut dan bisa **Tutup ide** setelah konfirmasi.
 - Notifikasi baru `idea` saat ide selesai (digabung per hari). Jenis **Jejak ide** ikut di pengaturan notifikasi.
+
+**Tampilan kustom.** Editor ide bisa diganti lewat slot `CommunityFeedBuilders.ideaEditor` (`CommunityIdeaEditorDetails` membawa controller, saran saham, label, error, dan callback; `IdeaStockSuggestions` bisa dipakai ulang untuk daftar saran). Tombol pintas di luar composer bisa membuka composer langsung dengan editor ide lewat `CommunityComposerAction.idea`; tampilkan hanya bila `CommunityIdeas.maybeOf(context)?.available` bernilai true (dengarkan sebagai `ChangeNotifier`).
 
 **Kartu post kustom.** Bila OLT mengganti kartu post, tampilkan `PostIdeaCard(postId: post.id, idea: post.idea!)` saat `post.idea` tidak null. Widget ini memanggil ikuti dan tutup sendiri lewat `IdeaRepository`.
 

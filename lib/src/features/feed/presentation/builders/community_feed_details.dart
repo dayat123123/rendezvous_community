@@ -7,12 +7,14 @@ import 'package:rendezvous_community/src/features/feed/domain/entities/pinned_po
 import 'package:rendezvous_community/src/features/feed/domain/entities/post.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/post_info_card.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/community_stream_feed.dart';
+import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
 import 'package:rendezvous_community/src/features/instruments/domain/entities/market_instrument.dart';
 import 'package:rendezvous_community/src/features/link_preview/domain/entities/link_preview.dart';
 import 'package:rendezvous_community/src/features/media/domain/entities/document_type.dart';
 import 'package:rendezvous_community/src/features/poll/domain/entities/poll.dart';
 import 'package:rendezvous_community/src/features/post/domain/entities/comment_sort.dart';
 import 'package:rendezvous_community/src/features/post/domain/entities/thread_comment.dart';
+import 'package:rendezvous_community/src/features/stocks/domain/entities/stock_suggestion.dart';
 import 'package:rendezvous_community/src/shared/domain/entities/attachment.dart';
 import 'package:rendezvous_community/src/shared/domain/entities/user.dart';
 
@@ -562,6 +564,70 @@ class CommunityPollEditorDetails {
   PollDuration get duration => poll.duration;
 
   bool get canAddOption => onAddOption != null;
+}
+
+class CommunityIdeaEditorDetails {
+  const CommunityIdeaEditorDetails({
+    required this.idea,
+    required this.enabled,
+    required this.title,
+    required this.stockController,
+    required this.stockLabel,
+    required this.stockHint,
+    required this.suggestions,
+    required this.onStockChanged,
+    required this.onPickStock,
+    required this.horizonLabel,
+    required this.horizons,
+    required this.onHorizonChanged,
+    required this.targetController,
+    required this.targetLabel,
+    required this.onTargetChanged,
+    required this.stopController,
+    required this.stopLabel,
+    required this.onStopChanged,
+    required this.note,
+    required this.disclaimer,
+    required this.removeLabel,
+    this.openCountLabel,
+    this.stockError,
+    this.targetHint,
+    this.targetError,
+    this.stopHint,
+    this.stopError,
+    this.levelsError,
+    this.onRemove,
+  });
+
+  final IdeaDraft idea;
+  final bool enabled;
+  final String title;
+  final TextEditingController stockController;
+  final String stockLabel;
+  final String stockHint;
+  final List<StockSuggestion> suggestions;
+  final ValueChanged<String> onStockChanged;
+  final ValueChanged<StockSuggestion> onPickStock;
+  final String horizonLabel;
+  final List<(int days, String label)> horizons;
+  final ValueChanged<int> onHorizonChanged;
+  final TextEditingController targetController;
+  final String targetLabel;
+  final ValueChanged<String> onTargetChanged;
+  final TextEditingController stopController;
+  final String stopLabel;
+  final ValueChanged<String> onStopChanged;
+  final String note;
+  final String disclaimer;
+  final String removeLabel;
+  final String? openCountLabel;
+  final String? stockError;
+  final String? targetHint;
+  final String? targetError;
+  final String? stopHint;
+  final String? stopError;
+  final String? levelsError;
+  final VoidCallback? onRemove;
 }
 
 class CommunityPollOptionDetails {

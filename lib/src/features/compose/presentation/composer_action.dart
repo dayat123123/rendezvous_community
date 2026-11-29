@@ -1,1 +1,1 @@
-enum CommunityComposerAction { image, poll, cashtag }
+enum CommunityComposerAction { image, poll, cashtag, idea }

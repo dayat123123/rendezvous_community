@@ -33,6 +33,7 @@ class CommunityFeedBuilders {
     this.composeAuthor,
     this.composeImage,
     this.pollEditor,
+    this.ideaEditor,
     this.pollOption,
     this.attachmentImage,
     this.document,
@@ -83,6 +84,7 @@ class CommunityFeedBuilders {
   final CommunityPartBuilder<CommunityComposeAuthorDetails>? composeAuthor;
   final CommunityPartBuilder<CommunityComposeImageDetails>? composeImage;
   final CommunityPartBuilder<CommunityPollEditorDetails>? pollEditor;
+  final CommunityPartBuilder<CommunityIdeaEditorDetails>? ideaEditor;
   final CommunityPartBuilder<CommunityPollOptionDetails>? pollOption;
   final CommunityPartBuilder<CommunityAttachmentImageDetails>? attachmentImage;
   final CommunityPartBuilder<CommunityDocumentDetails>? document;
@@ -138,6 +140,7 @@ class CommunityFeedBuilders {
       composeAuthor: other.composeAuthor ?? composeAuthor,
       composeImage: other.composeImage ?? composeImage,
       pollEditor: other.pollEditor ?? pollEditor,
+      ideaEditor: other.ideaEditor ?? ideaEditor,
       pollOption: other.pollOption ?? pollOption,
       attachmentImage: other.attachmentImage ?? attachmentImage,
       document: other.document ?? document,

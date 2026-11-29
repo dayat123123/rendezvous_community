@@ -1,3 +1,12 @@
+## 1.70.0
+
+* **Jejak ide: editor lebih ringkas dan bisa diganti host.**
+  * Pilihan arah di editor ide dihapus. Selama ide aktif, baris Sentimen composer hanya menampilkan Bullish dan Bearish, dan pilihannya menjadi arah ide. Sentimen yang sudah dipilih sebelum membuka ide ikut menjadi arah awalnya.
+  * Kolom kode saham kini punya ikon cari dan hint. Target dan harga batas berdampingan.
+  * Slot baru `CommunityFeedBuilders.ideaEditor` dengan `CommunityIdeaEditorDetails`, plus widget `IdeaStockSuggestions` untuk daftar saran saham.
+  * `CommunityComposerAction.idea` membuka composer langsung dengan editor ide. `CommunityIdeas` (`maybeOf(context)`, `available`, `config`) memberi tahu kapan tombol ide boleh ditampilkan di luar composer.
+  * `CommunityComposeSentimentDetails.locked` tidak lagi dipakai composer bawaan.
+
 ## 1.69.2
 
 * **Gambar yang ditahan server.** Untuk server `0220` (sinyal gambar) dan gambar NSFW yang ditahan: storage menjawab 400/403/404 bagi selain pengunggah.
