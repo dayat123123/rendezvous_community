@@ -176,7 +176,14 @@ class ComposeCubit extends Cubit<ComposeState> {
   }
 
   void setSentiment(Sentiment? sentiment) {
-    if (state.idea == null) emit(state.copyWith(sentiment: sentiment));
+    final idea = state.idea;
+    if (idea == null) return emit(state.copyWith(sentiment: sentiment));
+    final direction = switch (sentiment) {
+      Sentiment.bullish => IdeaDirection.bullish,
+      Sentiment.bearish => IdeaDirection.bearish,
+      _ => null,
+    };
+    if (direction != null) emit(state.copyWith(idea: idea.copyWith(direction: direction)));
   }
 
   Future<void> loadIdeaConfig() async {
@@ -199,9 +206,10 @@ class ComposeCubit extends Cubit<ComposeState> {
     if (!state.canAddIdea) return;
     final horizons = state.ideaConfig!.horizons;
     final code = stockCode ?? extractCashtags(_body).where((c) => !_indexCode(c)).firstOrNull ?? '';
+    final direction = state.sentiment == Sentiment.bearish ? IdeaDirection.bearish : IdeaDirection.bullish;
     emit(
       state.copyWith(
-        idea: IdeaDraft(stockCode: code.toUpperCase(), horizonDays: horizons.first),
+        idea: IdeaDraft(stockCode: code.toUpperCase(), direction: direction, horizonDays: horizons.first),
       ),
     );
   }

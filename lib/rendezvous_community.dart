@@ -205,6 +205,8 @@ export 'src/features/help/presentation/widgets/help_attachments.dart'
     show CommunityHelpAttachmentOpener, openHelpAttachment;
 export 'src/features/idea/domain/entities/post_idea.dart';
 export 'src/features/idea/domain/repositories/idea_repository.dart';
+export 'src/features/idea/presentation/community_ideas.dart';
+export 'src/features/idea/presentation/widgets/idea_editor.dart' show IdeaStockSuggestions;
 export 'src/features/idea/presentation/widgets/post_idea_card.dart' show IdeaTexts, PostIdeaCard;
 export 'src/features/instruments/domain/entities/market_instrument.dart';
 export 'src/features/instruments/domain/repositories/market_instrument_repository.dart';

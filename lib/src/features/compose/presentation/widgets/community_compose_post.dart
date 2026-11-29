@@ -203,12 +203,17 @@ class _ComposeViewState extends State<_ComposeView> {
     super.initState();
     _controller.addListener(() => context.read<ComposeCubit>().bodyChanged(_controller.text));
     context.read<ComposeCubit>().loadCommentAudience();
-    context.read<ComposeCubit>().loadIdeaConfig();
+    final ideas = context.read<ComposeCubit>().loadIdeaConfig();
     final sentiment = widget.initialSentiment;
     if (sentiment != null) context.read<ComposeCubit>().setSentiment(sentiment);
     switch (widget.initialAction) {
       case CommunityComposerAction.poll:
         context.read<ComposeCubit>().addPoll();
+      case CommunityComposerAction.idea:
+        final cubit = context.read<ComposeCubit>();
+        ideas.then((_) {
+          if (mounted) cubit.addIdea();
+        });
       case CommunityComposerAction.cashtag:
         final text = _controller.text;
         if (RegExp(r'\$[A-Za-z]').hasMatch(text)) {
@@ -313,10 +318,15 @@ class _ComposeViewState extends State<_ComposeView> {
         final sentiment = CommunityComposeSentimentDetails(
           title: l10n.sentimentLabel,
           selected: state.effectiveSentiment,
-          options: const [Sentiment.bullish, Sentiment.bearish, Sentiment.neutral, null],
-          labels: [l10n.sentimentBullish, l10n.sentimentBearish, l10n.sentimentNeutral, l10n.sentimentNone],
+          options: state.idea == null
+              ? const [Sentiment.bullish, Sentiment.bearish, Sentiment.neutral, null]
+              : const [Sentiment.bullish, Sentiment.bearish],
+          labels: [
+            l10n.sentimentBullish,
+            l10n.sentimentBearish,
+            if (state.idea == null) ...[l10n.sentimentNeutral, l10n.sentimentNone],
+          ],
           onChanged: cubit.setSentiment,
-          locked: state.idea != null,
         );
         final toolbar = CommunityComposeDetails(
           controller: _controller,

@@ -259,21 +259,23 @@ void main() {
       expect(plain.state.ideaConfig, isNull);
     });
 
-    test('an idea takes the first cashtag, locks the sentiment and rules out polls', () async {
+    test('an idea takes the first cashtag, follows the sentiment row and rules out polls', () async {
       final cubit = ComposeCubit(feed: _IdeaFeed(), media: _NoMedia());
       await cubit.loadIdeaConfig();
       cubit.bodyChanged(r'Pantau $tlkm dan $BBCA');
-      cubit.setSentiment(Sentiment.neutral);
+      cubit.setSentiment(Sentiment.bearish);
       cubit.addIdea();
 
-      expect(cubit.state.idea, const IdeaDraft(stockCode: 'TLKM', horizonDays: 5));
+      expect(cubit.state.idea, const IdeaDraft(stockCode: 'TLKM', direction: IdeaDirection.bearish, horizonDays: 5));
       expect(cubit.state.canAddPoll, isFalse);
-      cubit.updateIdea(cubit.state.idea!.copyWith(direction: IdeaDirection.bearish));
       cubit.setSentiment(Sentiment.bullish);
-      expect(cubit.state.effectiveSentiment, Sentiment.bearish);
+      expect(cubit.state.idea!.direction, IdeaDirection.bullish);
+      cubit.setSentiment(Sentiment.neutral);
+      cubit.setSentiment(null);
+      expect(cubit.state.effectiveSentiment, Sentiment.bullish);
 
       cubit.removeIdea();
-      expect(cubit.state.effectiveSentiment, Sentiment.neutral);
+      expect(cubit.state.effectiveSentiment, Sentiment.bearish);
       cubit.addPoll();
       expect(cubit.state.canAddIdea, isFalse);
     });
@@ -311,6 +313,45 @@ void main() {
   });
 
   group('composer', () {
+    testWidgets('with an idea the sentiment row only offers the two directions', (tester) async {
+      await _pump(tester, const CommunityComposePost(initialAction: CommunityComposerAction.idea), feed: _IdeaFeed());
+
+      expect(find.byKey(const ValueKey('idea-editor')), findsOneWidget);
+      expect(find.byKey(const ValueKey('idea-direction-bullish')), findsNothing);
+      expect(find.text('Netral'), findsNothing);
+      expect(find.text('Bearish'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('idea-remove')));
+      await tester.pumpAndSettle();
+      expect(find.text('Netral'), findsOneWidget);
+    });
+
+    testWidgets('the idea editor can be replaced by the host app', (tester) async {
+      CommunityIdeaEditorDetails? seen;
+      await _pump(
+        tester,
+        CommunityFeedBuildersScope(
+          builders: CommunityFeedBuilders(
+            ideaEditor: (context, d, fallback) {
+              seen = d;
+              return const Text('custom idea editor');
+            },
+          ),
+          child: const CommunityComposePost(initialAction: CommunityComposerAction.idea),
+        ),
+        feed: _IdeaFeed(),
+      );
+
+      expect(find.text('custom idea editor'), findsOneWidget);
+      expect(seen!.horizons.map((h) => h.$1), [5, 20, 60]);
+      expect(seen!.stockHint, isNotEmpty);
+      seen!.onHorizonChanged(20);
+      seen!.onTargetChanged('10510');
+      await tester.pumpAndSettle();
+      expect(seen!.idea.horizonDays, 20);
+      expect(seen!.targetError, 'Harga harus kelipatan 25 sesuai fraksi harga BEI.');
+    });
+
     testWidgets('code search offers stocks only, never indices', (tester) async {
       final queries = <String>[];
       await _pump(
@@ -466,6 +507,18 @@ void main() {
       expect(find.text('Tidak dinilai'), findsOneWidget);
       expect(find.textContaining('aksi korporasi'), findsOneWidget);
     });
+  });
+
+  test('CommunityIdeas caches whether ideas can be created', () async {
+    final feed = _IdeaFeed();
+    final ideas = CommunityIdeas(feed);
+    var changes = 0;
+    ideas.addListener(() => changes++);
+    expect(ideas.available, isFalse);
+    await ideas.load();
+    expect(ideas.available, isTrue);
+    expect(changes, 1);
+    expect(CommunityIdeas.forSource(FakeFeedRepository()).available, isFalse);
   });
 
   test('notifications and errors have idea texts', () {

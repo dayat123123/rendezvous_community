@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rendezvous_community/src/features/feed/presentation/builders/community_feed_builders.dart';
+import 'package:rendezvous_community/src/features/feed/presentation/builders/community_feed_details.dart';
 import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
 import 'package:rendezvous_community/src/features/idea/presentation/idea_stocks.dart';
 import 'package:rendezvous_community/src/features/stocks/domain/entities/stock_suggestion.dart';
@@ -32,6 +34,7 @@ class _IdeaEditorState extends State<IdeaEditor> {
   late final _stock = TextEditingController(text: widget.idea.stockCode);
   late final _target = TextEditingController(text: widget.idea.targetPrice?.toString() ?? '');
   late final _stop = TextEditingController(text: widget.idea.stopPrice?.toString() ?? '');
+  late IdeaDraft _idea = widget.idea;
   List<StockSuggestion> _suggestions = const [];
   Timer? _debounce;
   int _request = 0;
@@ -39,11 +42,9 @@ class _IdeaEditorState extends State<IdeaEditor> {
   @override
   void didUpdateWidget(IdeaEditor oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _sync(_stock, widget.idea.stockCode);
-  }
-
-  void _sync(TextEditingController controller, String value) {
-    if (controller.text.toUpperCase() != value.toUpperCase()) controller.text = value;
+    _idea = widget.idea;
+    final code = widget.idea.stockCode;
+    if (_stock.text.toUpperCase() != code.toUpperCase()) _stock.text = code;
   }
 
   @override
@@ -55,7 +56,10 @@ class _IdeaEditorState extends State<IdeaEditor> {
     super.dispose();
   }
 
-  void _change(IdeaDraft Function(IdeaDraft idea) update) => widget.onChanged(update(widget.idea));
+  void _change(IdeaDraft Function(IdeaDraft idea) update) {
+    _idea = update(_idea);
+    widget.onChanged(_idea);
+  }
 
   void _onStockTyped(String text) {
     _change((i) => i.copyWith(stockCode: text.toUpperCase()));
@@ -83,55 +87,98 @@ class _IdeaEditorState extends State<IdeaEditor> {
     _change((i) => i.copyWith(stockCode: code));
   }
 
-  String? _priceError(BuildContext context, int? price) {
-    if (price == null || isIdxPrice(price)) return null;
-    return context.communityL10n.ideaProblemPrice(idxTickSize(price));
-  }
-
   @override
   Widget build(BuildContext context) {
     final l10n = context.communityL10n;
-    final style = CommunityStyle.of(context);
-    final spacing = style.spacing;
     final idea = widget.idea;
     final config = widget.config;
     final enabled = widget.enabled;
-    final border = OutlineInputBorder(borderRadius: style.radii.controlRadius, borderSide: style.borderSide);
-    InputDecoration decoration(String label, {String? helper, String? error}) => InputDecoration(
-      labelText: label,
-      helperText: helper,
-      errorText: error,
-      errorMaxLines: 2,
-      isDense: true,
-      border: border,
-      enabledBorder: border,
-    );
     final code = idea.code;
-    final stockError = code.isEmpty
-        ? null
-        : !ideaStockPattern.hasMatch(code)
-        ? l10n.ideaProblemStock
-        : ideaIndexCheck(context)(code)
-        ? l10n.errorIdeaIndexNotAllowed
-        : null;
-    final levelsError = idea.problem == IdeaDraftProblem.levels ? l10n.ideaProblemLevels : null;
-    final digits = [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(7)];
-    Widget priceField(Key key, TextEditingController controller, String label, int? value, ValueChanged<int?> onSet) {
-      return TextField(
-        key: key,
-        controller: controller,
-        enabled: enabled,
-        keyboardType: TextInputType.number,
-        inputFormatters: digits,
-        decoration: decoration(
-          label,
-          helper: value == null ? null : l10n.ideaTickHint(idxTickSize(value)),
-          error: _priceError(context, value),
-        ),
-        onChanged: (text) => onSet(int.tryParse(text)),
-      );
-    }
+    String? priceError(int? price) =>
+        price == null || isIdxPrice(price) ? null : l10n.ideaProblemPrice(idxTickSize(price));
+    String? tickHint(int? price) => price == null ? null : l10n.ideaTickHint(idxTickSize(price));
+    final details = CommunityIdeaEditorDetails(
+      idea: idea,
+      enabled: enabled,
+      title: l10n.ideaEditorTitle,
+      openCountLabel: config.maxOpen > 0 ? l10n.ideaOpenCount(config.openCount, config.maxOpen) : null,
+      stockController: _stock,
+      stockLabel: l10n.ideaStockLabel,
+      stockHint: l10n.ideaStockHint,
+      stockError: code.isEmpty
+          ? null
+          : !ideaStockPattern.hasMatch(code)
+          ? l10n.ideaProblemStock
+          : ideaIndexCheck(context)(code)
+          ? l10n.errorIdeaIndexNotAllowed
+          : null,
+      suggestions: _suggestions,
+      onStockChanged: _onStockTyped,
+      onPickStock: _pickStock,
+      horizonLabel: l10n.ideaHorizonLabel,
+      horizons: [for (final days in config.horizons) (days, l10n.ideaHorizonDays(days))],
+      onHorizonChanged: (days) => _change((i) => i.copyWith(horizonDays: days)),
+      targetController: _target,
+      targetLabel: l10n.ideaTargetLabel,
+      targetHint: tickHint(idea.targetPrice),
+      targetError: priceError(idea.targetPrice),
+      onTargetChanged: (text) => _change((i) => i.copyWith(targetPrice: int.tryParse(text))),
+      stopController: _stop,
+      stopLabel: l10n.ideaStopLabel,
+      stopHint: tickHint(idea.stopPrice),
+      stopError: priceError(idea.stopPrice),
+      onStopChanged: (text) => _change((i) => i.copyWith(stopPrice: int.tryParse(text))),
+      levelsError: idea.problem == IdeaDraftProblem.levels ? l10n.ideaProblemLevels : null,
+      note: l10n.ideaComposeNote,
+      disclaimer: l10n.ideaDisclaimer,
+      removeLabel: l10n.ideaRemove,
+      onRemove: enabled ? widget.onRemove : null,
+    );
+    return buildFeedPart((b) => b.ideaEditor, context, details, _DefaultIdeaEditor(details: details));
+  }
+}
 
+class _DefaultIdeaEditor extends StatelessWidget {
+  const _DefaultIdeaEditor({required this.details});
+
+  final CommunityIdeaEditorDetails details;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = CommunityStyle.of(context);
+    final spacing = style.spacing;
+    final d = details;
+    final border = OutlineInputBorder(borderRadius: style.radii.controlRadius, borderSide: style.borderSide);
+    final digits = [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(7)];
+    InputDecoration decoration(String label, {String? hint, String? helper, String? error, Widget? prefix}) =>
+        InputDecoration(
+          labelText: label,
+          hintText: hint,
+          helperText: helper,
+          errorText: error,
+          errorMaxLines: 2,
+          isDense: true,
+          prefixIcon: prefix,
+          contentPadding: EdgeInsets.symmetric(horizontal: spacing.md, vertical: spacing.md),
+          border: border,
+          enabledBorder: border,
+        );
+    Widget price(
+      Key key,
+      TextEditingController controller,
+      String label,
+      ValueChanged<String> onChanged, {
+      String? helper,
+      String? error,
+    }) => TextField(
+      key: key,
+      controller: controller,
+      enabled: d.enabled,
+      keyboardType: TextInputType.number,
+      inputFormatters: digits,
+      decoration: decoration(label, helper: helper, error: error),
+      onChanged: onChanged,
+    );
     return DecoratedBox(
       key: const ValueKey('idea-editor'),
       decoration: style.cardDecoration(),
@@ -144,14 +191,13 @@ class _IdeaEditorState extends State<IdeaEditor> {
               children: [
                 Icon(Icons.track_changes, size: 18, color: style.accent),
                 SizedBox(width: spacing.sm),
-                Expanded(child: Text(l10n.ideaEditorTitle, style: style.typography.sectionTitle)),
-                if (config.maxOpen > 0)
-                  Text(l10n.ideaOpenCount(config.openCount, config.maxOpen), style: style.typography.meta),
+                Expanded(child: Text(d.title, style: style.typography.sectionTitle)),
+                if (d.openCountLabel case final count?) Text(count, style: style.typography.meta),
                 IconButton(
                   key: const ValueKey('idea-remove'),
-                  tooltip: l10n.ideaRemove,
+                  tooltip: d.removeLabel,
                   color: style.textSecondary,
-                  onPressed: enabled ? widget.onRemove : null,
+                  onPressed: d.onRemove,
                   icon: const Icon(Icons.close, size: 18),
                 ),
               ],
@@ -164,100 +210,111 @@ class _IdeaEditorState extends State<IdeaEditor> {
                   SizedBox(height: spacing.xs),
                   TextField(
                     key: const ValueKey('idea-stock'),
-                    controller: _stock,
-                    enabled: enabled,
+                    controller: d.stockController,
+                    enabled: d.enabled,
                     textCapitalization: TextCapitalization.characters,
                     inputFormatters: [
                       FilteringTextInputFormatter.allow(RegExp('[A-Za-z0-9]')),
                       LengthLimitingTextInputFormatter(12),
                     ],
-                    decoration: decoration(l10n.ideaStockLabel, error: stockError).copyWith(prefixText: r'$'),
-                    onChanged: _onStockTyped,
-                  ),
-                  if (_suggestions.isNotEmpty)
-                    Material(
-                      key: const ValueKey('idea-stock-suggestions'),
-                      shape: RoundedRectangleBorder(borderRadius: style.radii.cardRadius, side: style.borderSide),
-                      color: style.surface,
-                      clipBehavior: Clip.antiAlias,
-                      child: Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          for (final stock in _suggestions)
-                            ListTile(
-                              key: ValueKey('idea-stock-${stock.code.toUpperCase()}'),
-                              dense: true,
-                              leading: Icon(Icons.show_chart, color: style.textSecondary),
-                              title: Text('\$${stock.code.toUpperCase()}', style: style.typography.label),
-                              subtitle: stock.name == null ? null : Text(stock.name!, style: style.typography.meta),
-                              onTap: enabled ? () => _pickStock(stock) : null,
-                            ),
-                        ],
-                      ),
+                    decoration: decoration(
+                      d.stockLabel,
+                      hint: d.stockHint,
+                      error: d.stockError,
+                      prefix: Icon(Icons.search, size: 18, color: style.textSecondary),
                     ),
-                  SizedBox(height: spacing.md),
-                  Text(l10n.ideaDirectionLabel, style: style.typography.meta),
-                  SizedBox(height: spacing.xs),
-                  Wrap(
-                    spacing: spacing.xs,
-                    children: [
-                      for (final (direction, label, icon) in [
-                        (IdeaDirection.bullish, l10n.sentimentBullish, Icons.trending_up),
-                        (IdeaDirection.bearish, l10n.sentimentBearish, Icons.trending_down),
-                      ])
-                        ChoiceChip(
-                          key: ValueKey('idea-direction-${direction.name}'),
-                          avatar: Icon(icon, size: 16),
-                          showCheckmark: false,
-                          label: Text(label),
-                          selected: idea.direction == direction,
-                          onSelected: enabled ? (_) => _change((i) => i.copyWith(direction: direction)) : null,
-                        ),
-                    ],
+                    onChanged: d.onStockChanged,
                   ),
+                  if (d.suggestions.isNotEmpty) IdeaStockSuggestions(details: d),
                   SizedBox(height: spacing.md),
-                  Text(l10n.ideaHorizonLabel, style: style.typography.meta),
+                  Text(d.horizonLabel, style: style.typography.meta),
                   SizedBox(height: spacing.xs),
                   Wrap(
                     spacing: spacing.xs,
                     runSpacing: spacing.xs,
                     children: [
-                      for (final days in config.horizons)
+                      for (final (days, label) in d.horizons)
                         ChoiceChip(
                           key: ValueKey('idea-horizon-$days'),
-                          label: Text(l10n.ideaHorizonDays(days)),
-                          selected: idea.horizonDays == days,
-                          onSelected: enabled ? (_) => _change((i) => i.copyWith(horizonDays: days)) : null,
+                          label: Text(label),
+                          selected: d.idea.horizonDays == days,
+                          onSelected: d.enabled ? (_) => d.onHorizonChanged(days) : null,
                         ),
                     ],
                   ),
                   SizedBox(height: spacing.md),
-                  priceField(
-                    const ValueKey('idea-target'),
-                    _target,
-                    l10n.ideaTargetLabel,
-                    idea.targetPrice,
-                    (v) => _change((i) => i.copyWith(targetPrice: v)),
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        child: price(
+                          const ValueKey('idea-target'),
+                          d.targetController,
+                          d.targetLabel,
+                          d.onTargetChanged,
+                          helper: d.targetHint,
+                          error: d.targetError,
+                        ),
+                      ),
+                      SizedBox(width: spacing.sm),
+                      Expanded(
+                        child: price(
+                          const ValueKey('idea-stop'),
+                          d.stopController,
+                          d.stopLabel,
+                          d.onStopChanged,
+                          helper: d.stopHint,
+                          error: d.stopError,
+                        ),
+                      ),
+                    ],
                   ),
-                  SizedBox(height: spacing.sm),
-                  priceField(
-                    const ValueKey('idea-stop'),
-                    _stop,
-                    l10n.ideaStopLabel,
-                    idea.stopPrice,
-                    (v) => _change((i) => i.copyWith(stopPrice: v)),
-                  ),
-                  if (levelsError != null) ...[
+                  if (d.levelsError case final error?) ...[
                     SizedBox(height: spacing.xs),
-                    Text(levelsError, style: style.typography.meta.copyWith(color: style.danger)),
+                    Text(error, style: style.typography.meta.copyWith(color: style.danger)),
                   ],
                   SizedBox(height: spacing.md),
-                  Text(l10n.ideaComposeNote, style: style.typography.meta),
+                  Text(d.note, style: style.typography.meta),
                   SizedBox(height: spacing.xs),
-                  Text(l10n.ideaDisclaimer, style: style.typography.meta.copyWith(fontStyle: FontStyle.italic)),
+                  Text(d.disclaimer, style: style.typography.meta.copyWith(fontStyle: FontStyle.italic)),
                 ],
               ),
             ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class IdeaStockSuggestions extends StatelessWidget {
+  const IdeaStockSuggestions({super.key, required this.details});
+
+  final CommunityIdeaEditorDetails details;
+
+  @override
+  Widget build(BuildContext context) {
+    final style = CommunityStyle.of(context);
+    final d = details;
+    return Padding(
+      padding: EdgeInsets.only(top: style.spacing.xs),
+      child: Material(
+        key: const ValueKey('idea-stock-suggestions'),
+        shape: RoundedRectangleBorder(borderRadius: style.radii.cardRadius, side: style.borderSide),
+        color: style.surface,
+        clipBehavior: Clip.antiAlias,
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            for (final stock in d.suggestions)
+              ListTile(
+                key: ValueKey('idea-stock-${stock.code.toUpperCase()}'),
+                dense: true,
+                leading: Icon(Icons.show_chart, color: style.textSecondary),
+                title: Text('\$${stock.code.toUpperCase()}', style: style.typography.label),
+                subtitle: stock.name == null ? null : Text(stock.name!, style: style.typography.meta),
+                onTap: d.enabled ? () => d.onPickStock(stock) : null,
+              ),
           ],
         ),
       ),

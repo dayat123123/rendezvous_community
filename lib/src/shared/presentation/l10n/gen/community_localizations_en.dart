@@ -1603,6 +1603,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get ideaStockLabel => 'Stock code';
 
   @override
+  String get ideaStockHint => 'Search a stock code, e.g. BBCA';
+
+  @override
   String get ideaDirectionLabel => 'Direction';
 
   @override
@@ -1643,7 +1646,7 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
 
   @override
   String get ideaComposeNote =>
-      'Ideas are scored from daily closing prices and can\'t be edited after posting. The post sentiment follows the idea direction.';
+      'Pick the idea\'s direction with Sentiment below. Ideas are scored from daily closing prices and can\'t be edited after posting.';
 
   @override
   String ideaOpenCount(int open, int max) {
