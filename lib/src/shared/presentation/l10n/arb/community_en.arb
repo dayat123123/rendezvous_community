@@ -538,6 +538,7 @@
   "errorIdeaFinished": "This idea has already finished.",
   "errorIdeaFollowLimit": "You've reached the limit of ideas you can follow.",
   "sharedPostUnavailable": "Post unavailable",
+  "imageUnavailable": "Image unavailable",
   "sharedPostLabel": "Post",
   "linkOpenTitle": "Open link?",
   "linkOpenBody": "You are about to open {domain} outside the app. Make sure you trust this site.",

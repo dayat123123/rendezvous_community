@@ -1778,6 +1778,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get sharedPostUnavailable => 'Post tidak tersedia';
 
   @override
+  String get imageUnavailable => 'Gambar tidak tersedia';
+
+  @override
   String get sharedPostLabel => 'Post';
 
   @override

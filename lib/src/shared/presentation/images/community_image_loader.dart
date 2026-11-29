@@ -21,16 +21,26 @@ class CommunityImageLoader {
     http.Client? client,
     this.timeout = const Duration(seconds: 30),
     this.attempts = 2,
+    this.deniedFor = const Duration(minutes: 5),
+    this.freshFor = const Duration(minutes: 10),
+    DateTime Function()? clock,
   }) : _client = client,
-       _ownsClient = client == null;
+       _ownsClient = client == null,
+       _clock = clock ?? DateTime.now;
+
+  static const _deniedStatuses = {400, 403, 404};
 
   static final CommunityImageLoader fallback = CommunityImageLoader();
 
   final ImageDiskCache _disk;
   final Duration timeout;
   final int attempts;
+  final Duration deniedFor;
+  final Duration freshFor;
+  final DateTime Function() _clock;
   http.Client? _client;
   final bool _ownsClient;
+  final _denied = <String, (int, DateTime)>{};
   final _memoryKeys = <Object>{};
   final _writes = <Future<void>>{};
   int _generation = 0;
@@ -47,14 +57,21 @@ class CommunityImageLoader {
     bool persist = true,
   }) async {
     final generation = _generation;
+    if (_denied[cacheKey] case (final status, final at)) {
+      if (_clock().difference(at) < deniedFor) throw CommunityImageLoadException(status);
+      _denied.remove(cacheKey);
+    }
     if (persist) {
       final cached = await _disk.read(cacheKey).catchError((Object _) => null);
       if (cached != null) return cached;
     }
     final response = await _fetch(resolve);
     final bytes = response.bodyBytes;
-    if (response.statusCode != 200 || bytes.isEmpty) throw CommunityImageLoadException(response.statusCode);
-    if (persist && generation == _generation) {
+    if (response.statusCode != 200 || bytes.isEmpty) {
+      if (_deniedStatuses.contains(response.statusCode)) _denied[cacheKey] = (response.statusCode, _clock());
+      throw CommunityImageLoadException(response.statusCode);
+    }
+    if (persist && generation == _generation && !_fresh(response)) {
       late final Future<void> write;
       write = _disk.write(cacheKey, bytes).catchError((Object _) {}).whenComplete(() => _writes.remove(write));
       _writes.add(write);
@@ -74,8 +91,14 @@ class CommunityImageLoader {
     }
   }
 
+  bool _fresh(http.Response response) {
+    final modified = _parseHttpDate(response.headers['last-modified']);
+    return modified != null && _clock().difference(modified) < freshFor;
+  }
+
   void evictMemory() {
     _generation++;
+    _denied.clear();
     if (_memoryKeys.isEmpty) return;
     final cache = PaintingBinding.instance.imageCache;
     for (final key in _memoryKeys) {
@@ -96,4 +119,17 @@ class CommunityImageLoader {
     if (_ownsClient) _client?.close();
     _client = null;
   }
+}
+
+const _httpMonths = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+
+final _httpDate = RegExp(r'^[A-Za-z]{3}, (\d{1,2}) ([A-Za-z]{3}) (\d{4}) (\d{2}):(\d{2}):(\d{2}) GMT$');
+
+DateTime? _parseHttpDate(String? value) {
+  final match = _httpDate.firstMatch(value?.trim() ?? '');
+  if (match == null) return null;
+  final month = _httpMonths.indexOf(match.group(2)!) + 1;
+  if (month == 0) return null;
+  int part(int i) => int.parse(match.group(i)!);
+  return DateTime.utc(part(3), month, part(1), part(4), part(5), part(6));
 }

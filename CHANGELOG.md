@@ -1,3 +1,11 @@
+## 1.69.2
+
+* **Gambar yang ditahan server.** Untuk server `0220` (sinyal gambar) dan gambar NSFW yang ditahan: storage menjawab 400/403/404 bagi selain pengunggah.
+  * Kartu post, pesan chat, penampil gambar, dan thumbnail menampilkan placeholder netral "Gambar tidak tersedia" (ikon saja bila ruangnya kecil).
+  * Loader mengingat penolakan 400/403/404 selama 5 menit, jadi rebuild atau perubahan ukuran tidak memuat ulang gambar yang sama terus-menerus. 401 tidak diingat. Ingatan ini dihapus saat logout (`evictMemory`).
+  * Gambar storage yang `Last-Modified`-nya kurang dari 10 menit tidak disimpan ke cache disk, supaya salinan gambar yang kemudian ditahan tidak tersangkut di cache. Gambar tetap tampil dari memori selama sesi itu.
+  * Parameter baru `CommunityImageLoader(deniedFor:, freshFor:, clock:)`.
+
 ## 1.69.1
 
 * **Jejak ide hanya untuk saham.** Pencarian kode di editor ide kini menampilkan saran dari `stockSearch` tanpa indeks: hasil bertipe indeks dan kode yang ada di daftar indeks server (termasuk alias seperti `IHSG`/`COMPOSITE`) dibuang. Isi otomatis dari `$KODE` di postingan melewati indeks, dan kode indeks yang diketik manual ditandai "Jejak ide hanya untuk saham, bukan indeks." serta tidak dikirim.

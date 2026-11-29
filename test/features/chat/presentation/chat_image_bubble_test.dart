@@ -50,7 +50,7 @@ ChatMessage _message(String id, {String? body}) => ChatMessage(
   createdAt: DateTime.now().toUtc().subtract(const Duration(minutes: 5)),
 );
 
-Future<void> _pump(WidgetTester tester, ChatMessage message) async {
+Future<void> _pump(WidgetTester tester, ChatMessage message, {http.Client? client}) async {
   useScreen(tester, const Size(900, 900));
   await tester.pumpWidget(
     MaterialApp(
@@ -61,7 +61,7 @@ Future<void> _pump(WidgetTester tester, ChatMessage message) async {
         body: CommunityImageScope(
           loader: CommunityImageLoader(
             disk: _NoDisk(),
-            client: MockClient((_) async => http.Response.bytes(_png, 200)),
+            client: client ?? MockClient((_) async => http.Response.bytes(_png, 200)),
           ),
           child: CommunityScope(
             dependencies: FakeDependencies(
@@ -85,6 +85,27 @@ Rect _image(WidgetTester tester) =>
     tester.getRect(find.byWidgetPredicate((w) => w is Semantics && w.properties.label == 'Lihat gambar'));
 
 void main() {
+  testWidgets('a held photo shows a neutral placeholder and is not fetched again', (tester) async {
+    var requests = 0;
+    await _pump(
+      tester,
+      _message('h-1', body: 'Lihat ini'),
+      client: MockClient((_) async {
+        requests++;
+        return http.Response('held', 403);
+      }),
+    );
+    for (var i = 0; i < 4; i++) {
+      tester.view.physicalSize = Size(900 + i * 10, 900);
+      await tester.pump(const Duration(milliseconds: 150));
+    }
+
+    expect(find.text('Gambar tidak tersedia'), findsOneWidget);
+    expect(find.text('Lihat ini'), findsOneWidget);
+    expect(requests, 1);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a photo fills the bubble edge to edge with the caption below it', (tester) async {
     await _pump(tester, _message('p-1', body: 'Bukti transfer'));
     final bubble = _bubble(tester, 'p-1');

@@ -217,9 +217,11 @@ class _AttachmentImage extends StatelessWidget {
       source: () => media.attachmentImage(attachment),
       persist: bucket != supportDocumentBucket,
       placeholder: ColoredBox(color: style.skeleton),
-      error: ColoredBox(
-        color: style.skeleton,
-        child: Center(child: Icon(Icons.broken_image_outlined, color: style.textTertiary)),
+      error: SizedBox.expand(
+        child: ColoredBox(
+          color: style.skeleton,
+          child: CommunityImageUnavailable(color: style.textTertiary),
+        ),
       ),
     );
   }

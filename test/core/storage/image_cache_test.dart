@@ -205,6 +205,93 @@ void main() {
       expect(disk.writes, isEmpty);
     });
 
+    test('a denied image is remembered for a while so rebuilds do not refetch it', () async {
+      var requests = 0;
+      var now = DateTime.utc(2026, 11, 29, 9);
+      final loader = CommunityImageLoader(
+        clock: () => now,
+        client: MockClient((request) async {
+          requests++;
+          return http.Response('held', 403);
+        }),
+      );
+      Future<void> load() => expectLater(
+        loader.load(
+          cacheKey: 'storage:attachments/held.jpg',
+          resolve: () async => const AuthorizedImage('http://api.test/h', {}),
+        ),
+        throwsA(isA<CommunityImageLoadException>().having((e) => e.statusCode, 'statusCode', 403)),
+      );
+
+      await load();
+      await load();
+      expect(requests, 1);
+
+      now = now.add(const Duration(minutes: 6));
+      await load();
+      expect(requests, 2);
+
+      loader.evictMemory();
+      await load();
+      expect(requests, 3);
+    });
+
+    test('an expired sign-in is not remembered as a denial', () async {
+      var requests = 0;
+      final loader = CommunityImageLoader(
+        client: MockClient((request) async {
+          requests++;
+          return http.Response('expired', 401);
+        }),
+      );
+      for (var i = 0; i < 2; i++) {
+        await expectLater(
+          loader.load(cacheKey: 'k', resolve: () async => const AuthorizedImage('http://api.test/a', {})),
+          throwsA(isA<CommunityImageLoadException>()),
+        );
+      }
+      expect(requests, 2);
+    });
+
+    test('a freshly uploaded image is shown but kept off the disk', () async {
+      final now = DateTime.utc(2026, 11, 29, 9);
+      String modified(Duration age) {
+        final t = now.subtract(age);
+        const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+        const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+        String two(int v) => v.toString().padLeft(2, '0');
+        return '${days[t.weekday - 1]}, ${two(t.day)} ${months[t.month - 1]} ${t.year} '
+            '${two(t.hour)}:${two(t.minute)}:${two(t.second)} GMT';
+      }
+
+      final disk = _RecordingDisk();
+      final ages = {'fresh': const Duration(minutes: 1), 'old': const Duration(hours: 2)};
+      final loader = CommunityImageLoader(
+        disk: disk,
+        clock: () => now,
+        client: MockClient(
+          (request) async => http.Response.bytes(
+            _bytes(4),
+            200,
+            headers: {'last-modified': modified(ages[request.url.pathSegments.last]!)},
+          ),
+        ),
+      );
+
+      for (final name in ages.keys) {
+        expect(
+          await loader.load(
+            cacheKey: 'storage:attachments/$name.jpg',
+            resolve: () async => AuthorizedImage('http://api.test/$name', const {}),
+          ),
+          _bytes(4),
+        );
+      }
+      await loader.settled();
+
+      expect(disk.writes, ['storage:attachments/old.jpg']);
+    });
+
     test('a stalled request is abandoned and retried', () async {
       var calls = 0;
       final loader = CommunityImageLoader(
@@ -234,11 +321,7 @@ void main() {
         }),
       );
       await expectLater(
-        loader.load(
-          cacheKey: 'k',
-          resolve: () async => const AuthorizedImage('http://api.test/a', {}),
-          persist: false,
-        ),
+        loader.load(cacheKey: 'k', resolve: () async => const AuthorizedImage('http://api.test/a', {}), persist: false),
         throwsA(isA<TimeoutException>()),
       );
       expect(calls, 2);
