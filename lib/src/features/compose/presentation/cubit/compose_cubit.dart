@@ -76,6 +76,7 @@ class ComposeCubit extends Cubit<ComposeState> {
     required this._media,
     this._consent,
     this._drafts,
+    this._isIndex,
     PostDraft? draft,
     QuotedPost? quoted,
     this.draftDelay = const Duration(milliseconds: 1500),
@@ -92,6 +93,7 @@ class ComposeCubit extends Cubit<ComposeState> {
   final MediaRepository _media;
   final ConsentGate? _consent;
   final CommunityDrafts? _drafts;
+  final bool Function(String code)? _isIndex;
   final Duration draftDelay;
   String _clientId;
   String _body;
@@ -196,13 +198,15 @@ class ComposeCubit extends Cubit<ComposeState> {
   void addIdea({String? stockCode}) {
     if (!state.canAddIdea) return;
     final horizons = state.ideaConfig!.horizons;
-    final code = stockCode ?? extractCashtags(_body).firstOrNull ?? '';
+    final code = stockCode ?? extractCashtags(_body).where((c) => !_indexCode(c)).firstOrNull ?? '';
     emit(
       state.copyWith(
         idea: IdeaDraft(stockCode: code.toUpperCase(), horizonDays: horizons.first),
       ),
     );
   }
+
+  bool _indexCode(String code) => _isIndex?.call(code) ?? false;
 
   void updateIdea(IdeaDraft idea) {
     if (state.idea != null) emit(state.copyWith(idea: idea));
@@ -300,6 +304,10 @@ class ComposeCubit extends Cubit<ComposeState> {
     final idea = state.idea;
     if (idea != null && !idea.isValid) {
       _fail(const CommunityException(CommunityErrorKind.invalidInput, code: 'invalid_idea_draft'));
+      return null;
+    }
+    if (idea != null && _indexCode(idea.code)) {
+      _fail(const CommunityException(CommunityErrorKind.invalidInput, code: 'idea_index_not_allowed'));
       return null;
     }
     emit(state.copyWith(submitting: true));

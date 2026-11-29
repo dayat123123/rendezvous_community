@@ -78,7 +78,29 @@ PostIdea? parseIdea(Map<String, dynamic> json) =>
 
 class _NoMedia extends Fake implements MediaRepository {}
 
-Future<void> _pump(WidgetTester tester, Widget child, {FakeFeedRepository? feed}) async {
+class _Stocks extends Fake implements StockRepository {}
+
+const _indices = [
+  MarketInstrument(code: 'IHSG', name: 'Indeks Harga Saham Gabungan', aliases: ['COMPOSITE', 'JCI']),
+  MarketInstrument(code: 'LQ45', name: 'Indeks LQ45', position: 1),
+];
+
+FakeDependencies _withIndices({FakeFeedRepository? feed, CommunityStockSearch? stockSearch}) {
+  final stocks = _Stocks();
+  MarketInstrumentDirectory.forSource(stocks).replace(_indices);
+  return FakeDependencies(
+    feed: feed,
+    stocks: stocks,
+    callbacks: CommunityCallbacks(stockSearch: stockSearch),
+  );
+}
+
+Future<void> _pump(
+  WidgetTester tester,
+  Widget child, {
+  FakeFeedRepository? feed,
+  FakeDependencies? dependencies,
+}) async {
   tester.view.physicalSize = const Size(900, 1800);
   tester.view.devicePixelRatio = 1;
   addTearDown(tester.view.reset);
@@ -89,7 +111,7 @@ Future<void> _pump(WidgetTester tester, Widget child, {FakeFeedRepository? feed}
       supportedLocales: CommunityLocalizations.supportedLocales,
       home: Scaffold(
         body: CommunityScope(
-          dependencies: FakeDependencies(feed: feed),
+          dependencies: dependencies ?? FakeDependencies(feed: feed),
           child: SingleChildScrollView(child: child),
         ),
       ),
@@ -289,6 +311,62 @@ void main() {
   });
 
   group('composer', () {
+    testWidgets('code search offers stocks only, never indices', (tester) async {
+      final queries = <String>[];
+      await _pump(
+        tester,
+        const CommunityComposePost(),
+        dependencies: _withIndices(
+          feed: _IdeaFeed(),
+          stockSearch: (query) async {
+            queries.add(query);
+            return const [
+              StockSuggestion(code: 'BBCA', name: 'Bank Central Asia'),
+              StockSuggestion(code: 'COMPOSITE', name: 'IHSG'),
+              StockSuggestion(code: 'IDX30', name: 'Indeks IDX30', kind: MarketInstrumentKind.stockIndex),
+              StockSuggestion(code: 'BBRI', name: 'Bank Rakyat Indonesia'),
+            ];
+          },
+        ),
+      );
+      await tester.tap(find.byKey(const ValueKey('compose-add-idea')));
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byKey(const ValueKey('idea-stock')), 'BB');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+
+      expect(queries, ['BB']);
+      expect(find.byKey(const ValueKey('idea-stock-BBCA')), findsOneWidget);
+      expect(find.byKey(const ValueKey('idea-stock-BBRI')), findsOneWidget);
+      expect(find.byKey(const ValueKey('idea-stock-COMPOSITE')), findsNothing);
+      expect(find.byKey(const ValueKey('idea-stock-IDX30')), findsNothing);
+
+      await tester.tap(find.byKey(const ValueKey('idea-stock-BBRI')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(find.byKey(const ValueKey('idea-stock'))).controller!.text, 'BBRI');
+      expect(find.byKey(const ValueKey('idea-stock-BBCA')), findsNothing);
+    });
+
+    testWidgets('an index typed by hand is flagged and not posted', (tester) async {
+      final feed = _IdeaFeed();
+      await _pump(tester, const CommunityComposePost(), dependencies: _withIndices(feed: feed));
+      await tester.enterText(find.byType(CommunityComposerField), r'Pantau $IHSG dan $BBCA');
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('compose-add-idea')));
+      await tester.pumpAndSettle();
+
+      expect(tester.widget<TextField>(find.byKey(const ValueKey('idea-stock'))).controller!.text, 'BBCA');
+
+      await tester.enterText(find.byKey(const ValueKey('idea-stock')), 'jci');
+      await tester.pump();
+      expect(find.text('Jejak ide hanya untuk saham, bukan indeks.'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilledButton, 'Kirim'));
+      await tester.pumpAndSettle();
+      expect(feed.created, isEmpty);
+    });
+
     testWidgets('offers the idea tool only when the server allows it', (tester) async {
       await _pump(tester, const CommunityComposePost(), feed: _IdeaFeed());
       expect(find.byKey(const ValueKey('compose-add-idea')), findsOneWidget);

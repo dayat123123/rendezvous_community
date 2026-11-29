@@ -22,6 +22,7 @@ import 'package:rendezvous_community/src/features/feed/presentation/builders/com
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/comment_controls.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/quoted_post_card.dart';
 import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
+import 'package:rendezvous_community/src/features/idea/presentation/idea_stocks.dart';
 import 'package:rendezvous_community/src/features/idea/presentation/widgets/idea_editor.dart';
 import 'package:rendezvous_community/src/features/legal/presentation/widgets/community_consent_flow.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
@@ -145,6 +146,7 @@ class CommunityComposePost extends StatelessWidget {
           media: deps.media,
           consent: communityConsentGate(context),
           drafts: drafts,
+          isIndex: ideaIndexCheck(context),
           draft: resumed,
           quoted: quoted,
         ),

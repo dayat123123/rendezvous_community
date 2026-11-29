@@ -597,7 +597,7 @@
   "errorInvalidIdea": "Ide tidak valid. Periksa kembali isinya.",
   "errorInvalidIdeaPrice": "Target dan harga batas harus bilangan bulat sesuai fraksi harga BEI.",
   "errorInvalidIdeaLevels": "Target harus searah dengan ide dari harga terakhir, dan harga batas di sisi sebaliknya.",
-  "errorIdeaIndexNotAllowed": "Ide hanya untuk saham, bukan indeks.",
+  "errorIdeaIndexNotAllowed": "Jejak ide hanya untuk saham, bukan indeks.",
   "errorIdeaStockNotMentioned": "Sebutkan kode saham ide di isi postingan.",
   "errorIdeaNewAccount": "Akun baru belum bisa membuat ide.",
   "errorIdeaStockExcluded": "Saham ini tidak bisa dijadikan ide.",
