@@ -1606,6 +1606,17 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get ideaStockHint => 'Search a stock code, e.g. BBCA';
 
   @override
+  String get ideaMentionedLabel => 'From your post';
+
+  @override
+  String ideaStockMismatch(String codes, String code) {
+    return 'Your post mentions $codes, not \$$code. Pick the same stock or mention \$$code in the post.';
+  }
+
+  @override
+  String get errorIdeaStockMismatch => 'The idea stock must match the stock mentioned in the post.';
+
+  @override
   String get ideaDirectionLabel => 'Direction';
 
   @override

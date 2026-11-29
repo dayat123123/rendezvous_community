@@ -294,6 +294,23 @@ void main() {
       expect(cubit.state.ideaConfig?.openCount, 1);
     });
 
+    test('an idea on another stock than the post mentions is not sent', () async {
+      final feed = _IdeaFeed();
+      final cubit = ComposeCubit(feed: feed, media: _NoMedia());
+      await cubit.loadIdeaConfig();
+      cubit.bodyChanged(r'Pantau $BBCA');
+      cubit.addIdea(stockCode: 'BBRI');
+
+      expect(cubit.state.bodyStocks, ['BBCA']);
+      expect(cubit.state.ideaStockMismatch, isTrue);
+      expect(await cubit.submit(r'Pantau $BBCA'), isNull);
+      expect(feed.created, isEmpty);
+      expect((cubit.state.error! as CommunityException).code, 'idea_stock_mismatch');
+
+      expect(await cubit.submit(r'Pantau $BBCA dan $bbri'), isNotNull);
+      expect(feed.created.single['body'], r'Pantau $BBCA dan $bbri');
+    });
+
     test('an invalid idea is not sent', () async {
       final feed = _IdeaFeed();
       final cubit = ComposeCubit(feed: feed, media: _NoMedia());
@@ -313,6 +330,78 @@ void main() {
   });
 
   group('composer', () {
+    testWidgets('the editor points out a stock the post does not mention and offers the mentioned one', (tester) async {
+      await _pump(
+        tester,
+        const CommunityComposePost(initialStock: 'BBCA', initialAction: CommunityComposerAction.idea),
+        feed: _IdeaFeed(),
+      );
+      final stock = find.byKey(const ValueKey('idea-stock'));
+      expect(tester.widget<TextField>(stock).controller!.text, 'BBCA');
+      expect(find.byKey(const ValueKey('idea-stock-mismatch')), findsNothing);
+
+      await tester.enterText(stock, 'BBRI');
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(find.byKey(const ValueKey('idea-stock-mismatch')), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('idea-mentioned-BBCA')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(stock).controller!.text, 'BBCA');
+      expect(find.byKey(const ValueKey('idea-stock-mismatch')), findsNothing);
+    });
+
+    testWidgets('idea stock suggestions use the shared suggestion row', (tester) async {
+      await _pump(
+        tester,
+        CommunitySharedBuildersScope(
+          builders: CommunitySharedBuilders(
+            composerSuggestion: (context, d, fallback) =>
+                GestureDetector(onTap: d.onSelect, child: Text('row ${d.title} ${d.subtitle}')),
+          ),
+          child: const CommunityComposePost(initialAction: CommunityComposerAction.idea),
+        ),
+        dependencies: _withIndices(
+          feed: _IdeaFeed(),
+          stockSearch: (query) async => const [StockSuggestion(code: 'BBCA', name: 'Bank Central Asia')],
+        ),
+      );
+      await tester.enterText(find.byKey(const ValueKey('idea-stock')), 'BB');
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+
+      expect(find.text(r'row $BBCA Bank Central Asia'), findsOneWidget);
+      await tester.tap(find.text(r'row $BBCA Bank Central Asia'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(find.byKey(const ValueKey('idea-stock'))).controller!.text, 'BBCA');
+    });
+
+    testWidgets('an index stream never offers ideas', (tester) async {
+      await _pump(
+        tester,
+        const CommunityComposePost(initialStock: 'COMPOSITE', initialAction: CommunityComposerAction.idea),
+        dependencies: _withIndices(feed: _IdeaFeed()),
+      );
+
+      expect(find.byKey(const ValueKey('compose-add-idea')), findsNothing);
+      expect(find.byKey(const ValueKey('idea-editor')), findsNothing);
+    });
+
+    testWidgets('the host can turn ideas off for a composer', (tester) async {
+      await _pump(tester, const CommunityComposePost(initialStock: 'BBCA', allowIdea: false), feed: _IdeaFeed());
+
+      expect(find.byKey(const ValueKey('compose-add-idea')), findsNothing);
+    });
+
+    testWidgets('a stock stream still offers ideas', (tester) async {
+      await _pump(
+        tester,
+        const CommunityComposePost(initialStock: 'BBCA'),
+        dependencies: _withIndices(feed: _IdeaFeed()),
+      );
+
+      expect(find.byKey(const ValueKey('compose-add-idea')), findsOneWidget);
+    });
+
     testWidgets('with an idea the sentiment row only offers the two directions', (tester) async {
       await _pump(tester, const CommunityComposePost(initialAction: CommunityComposerAction.idea), feed: _IdeaFeed());
 

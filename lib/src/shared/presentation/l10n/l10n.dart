@@ -55,6 +55,7 @@ extension CommunityErrorText on CommunityLocalizations {
       'ideas_disabled' => errorIdeasDisabled,
       'invalid_idea' || 'invalid_idea_direction' || 'invalid_idea_horizon' || 'invalid_idea_stock' => errorInvalidIdea,
       'invalid_idea_draft' => ideaInvalidDraft,
+      'idea_stock_mismatch' => errorIdeaStockMismatch,
       'invalid_idea_price' => errorInvalidIdeaPrice,
       'invalid_idea_levels' => errorInvalidIdeaLevels,
       'idea_index_not_allowed' => errorIdeaIndexNotAllowed,

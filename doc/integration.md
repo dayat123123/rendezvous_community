@@ -14,7 +14,7 @@ dependencies:
   rendezvous_community:
     git:
       url: https://github.com/dayat123123/rendezvous_community.git
-      ref: v1.70.0            # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
+      ref: v1.71.0            # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
   flutter_localizations:
     sdk: flutter
 ```
@@ -404,7 +404,7 @@ Butuh server dengan migrasi `0218`. Bawaannya **mati** sampai Super Admin menyal
 - Pembaca bisa **Ikuti ide**. Penulis melihat jumlah pengikut dan bisa **Tutup ide** setelah konfirmasi.
 - Notifikasi baru `idea` saat ide selesai (digabung per hari). Jenis **Jejak ide** ikut di pengaturan notifikasi.
 
-**Tampilan kustom.** Editor ide bisa diganti lewat slot `CommunityFeedBuilders.ideaEditor` (`CommunityIdeaEditorDetails` membawa controller, saran saham, label, error, dan callback; `IdeaStockSuggestions` bisa dipakai ulang untuk daftar saran). Tombol pintas di luar composer bisa membuka composer langsung dengan editor ide lewat `CommunityComposerAction.idea`; tampilkan hanya bila `CommunityIdeas.maybeOf(context)?.available` bernilai true (dengarkan sebagai `ChangeNotifier`).
+**Tampilan kustom.** Editor ide bisa diganti lewat slot `CommunityFeedBuilders.ideaEditor` (`CommunityIdeaEditorDetails` membawa controller, saran saham, label, error, dan callback; `IdeaStockSuggestions` bisa dipakai ulang untuk daftar saran). Tombol pintas di luar composer bisa membuka composer langsung dengan editor ide lewat `CommunityComposerAction.idea`; tampilkan hanya bila `CommunityIdeas.maybeOf(context)?.available` bernilai true (dengarkan sebagai `ChangeNotifier`). Composer yang dibuka untuk indeks (`initialStock` ada di daftar indeks server) tidak menawarkan ide; host juga bisa mematikannya dengan `allowIdea: false` di `showCommunityComposer` / `CommunityComposePost`, mis. di halaman Stream indeks. Bila tulisan menyebut saham lain tetapi tidak menyebut saham ide, editor menampilkan peringatan (`CommunityIdeaEditorDetails.mismatchWarning`) dan chip saham dari tulisan (`mentionedStocks`), dan posting ditolak (`idea_stock_mismatch`). `$KODE` hanya ditambahkan otomatis bila tulisan belum menyebut saham apa pun. Saran saham di editor memakai slot `CommunitySharedBuilders.composerSuggestion` yang sama dengan saran `$` di kolom tulisan.
 
 **Kartu post kustom.** Bila OLT mengganti kartu post, tampilkan `PostIdeaCard(postId: post.id, idea: post.idea!)` saat `post.idea` tidak null. Widget ini memanggil ikuti dan tutup sendiri lewat `IdeaRepository`.
 

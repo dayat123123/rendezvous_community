@@ -53,6 +53,7 @@ Future<Post?> showCommunityComposer(
   CommunityComposerAction? initialAction,
   String? hintText,
   QuotedPost? quoted,
+  bool allowIdea = true,
 }) {
   final deps = CommunityScope.of(context);
   final features = context.getInheritedWidgetOfExactType<CommunityFeatureScope>()?.dependencies;
@@ -77,6 +78,7 @@ Future<Post?> showCommunityComposer(
               initialAction: initialAction,
               hintText: hintText,
               quoted: quoted,
+              allowIdea: allowIdea,
               autofocus: true,
               onPosted: (post) => Navigator.pop(dialogContext, post),
             ),
@@ -100,6 +102,7 @@ Future<Post?> showCommunityComposer(
               initialAction: initialAction,
               hintText: hintText,
               quoted: quoted,
+              allowIdea: allowIdea,
               autofocus: true,
               onPosted: (post) => Navigator.pop(pageContext, post),
             ),
@@ -122,6 +125,7 @@ class CommunityComposePost extends StatelessWidget {
     this.initialAction,
     this.hintText,
     this.quoted,
+    this.allowIdea = true,
   });
 
   final String? initialStock;
@@ -133,10 +137,13 @@ class CommunityComposePost extends StatelessWidget {
   final CommunityComposerAction? initialAction;
   final String? hintText;
   final QuotedPost? quoted;
+  final bool allowIdea;
 
   @override
   Widget build(BuildContext context) {
     final deps = CommunityScope.of(context);
+    final isIndex = ideaIndexCheck(context);
+    final stock = initialStock;
     final drafts = deps.callbacks.postDrafts ? context.communityFeatures?.drafts : null;
     final resumed = drafts == null || quoted != null ? null : draft;
     return CommunitySocialGate(
@@ -146,7 +153,8 @@ class CommunityComposePost extends StatelessWidget {
           media: deps.media,
           consent: communityConsentGate(context),
           drafts: drafts,
-          isIndex: ideaIndexCheck(context),
+          isIndex: isIndex,
+          allowIdea: allowIdea && (stock == null || !isIndex(stock)),
           draft: resumed,
           quoted: quoted,
         ),
@@ -202,6 +210,7 @@ class _ComposeViewState extends State<_ComposeView> {
   void initState() {
     super.initState();
     _controller.addListener(() => context.read<ComposeCubit>().bodyChanged(_controller.text));
+    context.read<ComposeCubit>().seedStocks(_controller.text);
     context.read<ComposeCubit>().loadCommentAudience();
     final ideas = context.read<ComposeCubit>().loadIdeaConfig();
     final sentiment = widget.initialSentiment;
@@ -422,6 +431,7 @@ class _ComposeViewState extends State<_ComposeView> {
                   enabled: !state.submitting,
                   onChanged: cubit.updateIdea,
                   onRemove: cubit.removeIdea,
+                  mentionedStocks: state.bodyStocks,
                 ),
               ],
               if (state.quoted != null) ...[

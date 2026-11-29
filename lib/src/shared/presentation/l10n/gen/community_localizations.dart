@@ -2918,6 +2918,24 @@ abstract class CommunityLocalizations {
   /// **'Cari kode saham, mis. BBCA'**
   String get ideaStockHint;
 
+  /// No description provided for @ideaMentionedLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari tulisan'**
+  String get ideaMentionedLabel;
+
+  /// No description provided for @ideaStockMismatch.
+  ///
+  /// In id, this message translates to:
+  /// **'Tulisan menyebut {codes}, bukan \${code}. Pilih saham yang sama atau sebutkan \${code} di tulisan.'**
+  String ideaStockMismatch(String codes, String code);
+
+  /// No description provided for @errorIdeaStockMismatch.
+  ///
+  /// In id, this message translates to:
+  /// **'Saham di ide harus sama dengan saham yang disebut di tulisan.'**
+  String get errorIdeaStockMismatch;
+
   /// No description provided for @ideaDirectionLabel.
   ///
   /// In id, this message translates to:

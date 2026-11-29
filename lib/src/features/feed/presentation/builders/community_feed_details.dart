@@ -597,6 +597,9 @@ class CommunityIdeaEditorDetails {
     this.stopError,
     this.levelsError,
     this.onRemove,
+    this.mentionedStocks = const [],
+    this.mentionedLabel = '',
+    this.mismatchWarning,
   });
 
   final IdeaDraft idea;
@@ -628,6 +631,14 @@ class CommunityIdeaEditorDetails {
   final String? stopError;
   final String? levelsError;
   final VoidCallback? onRemove;
+  final List<String> mentionedStocks;
+  final String mentionedLabel;
+  final String? mismatchWarning;
+
+  List<String> get otherMentioned => [
+    for (final code in mentionedStocks)
+      if (code != idea.code) code,
+  ];
 }
 
 class CommunityPollOptionDetails {

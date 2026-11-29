@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:freezed_annotation/freezed_annotation.dart';
 import 'package:logging/logging.dart';
@@ -49,6 +50,7 @@ abstract class ComposeState with _$ComposeState {
     QuotedPost? quoted,
     IdeaDraft? idea,
     IdeaConfig? ideaConfig,
+    @Default(<String>[]) List<String> bodyStocks,
   }) = _ComposeState;
 
   const ComposeState._();
@@ -68,6 +70,11 @@ abstract class ComposeState with _$ComposeState {
   bool get canAddIdea => ideaAvailable && poll == null && idea == null;
 
   Sentiment? get effectiveSentiment => idea?.direction.sentiment ?? sentiment;
+
+  bool get ideaStockMismatch {
+    final code = idea?.code;
+    return code != null && code.isNotEmpty && bodyStocks.isNotEmpty && !bodyStocks.contains(code);
+  }
 }
 
 class ComposeCubit extends Cubit<ComposeState> {
@@ -77,6 +84,7 @@ class ComposeCubit extends Cubit<ComposeState> {
     this._consent,
     this._drafts,
     this._isIndex,
+    this.allowIdea = true,
     PostDraft? draft,
     QuotedPost? quoted,
     this.draftDelay = const Duration(milliseconds: 1500),
@@ -94,6 +102,7 @@ class ComposeCubit extends Cubit<ComposeState> {
   final ConsentGate? _consent;
   final CommunityDrafts? _drafts;
   final bool Function(String code)? _isIndex;
+  final bool allowIdea;
   final Duration draftDelay;
   String _clientId;
   String _body;
@@ -108,7 +117,14 @@ class ComposeCubit extends Cubit<ComposeState> {
   void bodyChanged(String text) {
     if (text == _body) return;
     _body = text;
+    seedStocks(text);
     _scheduleDraft();
+  }
+
+  void seedStocks(String text) {
+    final stocks = _stocksIn(text);
+    if (isClosed || listEquals(stocks, state.bodyStocks)) return;
+    emit(state.copyWith(bodyStocks: stocks));
   }
 
   @override
@@ -188,7 +204,7 @@ class ComposeCubit extends Cubit<ComposeState> {
 
   Future<void> loadIdeaConfig() async {
     final feed = _feed;
-    if (feed is! IdeaRepository || state.quoted != null || state.ideaConfig != null) return;
+    if (!allowIdea || feed is! IdeaRepository || state.quoted != null || state.ideaConfig != null) return;
     try {
       final config = await (feed as IdeaRepository).ideaConfig();
       if (!isClosed) emit(state.copyWith(ideaConfig: config));
@@ -205,7 +221,7 @@ class ComposeCubit extends Cubit<ComposeState> {
   void addIdea({String? stockCode}) {
     if (!state.canAddIdea) return;
     final horizons = state.ideaConfig!.horizons;
-    final code = stockCode ?? extractCashtags(_body).where((c) => !_indexCode(c)).firstOrNull ?? '';
+    final code = stockCode ?? state.bodyStocks.firstOrNull ?? _stocksIn(_body).firstOrNull ?? '';
     final direction = state.sentiment == Sentiment.bearish ? IdeaDirection.bearish : IdeaDirection.bullish;
     emit(
       state.copyWith(
@@ -215,6 +231,11 @@ class ComposeCubit extends Cubit<ComposeState> {
   }
 
   bool _indexCode(String code) => _isIndex?.call(code) ?? false;
+
+  List<String> _stocksIn(String text) => {
+    for (final code in extractCashtags(text))
+      if (!_indexCode(code)) code.toUpperCase(),
+  }.toList();
 
   void updateIdea(IdeaDraft idea) {
     if (state.idea != null) emit(state.copyWith(idea: idea));
@@ -316,6 +337,10 @@ class ComposeCubit extends Cubit<ComposeState> {
     }
     if (idea != null && _indexCode(idea.code)) {
       _fail(const CommunityException(CommunityErrorKind.invalidInput, code: 'idea_index_not_allowed'));
+      return null;
+    }
+    if (idea != null && state.copyWith(bodyStocks: _stocksIn(text)).ideaStockMismatch) {
+      _fail(const CommunityException(CommunityErrorKind.invalidInput, code: 'idea_stock_mismatch'));
       return null;
     }
     emit(state.copyWith(submitting: true));

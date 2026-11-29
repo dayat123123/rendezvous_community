@@ -1597,6 +1597,17 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get ideaStockHint => 'Cari kode saham, mis. BBCA';
 
   @override
+  String get ideaMentionedLabel => 'Dari tulisan';
+
+  @override
+  String ideaStockMismatch(String codes, String code) {
+    return 'Tulisan menyebut $codes, bukan \$$code. Pilih saham yang sama atau sebutkan \$$code di tulisan.';
+  }
+
+  @override
+  String get errorIdeaStockMismatch => 'Saham di ide harus sama dengan saham yang disebut di tulisan.';
+
+  @override
   String get ideaDirectionLabel => 'Arah';
 
   @override

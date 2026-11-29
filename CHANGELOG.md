@@ -1,3 +1,10 @@
+## 1.71.0
+
+* **Jejak ide tidak ditawarkan di Stream indeks.** Composer yang dibuka dengan `initialStock` berupa indeks (mis. `COMPOSITE`/`IHSG`) tidak menampilkan tombol Ide dan mengabaikan `CommunityComposerAction.idea`. Parameter baru `allowIdea` di `showCommunityComposer` dan `CommunityComposePost` untuk mematikannya dari host.
+* **Saham ide sejalan dengan tulisan.** Bila tulisan menyebut saham lain (mis. `$BBCA`) tetapi tidak menyebut saham ide (`$BBRI`), editor menampilkan peringatan dan chip "Dari tulisan" untuk memilih saham yang sama, dan posting ditolak dengan pesan jelas (`idea_stock_mismatch`). `$KODE` hanya ditambahkan otomatis bila tulisan belum menyebut saham. Isi awal ide memakai saham pertama di tulisan, juga saat composer dibuka dari halaman saham.
+* **Saran saham di editor ide seragam** dengan saran `$` di kolom tulisan: memakai slot `CommunitySharedBuilders.composerSuggestion`, wadah, dan tinggi maksimal yang sama.
+* API baru: `ComposeState.bodyStocks` / `ideaStockMismatch`, `ComposeCubit.seedStocks`, `CommunityIdeaEditorDetails.mentionedStocks` / `mentionedLabel` / `mismatchWarning` / `otherMentioned`, parameter `IdeaEditor.mentionedStocks`.
+
 ## 1.70.0
 
 * **Jejak ide: editor lebih ringkas dan bisa diganti host.**
