@@ -1742,7 +1742,7 @@ class CommunityLocalizationsId extends CommunityLocalizations {
       'Target harus searah dengan ide dari harga terakhir, dan harga batas di sisi sebaliknya.';
 
   @override
-  String get errorIdeaIndexNotAllowed => 'Ide hanya untuk saham, bukan indeks.';
+  String get errorIdeaIndexNotAllowed => 'Jejak ide hanya untuk saham, bukan indeks.';
 
   @override
   String get errorIdeaStockNotMentioned => 'Sebutkan kode saham ide di isi postingan.';

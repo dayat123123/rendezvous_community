@@ -526,7 +526,7 @@
   "errorInvalidIdea": "The idea isn't valid. Please check it again.",
   "errorInvalidIdeaPrice": "Target and stop must be whole numbers on the IDX tick size.",
   "errorInvalidIdeaLevels": "The target must be in the idea's direction from the last price, with the stop on the other side.",
-  "errorIdeaIndexNotAllowed": "Ideas are for stocks only, not indices.",
+  "errorIdeaIndexNotAllowed": "The idea tracker is for stocks only, not indices.",
   "errorIdeaStockNotMentioned": "Mention the idea's stock code in the post.",
   "errorIdeaNewAccount": "New accounts can't create ideas yet.",
   "errorIdeaStockExcluded": "This stock can't be used for an idea.",

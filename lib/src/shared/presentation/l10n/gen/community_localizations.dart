@@ -3155,7 +3155,7 @@ abstract class CommunityLocalizations {
   /// No description provided for @errorIdeaIndexNotAllowed.
   ///
   /// In id, this message translates to:
-  /// **'Ide hanya untuk saham, bukan indeks.'**
+  /// **'Jejak ide hanya untuk saham, bukan indeks.'**
   String get errorIdeaIndexNotAllowed;
 
   /// No description provided for @errorIdeaStockNotMentioned.

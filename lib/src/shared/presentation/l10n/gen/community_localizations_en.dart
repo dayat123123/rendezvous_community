@@ -1751,7 +1751,7 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
       'The target must be in the idea\'s direction from the last price, with the stop on the other side.';
 
   @override
-  String get errorIdeaIndexNotAllowed => 'Ideas are for stocks only, not indices.';
+  String get errorIdeaIndexNotAllowed => 'The idea tracker is for stocks only, not indices.';
 
   @override
   String get errorIdeaStockNotMentioned => 'Mention the idea\'s stock code in the post.';

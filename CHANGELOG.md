@@ -1,3 +1,7 @@
+## 1.69.1
+
+* **Jejak ide hanya untuk saham.** Pencarian kode di editor ide kini menampilkan saran dari `stockSearch` tanpa indeks: hasil bertipe indeks dan kode yang ada di daftar indeks server (termasuk alias seperti `IHSG`/`COMPOSITE`) dibuang. Isi otomatis dari `$KODE` di postingan melewati indeks, dan kode indeks yang diketik manual ditandai "Jejak ide hanya untuk saham, bukan indeks." serta tidak dikirim.
+
 ## 1.69.0
 
 * **Jejak ide.** Butuh server `0218`. Mati sampai Super Admin menyalakannya di Hub.

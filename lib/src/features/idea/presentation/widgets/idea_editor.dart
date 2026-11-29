@@ -1,6 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
+import 'package:rendezvous_community/src/features/idea/presentation/idea_stocks.dart';
+import 'package:rendezvous_community/src/features/stocks/domain/entities/stock_suggestion.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 
@@ -28,6 +32,9 @@ class _IdeaEditorState extends State<IdeaEditor> {
   late final _stock = TextEditingController(text: widget.idea.stockCode);
   late final _target = TextEditingController(text: widget.idea.targetPrice?.toString() ?? '');
   late final _stop = TextEditingController(text: widget.idea.stopPrice?.toString() ?? '');
+  List<StockSuggestion> _suggestions = const [];
+  Timer? _debounce;
+  int _request = 0;
 
   @override
   void didUpdateWidget(IdeaEditor oldWidget) {
@@ -41,6 +48,7 @@ class _IdeaEditorState extends State<IdeaEditor> {
 
   @override
   void dispose() {
+    _debounce?.cancel();
     _stock.dispose();
     _target.dispose();
     _stop.dispose();
@@ -48,6 +56,32 @@ class _IdeaEditorState extends State<IdeaEditor> {
   }
 
   void _change(IdeaDraft Function(IdeaDraft idea) update) => widget.onChanged(update(widget.idea));
+
+  void _onStockTyped(String text) {
+    _change((i) => i.copyWith(stockCode: text.toUpperCase()));
+    _debounce?.cancel();
+    final request = ++_request;
+    if (text.trim().isEmpty) {
+      setState(() => _suggestions = const []);
+      return;
+    }
+    _debounce = Timer(const Duration(milliseconds: 250), () async {
+      final results = await ideaStockSuggestions(context, text).catchError((Object _) => const <StockSuggestion>[]);
+      if (mounted && request == _request) setState(() => _suggestions = results);
+    });
+  }
+
+  void _pickStock(StockSuggestion stock) {
+    _debounce?.cancel();
+    _request++;
+    final code = stock.code.toUpperCase();
+    _stock.value = TextEditingValue(
+      text: code,
+      selection: TextSelection.collapsed(offset: code.length),
+    );
+    setState(() => _suggestions = const []);
+    _change((i) => i.copyWith(stockCode: code));
+  }
 
   String? _priceError(BuildContext context, int? price) {
     if (price == null || isIdxPrice(price)) return null;
@@ -73,7 +107,13 @@ class _IdeaEditorState extends State<IdeaEditor> {
       enabledBorder: border,
     );
     final code = idea.code;
-    final stockError = code.isNotEmpty && !ideaStockPattern.hasMatch(code) ? l10n.ideaProblemStock : null;
+    final stockError = code.isEmpty
+        ? null
+        : !ideaStockPattern.hasMatch(code)
+        ? l10n.ideaProblemStock
+        : ideaIndexCheck(context)(code)
+        ? l10n.errorIdeaIndexNotAllowed
+        : null;
     final levelsError = idea.problem == IdeaDraftProblem.levels ? l10n.ideaProblemLevels : null;
     final digits = [FilteringTextInputFormatter.digitsOnly, LengthLimitingTextInputFormatter(7)];
     Widget priceField(Key key, TextEditingController controller, String label, int? value, ValueChanged<int?> onSet) {
@@ -132,8 +172,29 @@ class _IdeaEditorState extends State<IdeaEditor> {
                       LengthLimitingTextInputFormatter(12),
                     ],
                     decoration: decoration(l10n.ideaStockLabel, error: stockError).copyWith(prefixText: r'$'),
-                    onChanged: (text) => _change((i) => i.copyWith(stockCode: text.toUpperCase())),
+                    onChanged: _onStockTyped,
                   ),
+                  if (_suggestions.isNotEmpty)
+                    Material(
+                      key: const ValueKey('idea-stock-suggestions'),
+                      shape: RoundedRectangleBorder(borderRadius: style.radii.cardRadius, side: style.borderSide),
+                      color: style.surface,
+                      clipBehavior: Clip.antiAlias,
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          for (final stock in _suggestions)
+                            ListTile(
+                              key: ValueKey('idea-stock-${stock.code.toUpperCase()}'),
+                              dense: true,
+                              leading: Icon(Icons.show_chart, color: style.textSecondary),
+                              title: Text('\$${stock.code.toUpperCase()}', style: style.typography.label),
+                              subtitle: stock.name == null ? null : Text(stock.name!, style: style.typography.meta),
+                              onTap: enabled ? () => _pickStock(stock) : null,
+                            ),
+                        ],
+                      ),
+                    ),
                   SizedBox(height: spacing.md),
                   Text(l10n.ideaDirectionLabel, style: style.typography.meta),
                   SizedBox(height: spacing.xs),
