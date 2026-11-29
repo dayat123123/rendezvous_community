@@ -609,6 +609,7 @@
   "errorIdeaFinished": "Ide ini sudah selesai.",
   "errorIdeaFollowLimit": "Batas ide yang Anda ikuti sudah tercapai.",
   "sharedPostUnavailable": "Post tidak tersedia",
+  "imageUnavailable": "Gambar tidak tersedia",
   "sharedPostLabel": "Post",
   "linkOpenTitle": "Buka tautan?",
   "linkOpenBody": "Anda akan membuka {domain} di luar aplikasi. Pastikan Anda mempercayai situs ini.",

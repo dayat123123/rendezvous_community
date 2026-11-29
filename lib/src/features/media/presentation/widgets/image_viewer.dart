@@ -213,7 +213,7 @@ class _ImageViewer extends StatelessWidget {
       placeholder: const Center(
         child: SizedBox.square(dimension: 28, child: CircularProgressIndicator(strokeWidth: 2.5, color: _muted)),
       ),
-      error: const Center(child: Icon(Icons.broken_image_outlined, color: _muted, size: 44)),
+      error: const CommunityImageUnavailable(color: _muted, iconSize: 44),
     );
   }
 

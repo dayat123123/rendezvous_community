@@ -1787,6 +1787,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get sharedPostUnavailable => 'Post unavailable';
 
   @override
+  String get imageUnavailable => 'Image unavailable';
+
+  @override
   String get sharedPostLabel => 'Post';
 
   @override

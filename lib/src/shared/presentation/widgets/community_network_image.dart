@@ -5,6 +5,7 @@ import 'package:rendezvous_community/src/core/storage/image_disk_cache.dart';
 import 'package:rendezvous_community/src/shared/presentation/builders/community_shared_builders.dart';
 import 'package:rendezvous_community/src/shared/presentation/builders/community_shared_details.dart';
 import 'package:rendezvous_community/src/shared/presentation/images/community_image_provider.dart';
+import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 
 CommunityImageProvider communityImageProvider(
@@ -111,7 +112,48 @@ class _DefaultImagePlaceholder extends StatelessWidget {
     return SizedBox.expand(
       child: ColoredBox(
         color: style.skeleton,
-        child: details.failed ? Center(child: Icon(Icons.broken_image_outlined, color: style.textTertiary)) : null,
+        child: details.failed ? CommunityImageUnavailable(color: style.textTertiary) : null,
+      ),
+    );
+  }
+}
+
+class CommunityImageUnavailable extends StatelessWidget {
+  const CommunityImageUnavailable({super.key, required this.color, this.iconSize = 24});
+
+  final Color color;
+  final double iconSize;
+
+  @override
+  Widget build(BuildContext context) {
+    final label = context.communityL10n.imageUnavailable;
+    final style = CommunityStyle.of(context);
+    return Semantics(
+      label: label,
+      image: true,
+      excludeSemantics: true,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final roomy = constraints.maxWidth >= 120 && constraints.maxHeight >= 72;
+          return Center(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(Icons.broken_image_outlined, color: color, size: iconSize),
+                if (roomy) ...[
+                  SizedBox(height: style.spacing.xs),
+                  Text(
+                    label,
+                    textAlign: TextAlign.center,
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: style.typography.meta.copyWith(color: color),
+                  ),
+                ],
+              ],
+            ),
+          );
+        },
       ),
     );
   }

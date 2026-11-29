@@ -3224,6 +3224,12 @@ abstract class CommunityLocalizations {
   /// **'Post tidak tersedia'**
   String get sharedPostUnavailable;
 
+  /// No description provided for @imageUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Gambar tidak tersedia'**
+  String get imageUnavailable;
+
   /// No description provided for @sharedPostLabel.
   ///
   /// In id, this message translates to:
