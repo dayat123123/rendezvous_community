@@ -7,6 +7,8 @@ import 'package:rendezvous_community/src/features/feed/presentation/builders/com
 import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
 import 'package:rendezvous_community/src/features/idea/presentation/idea_stocks.dart';
 import 'package:rendezvous_community/src/features/stocks/domain/entities/stock_suggestion.dart';
+import 'package:rendezvous_community/src/shared/presentation/builders/community_shared_builders.dart';
+import 'package:rendezvous_community/src/shared/presentation/builders/community_shared_details.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 
@@ -18,6 +20,7 @@ class IdeaEditor extends StatefulWidget {
     required this.enabled,
     required this.onChanged,
     this.onRemove,
+    this.mentionedStocks = const [],
   });
 
   final IdeaDraft idea;
@@ -25,6 +28,7 @@ class IdeaEditor extends StatefulWidget {
   final bool enabled;
   final ValueChanged<IdeaDraft> onChanged;
   final VoidCallback? onRemove;
+  final List<String> mentionedStocks;
 
   @override
   State<IdeaEditor> createState() => _IdeaEditorState();
@@ -94,6 +98,8 @@ class _IdeaEditorState extends State<IdeaEditor> {
     final config = widget.config;
     final enabled = widget.enabled;
     final code = idea.code;
+    final mentioned = widget.mentionedStocks;
+    final mismatch = code.isNotEmpty && mentioned.isNotEmpty && !mentioned.contains(code);
     String? priceError(int? price) =>
         price == null || isIdxPrice(price) ? null : l10n.ideaProblemPrice(idxTickSize(price));
     String? tickHint(int? price) => price == null ? null : l10n.ideaTickHint(idxTickSize(price));
@@ -133,6 +139,9 @@ class _IdeaEditorState extends State<IdeaEditor> {
       disclaimer: l10n.ideaDisclaimer,
       removeLabel: l10n.ideaRemove,
       onRemove: enabled ? widget.onRemove : null,
+      mentionedStocks: mentioned,
+      mentionedLabel: l10n.ideaMentionedLabel,
+      mismatchWarning: mismatch ? l10n.ideaStockMismatch(mentioned.map((c) => '\$$c').join(', '), code) : null,
     );
     return buildFeedPart((b) => b.ideaEditor, context, details, _DefaultIdeaEditor(details: details));
   }
@@ -226,6 +235,31 @@ class _DefaultIdeaEditor extends StatelessWidget {
                     onChanged: d.onStockChanged,
                   ),
                   if (d.suggestions.isNotEmpty) IdeaStockSuggestions(details: d),
+                  if (d.otherMentioned.isNotEmpty) ...[
+                    SizedBox(height: spacing.xs),
+                    Wrap(
+                      spacing: spacing.xs,
+                      runSpacing: spacing.xs,
+                      crossAxisAlignment: WrapCrossAlignment.center,
+                      children: [
+                        Text(d.mentionedLabel, style: style.typography.meta),
+                        for (final code in d.otherMentioned)
+                          ActionChip(
+                            key: ValueKey('idea-mentioned-$code'),
+                            label: Text('\$$code'),
+                            onPressed: d.enabled ? () => d.onPickStock(StockSuggestion(code: code)) : null,
+                          ),
+                      ],
+                    ),
+                  ],
+                  if (d.mismatchWarning case final warning?) ...[
+                    SizedBox(height: spacing.xs),
+                    Text(
+                      warning,
+                      key: const ValueKey('idea-stock-mismatch'),
+                      style: style.typography.meta.copyWith(color: style.danger),
+                    ),
+                  ],
                   SizedBox(height: spacing.md),
                   Text(d.horizonLabel, style: style.typography.meta),
                   SizedBox(height: spacing.xs),
@@ -303,19 +337,43 @@ class IdeaStockSuggestions extends StatelessWidget {
         shape: RoundedRectangleBorder(borderRadius: style.radii.cardRadius, side: style.borderSide),
         color: style.surface,
         clipBehavior: Clip.antiAlias,
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final stock in d.suggestions)
-              ListTile(
-                key: ValueKey('idea-stock-${stock.code.toUpperCase()}'),
-                dense: true,
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxHeight: 240),
+          child: ListView.builder(
+            addAutomaticKeepAlives: false,
+            shrinkWrap: true,
+            padding: EdgeInsets.symmetric(vertical: style.spacing.xs),
+            itemCount: d.suggestions.length,
+            itemBuilder: (context, i) {
+              final stock = d.suggestions[i];
+              final code = stock.code.toUpperCase();
+              final row = CommunityComposerSuggestionDetails(
+                kind: CommunitySuggestionKind.stock,
+                title: '\$$code',
+                subtitle: stock.name,
                 leading: Icon(Icons.show_chart, color: style.textSecondary),
-                title: Text('\$${stock.code.toUpperCase()}', style: style.typography.label),
-                subtitle: stock.name == null ? null : Text(stock.name!, style: style.typography.meta),
-                onTap: d.enabled ? () => d.onPickStock(stock) : null,
-              ),
-          ],
+                highlighted: false,
+                onSelect: () {
+                  if (d.enabled) d.onPickStock(stock);
+                },
+              );
+              return KeyedSubtree(
+                key: ValueKey('idea-stock-$code'),
+                child: buildSharedPart(
+                  (b) => b.composerSuggestion,
+                  context,
+                  row,
+                  ListTile(
+                    dense: true,
+                    leading: row.leading,
+                    title: Text(row.title, style: style.typography.label),
+                    subtitle: stock.name == null ? null : Text(stock.name!, style: style.typography.meta),
+                    onTap: row.onSelect,
+                  ),
+                ),
+              );
+            },
+          ),
         ),
       ),
     );
