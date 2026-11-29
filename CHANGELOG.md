@@ -1,3 +1,12 @@
+## 1.68.0
+
+* **Tautan profil.** Butuh server `0217` + `share-link` 0.1.7. Memakai flag `post_links` yang sama dengan tautan post.
+  * Menu ⋮ di halaman profil (sendiri, orang lain, akun resmi) mendapat **Salin tautan profil** dan, di Android/iOS/macOS, **Bagikan profil**. Tidak muncul untuk profil yang diblokir.
+  * Fungsi baru `openCommunityShareLink(context, uri)` menangani tautan masuk `/p/<kode>` dan `/u/<handle>` sekaligus. `openCommunityProfileLink` khusus `/u/<handle>`. Profil yang tidak tersedia menampilkan pesan.
+  * Tautan profil yang diklik di dalam app langsung membuka profil tanpa dialog tautan luar.
+  * API baru: `ProfileLink`, `ProfileLinkRepository` (diimplementasikan `ChatExtrasRepositoryImpl`), `communityProfileLinkHandle(uri)`, `communityProfileLinks(context)`, `CommunityProfileDetails.onCopyLink` / `onShareLink`. Kode error `profile_not_found` punya teks sendiri.
+  * Android perlu `pathPrefix="/u/"` dan host `u` di intent-filter; lihat `doc/integration.md`.
+
 ## 1.67.0
 
 * **Kutip post.** Butuh server `0214`.

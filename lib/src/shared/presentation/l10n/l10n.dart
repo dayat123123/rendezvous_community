@@ -51,6 +51,7 @@ extension CommunityErrorText on CommunityLocalizations {
       'user_muted' => errorUserMuted,
       'comments_off' => errorCommentsOff,
       'share_links_disabled' => errorShareLinksDisabled,
+      'profile_not_found' => profileNotFound,
       'quoted_post_not_found' => errorQuotedPostNotFound,
       'quote_not_allowed' => errorQuoteNotAllowed,
       'quote_unsupported' => errorQuoteUnsupported,

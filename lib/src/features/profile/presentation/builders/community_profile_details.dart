@@ -19,6 +19,8 @@ class CommunityProfileDetails {
     this.onOfficialContact,
     this.onOpenFollowers,
     this.onOpenFollowing,
+    this.onCopyLink,
+    this.onShareLink,
   });
 
   final UserProfile profile;
@@ -36,6 +38,10 @@ class CommunityProfileDetails {
   final VoidCallback? onOfficialContact;
   final VoidCallback? onOpenFollowers;
   final VoidCallback? onOpenFollowing;
+  final VoidCallback? onCopyLink;
+  final VoidCallback? onShareLink;
+
+  bool get hasMenu => !isMe || onCopyLink != null || onShareLink != null;
 
   bool get isMe => profile.isMe;
 

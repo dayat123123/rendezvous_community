@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/core/text/social_text_parser.dart';
 import 'package:rendezvous_community/src/features/post_links/presentation/post_link_actions.dart';
+import 'package:rendezvous_community/src/features/post_links/presentation/profile_link_actions.dart';
 import 'package:rendezvous_community/src/shared/presentation/builders/community_shared_builders.dart';
 import 'package:rendezvous_community/src/shared/presentation/builders/community_shared_details.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
@@ -23,6 +24,12 @@ Future<bool> openCommunityLink(BuildContext context, Uri uri, {CommunityLinkLaun
   if (!context.mounted) return false;
   if (postId != null) {
     CommunityNavigator.openPost(context, postId);
+    return true;
+  }
+  final profile = await resolveCommunityProfileLink(context, safe);
+  if (!context.mounted) return false;
+  if (profile != null) {
+    CommunityNavigator.openUser(context, profile);
     return true;
   }
   final l10n = context.communityL10n;

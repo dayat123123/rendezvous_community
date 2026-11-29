@@ -24,10 +24,10 @@ bool get communityCanShareToApps =>
       _ => false,
     };
 
-Future<bool> copyCommunityPostLink(BuildContext context, PostLinkRepository links, String postId) async {
+Future<bool> copyCommunityLink(BuildContext context, Future<Uri> Function() load) async {
   try {
-    final link = await links.postLink(postId);
-    await Clipboard.setData(ClipboardData(text: link.url.toString()));
+    final url = await load();
+    await Clipboard.setData(ClipboardData(text: url.toString()));
     if (context.mounted) showCommunityMessage(context, context.communityL10n.postLinkCopied);
     return true;
   } catch (error) {
@@ -36,18 +36,24 @@ Future<bool> copyCommunityPostLink(BuildContext context, PostLinkRepository link
   }
 }
 
-Future<bool> shareCommunityPostLink(BuildContext context, PostLinkRepository links, String postId) async {
+Future<bool> shareCommunityLink(BuildContext context, Future<Uri> Function() load) async {
   final box = context.findRenderObject();
   final origin = box is RenderBox && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null;
   try {
-    final link = await links.postLink(postId);
-    await SharePlus.instance.share(ShareParams(text: link.url.toString(), sharePositionOrigin: origin));
+    final url = await load();
+    await SharePlus.instance.share(ShareParams(text: url.toString(), sharePositionOrigin: origin));
     return true;
   } catch (error) {
     if (context.mounted) showCommunityError(context, error);
     return false;
   }
 }
+
+Future<bool> copyCommunityPostLink(BuildContext context, PostLinkRepository links, String postId) =>
+    copyCommunityLink(context, () async => (await links.postLink(postId)).url);
+
+Future<bool> shareCommunityPostLink(BuildContext context, PostLinkRepository links, String postId) =>
+    shareCommunityLink(context, () async => (await links.postLink(postId)).url);
 
 Future<String?> resolveCommunityPostLink(BuildContext context, Uri uri) async {
   final code = communityPostLinkCode(uri);
