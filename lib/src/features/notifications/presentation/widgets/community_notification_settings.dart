@@ -66,6 +66,7 @@ String notificationTypeLabel(CommunityLocalizations l10n, String type) => switch
   'reply' => l10n.notifTypeReply,
   'mention' => l10n.notifTypeMention,
   'quote' => l10n.notifTypeQuote,
+  'idea' => l10n.notifTypeIdea,
   'like' => l10n.notifTypeLike,
   'follow' => l10n.notifTypeFollow,
   'message' => l10n.notifTypeMessage,

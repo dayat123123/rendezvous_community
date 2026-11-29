@@ -466,6 +466,10 @@ class CommunityComposeDetails {
     this.onPost,
     this.onPickImage,
     this.onAddPoll,
+    this.ideaAvailable = false,
+    this.hasIdea = false,
+    this.addIdeaLabel = '',
+    this.onAddIdea,
   });
 
   final TextEditingController controller;
@@ -479,6 +483,10 @@ class CommunityComposeDetails {
   final VoidCallback? onPost;
   final VoidCallback? onPickImage;
   final VoidCallback? onAddPoll;
+  final bool ideaAvailable;
+  final bool hasIdea;
+  final String addIdeaLabel;
+  final VoidCallback? onAddIdea;
 
   bool get canPost => onPost != null;
 }
@@ -490,6 +498,7 @@ class CommunityComposeSentimentDetails {
     required this.options,
     required this.labels,
     required this.onChanged,
+    this.locked = false,
   });
 
   final String title;
@@ -497,6 +506,7 @@ class CommunityComposeSentimentDetails {
   final List<Sentiment?> options;
   final List<String> labels;
   final ValueChanged<Sentiment?> onChanged;
+  final bool locked;
 }
 
 class CommunityComposeAuthorDetails {

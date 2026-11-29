@@ -16,6 +16,9 @@ import 'package:rendezvous_community/src/features/feed/domain/entities/pinned_po
 import 'package:rendezvous_community/src/features/feed/domain/entities/post.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/post_reaction.dart';
 import 'package:rendezvous_community/src/features/feed/domain/repositories/feed_repository.dart';
+import 'package:rendezvous_community/src/features/idea/data/idea_json.dart';
+import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
+import 'package:rendezvous_community/src/features/idea/domain/repositories/idea_repository.dart';
 import 'package:rendezvous_community/src/features/poll/domain/entities/poll.dart';
 import 'package:rendezvous_community/src/shared/data/models/attachment_model.dart';
 import 'package:rendezvous_community/src/shared/data/models/user_summary_model.dart';
@@ -33,7 +36,8 @@ class FeedRepositoryImpl
         CommentControlRepository,
         CommentSettingsRepository,
         PostReactionRepository,
-        QuoteRepository {
+        QuoteRepository,
+        IdeaRepository {
   FeedRepositoryImpl(this._api, [this._realtime, this._cache, DateTime Function()? clock])
     : _clock = clock ?? DateTime.now;
 
@@ -294,6 +298,39 @@ class FeedRepositoryImpl
     final posts = [for (final row in rows) FeedPostModel.fromJson(row).toEntity()];
     return Paged(posts, nextCursor: posts.length < limit ? null : posts.last.cursor);
   }
+
+  @override
+  Future<IdeaConfig> ideaConfig() async => parseIdeaConfig(await _api.rpcValue('idea_config'));
+
+  @override
+  Future<Post> createIdeaPost({
+    required String body,
+    required IdeaDraft idea,
+    List<Attachment> attachments = const [],
+    String? clientId,
+    CommentAudience? commentAudience,
+  }) async {
+    final rows = await _api.rpcRows('create_post', {
+      'p_body': lowercaseMentions(body),
+      'p_attachments': [for (final a in attachments) AttachmentModel.fromEntity(a).toJson()],
+      'p_client_id': clientId ?? _uuid.v4(),
+      'p_idea': idea.toJson(),
+      if (commentAudience != null) 'p_comment_audience': commentAudience.wire,
+    });
+    if (rows.isEmpty) throw const CommunityException(CommunityErrorKind.notFound);
+    return FeedPostModel.fromJson(rows.first).toEntity();
+  }
+
+  @override
+  Future<PostIdea> followIdea(String postId, {bool follow = true}) async =>
+      _idea(await _api.rpcValue('follow_post_idea', {'p_post_id': postId, 'p_follow': follow}));
+
+  @override
+  Future<PostIdea> closeIdea(String postId) async =>
+      _idea(await _api.rpcValue('close_post_idea', {'p_post_id': postId}));
+
+  PostIdea _idea(Object? json) =>
+      parsePostIdea(json) ?? (throw const CommunityException(CommunityErrorKind.notFound, code: 'idea_not_found'));
 
   @override
   Future<CommentAudience> getCommentAudience() async => (await getCommentSettings()).audience;

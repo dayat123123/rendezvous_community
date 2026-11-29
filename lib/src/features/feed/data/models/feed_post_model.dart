@@ -7,6 +7,7 @@ import 'package:rendezvous_community/src/features/feed/domain/entities/post.dart
 import 'package:rendezvous_community/src/features/feed/domain/entities/post_info_card.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/post_reaction.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/quoted_post.dart';
+import 'package:rendezvous_community/src/features/idea/data/idea_json.dart';
 import 'package:rendezvous_community/src/features/poll/data/models/poll_model.dart';
 import 'package:rendezvous_community/src/features/post/data/models/thread_comment_model.dart';
 import 'package:rendezvous_community/src/features/post/domain/entities/thread_comment.dart';
@@ -115,6 +116,7 @@ abstract class FeedPostModel with _$FeedPostModel {
     Map<String, dynamic>? quotedPost,
     int? quoteCount,
     bool? canQuote,
+    Map<String, dynamic>? idea,
   }) = _FeedPostModel;
 
   const FeedPostModel._();
@@ -160,6 +162,7 @@ abstract class FeedPostModel with _$FeedPostModel {
     quotedPost: parseQuotedPost(quotedPost),
     quoteCount: quoteCount ?? 0,
     canQuote: canQuote ?? false,
+    idea: parsePostIdea(idea),
   );
 
   ThreadComment? _parseTopComment() {

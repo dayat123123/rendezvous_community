@@ -1585,6 +1585,196 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get profileLinkUnavailable => 'Profil dari tautan ini tidak tersedia.';
 
   @override
+  String get ideaAdd => 'Ide';
+
+  @override
+  String get ideaEditorTitle => 'Jejak ide';
+
+  @override
+  String get ideaStockLabel => 'Kode saham';
+
+  @override
+  String get ideaDirectionLabel => 'Arah';
+
+  @override
+  String get ideaHorizonLabel => 'Jangka';
+
+  @override
+  String ideaHorizonDays(int days) {
+    return '$days hari bursa';
+  }
+
+  @override
+  String get ideaTargetLabel => 'Target (opsional)';
+
+  @override
+  String get ideaStopLabel => 'Harga batas (opsional)';
+
+  @override
+  String ideaTickHint(int tick) {
+    return 'Kelipatan $tick';
+  }
+
+  @override
+  String get ideaRemove => 'Hapus ide';
+
+  @override
+  String get ideaProblemStock => 'Masukkan kode saham yang valid.';
+
+  @override
+  String ideaProblemPrice(int tick) {
+    return 'Harga harus kelipatan $tick sesuai fraksi harga BEI.';
+  }
+
+  @override
+  String get ideaProblemLevels => 'Harga batas harus berada di sisi berlawanan dengan target.';
+
+  @override
+  String get ideaInvalidDraft => 'Lengkapi ide terlebih dahulu.';
+
+  @override
+  String get ideaComposeNote =>
+      'Ide dinilai dari harga penutupan harian dan tidak bisa diubah setelah terbit. Sentimen postingan mengikuti arah ide.';
+
+  @override
+  String ideaOpenCount(int open, int max) {
+    return '$open dari $max ide aktif';
+  }
+
+  @override
+  String get ideaDisclaimer => 'Catatan pengguna, bukan rekomendasi investasi';
+
+  @override
+  String get ideaStatusPending => 'Menunggu harga acuan';
+
+  @override
+  String get ideaStatusOpen => 'Berjalan';
+
+  @override
+  String get ideaStatusTargetHit => 'Target tercapai';
+
+  @override
+  String get ideaStatusStopHit => 'Harga batas tersentuh';
+
+  @override
+  String get ideaStatusExpired => 'Jangka berakhir';
+
+  @override
+  String get ideaStatusClosed => 'Ditutup penulis';
+
+  @override
+  String get ideaStatusVoid => 'Tidak dinilai';
+
+  @override
+  String ideaVoidReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'post_removed': 'Postingannya sudah tidak tersedia.',
+      'suspended': 'Saham tidak diperdagangkan cukup lama selama jangka ide.',
+      'price_gap': 'Ada aksi korporasi atau lonjakan harga di luar batas auto rejection bursa.',
+      'no_data': 'Data harga saham ini tidak tersedia.',
+      'target_at_entry': 'Target sudah terlewati pada harga acuan.',
+      'stop_at_entry': 'Harga batas sudah terlewati pada harga acuan.',
+      'moderator': 'Dibatalkan moderator.',
+      'author_closed': 'Ditutup penulis sebelum harga acuan ditetapkan.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaTarget => 'Target';
+
+  @override
+  String get ideaStop => 'Batas';
+
+  @override
+  String ideaDaysProgress(int used, int total) {
+    return 'Hari $used dari $total';
+  }
+
+  @override
+  String get ideaEntry => 'Harga acuan';
+
+  @override
+  String get ideaLastClose => 'Penutupan terakhir';
+
+  @override
+  String get ideaResult => 'Harga hasil';
+
+  @override
+  String get ideaChange => 'Perubahan dari acuan';
+
+  @override
+  String get ideaCloseRequested => 'Ditutup pada harga penutupan hari bursa berikutnya.';
+
+  @override
+  String get ideaFollow => 'Ikuti ide';
+
+  @override
+  String get ideaFollowing => 'Mengikuti ide';
+
+  @override
+  String get ideaClose => 'Tutup ide';
+
+  @override
+  String get ideaCloseBody =>
+      'Ide yang sudah berjalan ditutup pada harga penutupan hari bursa berikutnya. Ide yang belum punya harga acuan langsung tidak dinilai.';
+
+  @override
+  String get notifTypeIdea => 'Jejak ide';
+
+  @override
+  String notifIdeasFinished(int count) {
+    return '$count ide selesai dinilai';
+  }
+
+  @override
+  String get errorIdeasDisabled => 'Jejak ide belum diaktifkan.';
+
+  @override
+  String get errorInvalidIdea => 'Ide tidak valid. Periksa kembali isinya.';
+
+  @override
+  String get errorInvalidIdeaPrice => 'Target dan harga batas harus bilangan bulat sesuai fraksi harga BEI.';
+
+  @override
+  String get errorInvalidIdeaLevels =>
+      'Target harus searah dengan ide dari harga terakhir, dan harga batas di sisi sebaliknya.';
+
+  @override
+  String get errorIdeaIndexNotAllowed => 'Ide hanya untuk saham, bukan indeks.';
+
+  @override
+  String get errorIdeaStockNotMentioned => 'Sebutkan kode saham ide di isi postingan.';
+
+  @override
+  String get errorIdeaNewAccount => 'Akun baru belum bisa membuat ide.';
+
+  @override
+  String get errorIdeaStockExcluded => 'Saham ini tidak bisa dijadikan ide.';
+
+  @override
+  String get errorIdeaSpecialBoard => 'Saham di Papan Pemantauan Khusus tidak bisa dijadikan ide.';
+
+  @override
+  String get errorIdeaUnknownStock => 'Belum ada data harga untuk saham ini.';
+
+  @override
+  String get errorIdeaLimit => 'Batas ide aktif Anda sudah tercapai.';
+
+  @override
+  String get errorIdeaNotFound => 'Ide tidak ditemukan.';
+
+  @override
+  String get errorIdeaOwn => 'Anda tidak bisa mengikuti ide sendiri.';
+
+  @override
+  String get errorIdeaFinished => 'Ide ini sudah selesai.';
+
+  @override
+  String get errorIdeaFollowLimit => 'Batas ide yang Anda ikuti sudah tercapai.';
+
+  @override
   String get sharedPostUnavailable => 'Post tidak tersedia';
 
   @override

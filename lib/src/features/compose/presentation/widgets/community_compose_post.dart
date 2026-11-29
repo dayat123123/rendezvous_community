@@ -21,6 +21,8 @@ import 'package:rendezvous_community/src/features/feed/presentation/builders/com
 import 'package:rendezvous_community/src/features/feed/presentation/builders/community_feed_details.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/comment_controls.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/quoted_post_card.dart';
+import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
+import 'package:rendezvous_community/src/features/idea/presentation/widgets/idea_editor.dart';
 import 'package:rendezvous_community/src/features/legal/presentation/widgets/community_consent_flow.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
@@ -199,6 +201,7 @@ class _ComposeViewState extends State<_ComposeView> {
     super.initState();
     _controller.addListener(() => context.read<ComposeCubit>().bodyChanged(_controller.text));
     context.read<ComposeCubit>().loadCommentAudience();
+    context.read<ComposeCubit>().loadIdeaConfig();
     final sentiment = widget.initialSentiment;
     if (sentiment != null) context.read<ComposeCubit>().setSentiment(sentiment);
     switch (widget.initialAction) {
@@ -307,10 +310,11 @@ class _ComposeViewState extends State<_ComposeView> {
         final spacing = style.spacing;
         final sentiment = CommunityComposeSentimentDetails(
           title: l10n.sentimentLabel,
-          selected: state.sentiment,
+          selected: state.effectiveSentiment,
           options: const [Sentiment.bullish, Sentiment.bearish, Sentiment.neutral, null],
           labels: [l10n.sentimentBullish, l10n.sentimentBearish, l10n.sentimentNeutral, l10n.sentimentNone],
           onChanged: cubit.setSentiment,
+          locked: state.idea != null,
         );
         final toolbar = CommunityComposeDetails(
           controller: _controller,
@@ -324,6 +328,10 @@ class _ComposeViewState extends State<_ComposeView> {
           onPost: state.busy ? null : _submit,
           onPickImage: state.busy || !state.canAddImage ? null : _pickImage,
           onAddPoll: state.busy || !state.canAddPoll ? null : cubit.addPoll,
+          ideaAvailable: state.ideaAvailable,
+          hasIdea: state.idea != null,
+          addIdeaLabel: l10n.ideaAdd,
+          onAddIdea: state.busy || !state.canAddIdea ? null : cubit.addIdea,
         );
         final hint = style.typography.meta.copyWith(color: style.textSecondary);
         final bodyStyle = style.typography.body;
@@ -394,6 +402,16 @@ class _ComposeViewState extends State<_ComposeView> {
               ),
               buildFeedPart((b) => b.composeField, context, field, field.field),
               if (poll != null) ...[SizedBox(height: spacing.md), PollEditor(poll: poll, enabled: !state.submitting)],
+              if ((state.idea, state.ideaConfig) case (final IdeaDraft idea, final IdeaConfig config)) ...[
+                SizedBox(height: spacing.md),
+                IdeaEditor(
+                  idea: idea,
+                  config: config,
+                  enabled: !state.submitting,
+                  onChanged: cubit.updateIdea,
+                  onRemove: cubit.removeIdea,
+                ),
+              ],
               if (state.quoted != null) ...[
                 SizedBox(height: spacing.md),
                 QuotedPostCard(quoted: state.quoted!, source: 'compose', maxLines: 3),
@@ -510,7 +528,7 @@ class _DefaultComposeSentiment extends StatelessWidget {
                 label: details.labels[index],
                 icon: _icons[option],
                 selected: option == details.selected,
-                onTap: () => details.onChanged(option),
+                onTap: details.locked ? null : () => details.onChanged(option),
               ),
           ],
         ),
@@ -577,6 +595,13 @@ class _DefaultComposeToolbar extends StatelessWidget {
                     onPressed: details.onPickImage,
                   ),
                   _ComposeTool(icon: Icons.poll_outlined, label: details.addPollLabel, onPressed: details.onAddPoll),
+                  if (details.ideaAvailable)
+                    _ComposeTool(
+                      key: const ValueKey('compose-add-idea'),
+                      icon: Icons.track_changes,
+                      label: details.addIdeaLabel,
+                      onPressed: details.onAddIdea,
+                    ),
                 ],
               ),
             ),
@@ -607,7 +632,7 @@ class _DefaultComposeToolbar extends StatelessWidget {
 }
 
 class _ComposeTool extends StatelessWidget {
-  const _ComposeTool({required this.icon, required this.label, this.onPressed});
+  const _ComposeTool({super.key, required this.icon, required this.label, this.onPressed});
 
   final IconData icon;
   final String label;

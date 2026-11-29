@@ -1,3 +1,12 @@
+## 1.69.0
+
+* **Jejak ide.** Butuh server `0218`. Mati sampai Super Admin menyalakannya di Hub.
+  * Tombol **Ide** di composer (hanya bila `can_create`): kode saham, arah, jangka, target dan harga batas opsional dengan validasi fraksi harga BEI. Tidak bisa digabung polling, sentimen mengikuti arah ide, dan `$KODE` ditambahkan otomatis bila belum disebut.
+  * Kartu **Jejak ide** di postingan: status, level harga, harga acuan, perkembangan, hasil atau alasan tidak dinilai, dengan label "Catatan pengguna, bukan rekomendasi investasi". Tanpa skor akurasi atau peringkat.
+  * **Ikuti ide** untuk pembaca. Penulis melihat jumlah pengikut dan bisa **Tutup ide**.
+  * Notifikasi baru `NotificationType.idea` dan jenis **Jejak ide** di pengaturan notifikasi.
+  * API baru: `PostIdea`, `IdeaStatus`, `IdeaDirection`, `IdeaDraft`, `IdeaConfig`, `IdeaRepository` (diimplementasikan `FeedRepositoryImpl`), `Post.idea`, `idxTickSize`, `isIdxPrice`, `PostIdeaCard`, field ide di `CommunityComposeDetails`, dan `CommunityComposeSentimentDetails.locked`. Kode error ide punya teks sendiri.
+
 ## 1.68.0
 
 * **Tautan profil.** Butuh server `0217` + `share-link` 0.1.7. Memakai flag `post_links` yang sama dengan tautan post.

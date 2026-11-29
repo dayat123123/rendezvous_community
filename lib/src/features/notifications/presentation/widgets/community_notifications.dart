@@ -572,6 +572,7 @@ class _NotificationTile extends StatelessWidget {
       ),
       NotificationType.mention => l10n.notifMention(name),
       NotificationType.quote => l10n.notifQuotedPost(names),
+      NotificationType.idea => n.eventCount > 1 ? l10n.notifIdeasFinished(n.eventCount) : n.title ?? l10n.notifTypeIdea,
       NotificationType.like when n.targetType == 'post' => switch (n.reactionEmoji) {
         final String emoji when emoji != postLikeReaction => l10n.notifReactedPost(names, emoji),
         _ => l10n.notifLikedPost(names),
@@ -596,6 +597,7 @@ class _NotificationTile extends StatelessWidget {
       NotificationType.reply => Icons.reply,
       NotificationType.mention => Icons.alternate_email,
       NotificationType.quote => Icons.format_quote,
+      NotificationType.idea => Icons.track_changes,
       NotificationType.like => Icons.favorite,
       NotificationType.follow => Icons.person_add_alt,
       NotificationType.message => Icons.chat_bubble,
@@ -620,6 +622,7 @@ class _NotificationTile extends StatelessWidget {
       ].join('\n'),
       NotificationType.tradeActivity => activityText?.body ?? n.body,
       NotificationType.tradeShare => notificationTradeShareBody(l10n, n),
+      NotificationType.idea => n.eventCount > 1 ? null : n.body,
       _ => n.snippet,
     };
     final details = CommunityNotificationDetails(

@@ -43,6 +43,7 @@ _FeedPostModel _$FeedPostModelFromJson(Map<String, dynamic> json) => _FeedPostMo
   quotedPost: json['quoted_post'] as Map<String, dynamic>?,
   quoteCount: (json['quote_count'] as num?)?.toInt(),
   canQuote: json['can_quote'] as bool?,
+  idea: json['idea'] as Map<String, dynamic>?,
 );
 
 Map<String, dynamic> _$FeedPostModelToJson(_FeedPostModel instance) => <String, dynamic>{
@@ -78,6 +79,7 @@ Map<String, dynamic> _$FeedPostModelToJson(_FeedPostModel instance) => <String, 
   'quoted_post': instance.quotedPost,
   'quote_count': instance.quoteCount,
   'can_quote': instance.canQuote,
+  'idea': instance.idea,
 };
 
 _PostRowModel _$PostRowModelFromJson(Map<String, dynamic> json) => _PostRowModel(

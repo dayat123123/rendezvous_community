@@ -1594,6 +1594,196 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get profileLinkUnavailable => 'The profile from this link is not available.';
 
   @override
+  String get ideaAdd => 'Idea';
+
+  @override
+  String get ideaEditorTitle => 'Idea tracker';
+
+  @override
+  String get ideaStockLabel => 'Stock code';
+
+  @override
+  String get ideaDirectionLabel => 'Direction';
+
+  @override
+  String get ideaHorizonLabel => 'Horizon';
+
+  @override
+  String ideaHorizonDays(int days) {
+    return '$days trading days';
+  }
+
+  @override
+  String get ideaTargetLabel => 'Target (optional)';
+
+  @override
+  String get ideaStopLabel => 'Stop level (optional)';
+
+  @override
+  String ideaTickHint(int tick) {
+    return 'Multiple of $tick';
+  }
+
+  @override
+  String get ideaRemove => 'Remove idea';
+
+  @override
+  String get ideaProblemStock => 'Enter a valid stock code.';
+
+  @override
+  String ideaProblemPrice(int tick) {
+    return 'Price must be a multiple of $tick (IDX tick size).';
+  }
+
+  @override
+  String get ideaProblemLevels => 'The stop level must be on the opposite side of the target.';
+
+  @override
+  String get ideaInvalidDraft => 'Complete the idea first.';
+
+  @override
+  String get ideaComposeNote =>
+      'Ideas are scored from daily closing prices and can\'t be edited after posting. The post sentiment follows the idea direction.';
+
+  @override
+  String ideaOpenCount(int open, int max) {
+    return '$open of $max active ideas';
+  }
+
+  @override
+  String get ideaDisclaimer => 'A user\'s note, not investment advice';
+
+  @override
+  String get ideaStatusPending => 'Awaiting reference price';
+
+  @override
+  String get ideaStatusOpen => 'Running';
+
+  @override
+  String get ideaStatusTargetHit => 'Target reached';
+
+  @override
+  String get ideaStatusStopHit => 'Stop level touched';
+
+  @override
+  String get ideaStatusExpired => 'Horizon ended';
+
+  @override
+  String get ideaStatusClosed => 'Closed by author';
+
+  @override
+  String get ideaStatusVoid => 'Not scored';
+
+  @override
+  String ideaVoidReason(String reason) {
+    String _temp0 = intl.Intl.selectLogic(reason, {
+      'post_removed': 'The post is no longer available.',
+      'suspended': 'The stock wasn\'t traded long enough during the horizon.',
+      'price_gap': 'A corporate action or a price jump beyond the exchange auto-rejection limit.',
+      'no_data': 'No price data for this stock.',
+      'target_at_entry': 'The target was already passed at the reference price.',
+      'stop_at_entry': 'The stop level was already passed at the reference price.',
+      'moderator': 'Cancelled by a moderator.',
+      'author_closed': 'Closed by the author before the reference price was set.',
+      'other': '',
+    });
+    return '$_temp0';
+  }
+
+  @override
+  String get ideaTarget => 'Target';
+
+  @override
+  String get ideaStop => 'Stop';
+
+  @override
+  String ideaDaysProgress(int used, int total) {
+    return 'Day $used of $total';
+  }
+
+  @override
+  String get ideaEntry => 'Reference price';
+
+  @override
+  String get ideaLastClose => 'Last close';
+
+  @override
+  String get ideaResult => 'Result price';
+
+  @override
+  String get ideaChange => 'Change from reference';
+
+  @override
+  String get ideaCloseRequested => 'Closes at the next trading day\'s closing price.';
+
+  @override
+  String get ideaFollow => 'Follow idea';
+
+  @override
+  String get ideaFollowing => 'Following idea';
+
+  @override
+  String get ideaClose => 'Close idea';
+
+  @override
+  String get ideaCloseBody =>
+      'A running idea closes at the next trading day\'s closing price. An idea without a reference price yet is not scored.';
+
+  @override
+  String get notifTypeIdea => 'Ideas';
+
+  @override
+  String notifIdeasFinished(int count) {
+    return '$count ideas finished';
+  }
+
+  @override
+  String get errorIdeasDisabled => 'Ideas are not enabled yet.';
+
+  @override
+  String get errorInvalidIdea => 'The idea isn\'t valid. Please check it again.';
+
+  @override
+  String get errorInvalidIdeaPrice => 'Target and stop must be whole numbers on the IDX tick size.';
+
+  @override
+  String get errorInvalidIdeaLevels =>
+      'The target must be in the idea\'s direction from the last price, with the stop on the other side.';
+
+  @override
+  String get errorIdeaIndexNotAllowed => 'Ideas are for stocks only, not indices.';
+
+  @override
+  String get errorIdeaStockNotMentioned => 'Mention the idea\'s stock code in the post.';
+
+  @override
+  String get errorIdeaNewAccount => 'New accounts can\'t create ideas yet.';
+
+  @override
+  String get errorIdeaStockExcluded => 'This stock can\'t be used for an idea.';
+
+  @override
+  String get errorIdeaSpecialBoard => 'Stocks on the Special Monitoring Board can\'t be used for ideas.';
+
+  @override
+  String get errorIdeaUnknownStock => 'There\'s no price data for this stock yet.';
+
+  @override
+  String get errorIdeaLimit => 'You\'ve reached your limit of active ideas.';
+
+  @override
+  String get errorIdeaNotFound => 'Idea not found.';
+
+  @override
+  String get errorIdeaOwn => 'You can\'t follow your own idea.';
+
+  @override
+  String get errorIdeaFinished => 'This idea has already finished.';
+
+  @override
+  String get errorIdeaFollowLimit => 'You\'ve reached the limit of ideas you can follow.';
+
+  @override
   String get sharedPostUnavailable => 'Post unavailable';
 
   @override
