@@ -21,6 +21,7 @@ enum NotificationType {
   tradeActivity,
   tradeShare,
   quote,
+  idea,
 }
 
 const notificationTypeKeys = {

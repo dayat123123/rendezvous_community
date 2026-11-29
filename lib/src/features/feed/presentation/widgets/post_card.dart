@@ -19,6 +19,7 @@ import 'package:rendezvous_community/src/features/feed/presentation/widgets/post
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/post_reactions.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/quoted_post_card.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/sentiment_badge.dart';
+import 'package:rendezvous_community/src/features/idea/presentation/widgets/post_idea_card.dart';
 import 'package:rendezvous_community/src/features/link_preview/presentation/widgets/link_preview_card.dart';
 import 'package:rendezvous_community/src/features/media/presentation/widgets/attachment_grid.dart';
 import 'package:rendezvous_community/src/features/media/presentation/widgets/image_viewer.dart';
@@ -303,6 +304,11 @@ class _DefaultPostCard extends StatelessWidget {
               d,
               QuotedPostCard(quoted: post.quotedPost!, source: d.source, onTap: d.onOpenQuoted),
             ),
+          ),
+        if (post.idea case final idea?)
+          Padding(
+            padding: side.copyWith(top: spacing.sm),
+            child: PostIdeaCard(postId: post.id, idea: idea),
           ),
         if (!expanded) buildCommunityPart(builders.stockTags, context, d, const SizedBox.shrink()),
         Padding(

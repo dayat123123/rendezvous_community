@@ -2894,6 +2894,330 @@ abstract class CommunityLocalizations {
   /// **'Profil dari tautan ini tidak tersedia.'**
   String get profileLinkUnavailable;
 
+  /// No description provided for @ideaAdd.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide'**
+  String get ideaAdd;
+
+  /// No description provided for @ideaEditorTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Jejak ide'**
+  String get ideaEditorTitle;
+
+  /// No description provided for @ideaStockLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kode saham'**
+  String get ideaStockLabel;
+
+  /// No description provided for @ideaDirectionLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Arah'**
+  String get ideaDirectionLabel;
+
+  /// No description provided for @ideaHorizonLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Jangka'**
+  String get ideaHorizonLabel;
+
+  /// No description provided for @ideaHorizonDays.
+  ///
+  /// In id, this message translates to:
+  /// **'{days} hari bursa'**
+  String ideaHorizonDays(int days);
+
+  /// No description provided for @ideaTargetLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Target (opsional)'**
+  String get ideaTargetLabel;
+
+  /// No description provided for @ideaStopLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga batas (opsional)'**
+  String get ideaStopLabel;
+
+  /// No description provided for @ideaTickHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Kelipatan {tick}'**
+  String ideaTickHint(int tick);
+
+  /// No description provided for @ideaRemove.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus ide'**
+  String get ideaRemove;
+
+  /// No description provided for @ideaProblemStock.
+  ///
+  /// In id, this message translates to:
+  /// **'Masukkan kode saham yang valid.'**
+  String get ideaProblemStock;
+
+  /// No description provided for @ideaProblemPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga harus kelipatan {tick} sesuai fraksi harga BEI.'**
+  String ideaProblemPrice(int tick);
+
+  /// No description provided for @ideaProblemLevels.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga batas harus berada di sisi berlawanan dengan target.'**
+  String get ideaProblemLevels;
+
+  /// No description provided for @ideaInvalidDraft.
+  ///
+  /// In id, this message translates to:
+  /// **'Lengkapi ide terlebih dahulu.'**
+  String get ideaInvalidDraft;
+
+  /// No description provided for @ideaComposeNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide dinilai dari harga penutupan harian dan tidak bisa diubah setelah terbit. Sentimen postingan mengikuti arah ide.'**
+  String get ideaComposeNote;
+
+  /// No description provided for @ideaOpenCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{open} dari {max} ide aktif'**
+  String ideaOpenCount(int open, int max);
+
+  /// No description provided for @ideaDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan pengguna, bukan rekomendasi investasi'**
+  String get ideaDisclaimer;
+
+  /// No description provided for @ideaStatusPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Menunggu harga acuan'**
+  String get ideaStatusPending;
+
+  /// No description provided for @ideaStatusOpen.
+  ///
+  /// In id, this message translates to:
+  /// **'Berjalan'**
+  String get ideaStatusOpen;
+
+  /// No description provided for @ideaStatusTargetHit.
+  ///
+  /// In id, this message translates to:
+  /// **'Target tercapai'**
+  String get ideaStatusTargetHit;
+
+  /// No description provided for @ideaStatusStopHit.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga batas tersentuh'**
+  String get ideaStatusStopHit;
+
+  /// No description provided for @ideaStatusExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Jangka berakhir'**
+  String get ideaStatusExpired;
+
+  /// No description provided for @ideaStatusClosed.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditutup penulis'**
+  String get ideaStatusClosed;
+
+  /// No description provided for @ideaStatusVoid.
+  ///
+  /// In id, this message translates to:
+  /// **'Tidak dinilai'**
+  String get ideaStatusVoid;
+
+  /// No description provided for @ideaVoidReason.
+  ///
+  /// In id, this message translates to:
+  /// **'{reason, select, post_removed{Postingannya sudah tidak tersedia.} suspended{Saham tidak diperdagangkan cukup lama selama jangka ide.} price_gap{Ada aksi korporasi atau lonjakan harga di luar batas auto rejection bursa.} no_data{Data harga saham ini tidak tersedia.} target_at_entry{Target sudah terlewati pada harga acuan.} stop_at_entry{Harga batas sudah terlewati pada harga acuan.} moderator{Dibatalkan moderator.} author_closed{Ditutup penulis sebelum harga acuan ditetapkan.} other{}}'**
+  String ideaVoidReason(String reason);
+
+  /// No description provided for @ideaTarget.
+  ///
+  /// In id, this message translates to:
+  /// **'Target'**
+  String get ideaTarget;
+
+  /// No description provided for @ideaStop.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas'**
+  String get ideaStop;
+
+  /// No description provided for @ideaDaysProgress.
+  ///
+  /// In id, this message translates to:
+  /// **'Hari {used} dari {total}'**
+  String ideaDaysProgress(int used, int total);
+
+  /// No description provided for @ideaEntry.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga acuan'**
+  String get ideaEntry;
+
+  /// No description provided for @ideaLastClose.
+  ///
+  /// In id, this message translates to:
+  /// **'Penutupan terakhir'**
+  String get ideaLastClose;
+
+  /// No description provided for @ideaResult.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga hasil'**
+  String get ideaResult;
+
+  /// No description provided for @ideaChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan dari acuan'**
+  String get ideaChange;
+
+  /// No description provided for @ideaCloseRequested.
+  ///
+  /// In id, this message translates to:
+  /// **'Ditutup pada harga penutupan hari bursa berikutnya.'**
+  String get ideaCloseRequested;
+
+  /// No description provided for @ideaFollow.
+  ///
+  /// In id, this message translates to:
+  /// **'Ikuti ide'**
+  String get ideaFollow;
+
+  /// No description provided for @ideaFollowing.
+  ///
+  /// In id, this message translates to:
+  /// **'Mengikuti ide'**
+  String get ideaFollowing;
+
+  /// No description provided for @ideaClose.
+  ///
+  /// In id, this message translates to:
+  /// **'Tutup ide'**
+  String get ideaClose;
+
+  /// No description provided for @ideaCloseBody.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide yang sudah berjalan ditutup pada harga penutupan hari bursa berikutnya. Ide yang belum punya harga acuan langsung tidak dinilai.'**
+  String get ideaCloseBody;
+
+  /// No description provided for @notifTypeIdea.
+  ///
+  /// In id, this message translates to:
+  /// **'Jejak ide'**
+  String get notifTypeIdea;
+
+  /// No description provided for @notifIdeasFinished.
+  ///
+  /// In id, this message translates to:
+  /// **'{count} ide selesai dinilai'**
+  String notifIdeasFinished(int count);
+
+  /// No description provided for @errorIdeasDisabled.
+  ///
+  /// In id, this message translates to:
+  /// **'Jejak ide belum diaktifkan.'**
+  String get errorIdeasDisabled;
+
+  /// No description provided for @errorInvalidIdea.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide tidak valid. Periksa kembali isinya.'**
+  String get errorInvalidIdea;
+
+  /// No description provided for @errorInvalidIdeaPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Target dan harga batas harus bilangan bulat sesuai fraksi harga BEI.'**
+  String get errorInvalidIdeaPrice;
+
+  /// No description provided for @errorInvalidIdeaLevels.
+  ///
+  /// In id, this message translates to:
+  /// **'Target harus searah dengan ide dari harga terakhir, dan harga batas di sisi sebaliknya.'**
+  String get errorInvalidIdeaLevels;
+
+  /// No description provided for @errorIdeaIndexNotAllowed.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide hanya untuk saham, bukan indeks.'**
+  String get errorIdeaIndexNotAllowed;
+
+  /// No description provided for @errorIdeaStockNotMentioned.
+  ///
+  /// In id, this message translates to:
+  /// **'Sebutkan kode saham ide di isi postingan.'**
+  String get errorIdeaStockNotMentioned;
+
+  /// No description provided for @errorIdeaNewAccount.
+  ///
+  /// In id, this message translates to:
+  /// **'Akun baru belum bisa membuat ide.'**
+  String get errorIdeaNewAccount;
+
+  /// No description provided for @errorIdeaStockExcluded.
+  ///
+  /// In id, this message translates to:
+  /// **'Saham ini tidak bisa dijadikan ide.'**
+  String get errorIdeaStockExcluded;
+
+  /// No description provided for @errorIdeaSpecialBoard.
+  ///
+  /// In id, this message translates to:
+  /// **'Saham di Papan Pemantauan Khusus tidak bisa dijadikan ide.'**
+  String get errorIdeaSpecialBoard;
+
+  /// No description provided for @errorIdeaUnknownStock.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada data harga untuk saham ini.'**
+  String get errorIdeaUnknownStock;
+
+  /// No description provided for @errorIdeaLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas ide aktif Anda sudah tercapai.'**
+  String get errorIdeaLimit;
+
+  /// No description provided for @errorIdeaNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide tidak ditemukan.'**
+  String get errorIdeaNotFound;
+
+  /// No description provided for @errorIdeaOwn.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda tidak bisa mengikuti ide sendiri.'**
+  String get errorIdeaOwn;
+
+  /// No description provided for @errorIdeaFinished.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide ini sudah selesai.'**
+  String get errorIdeaFinished;
+
+  /// No description provided for @errorIdeaFollowLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas ide yang Anda ikuti sudah tercapai.'**
+  String get errorIdeaFollowLimit;
+
   /// No description provided for @sharedPostUnavailable.
   ///
   /// In id, this message translates to:

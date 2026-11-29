@@ -14,6 +14,8 @@ import 'package:rendezvous_community/src/features/feed/domain/entities/comment_a
 import 'package:rendezvous_community/src/features/feed/domain/entities/post.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/quoted_post.dart';
 import 'package:rendezvous_community/src/features/feed/domain/repositories/feed_repository.dart';
+import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
+import 'package:rendezvous_community/src/features/idea/domain/repositories/idea_repository.dart';
 import 'package:rendezvous_community/src/features/legal/domain/services/consent_gate.dart';
 import 'package:rendezvous_community/src/features/media/domain/repositories/media_repository.dart';
 import 'package:rendezvous_community/src/features/poll/domain/entities/poll.dart';
@@ -45,6 +47,8 @@ abstract class ComposeState with _$ComposeState {
     CommentAudience? defaultCommentAudience,
     @Default(false) bool commentsAllOff,
     QuotedPost? quoted,
+    IdeaDraft? idea,
+    IdeaConfig? ideaConfig,
   }) = _ComposeState;
 
   const ComposeState._();
@@ -57,7 +61,13 @@ abstract class ComposeState with _$ComposeState {
 
   bool get canAddImage => poll == null && attachments.length < maxPostImages;
 
-  bool get canAddPoll => quoted == null && poll == null && attachments.isEmpty;
+  bool get canAddPoll => quoted == null && poll == null && idea == null && attachments.isEmpty;
+
+  bool get ideaAvailable => quoted == null && (ideaConfig?.canCreate ?? false) && ideaConfig!.horizons.isNotEmpty;
+
+  bool get canAddIdea => ideaAvailable && poll == null && idea == null;
+
+  Sentiment? get effectiveSentiment => idea?.direction.sentiment ?? sentiment;
 }
 
 class ComposeCubit extends Cubit<ComposeState> {
@@ -163,7 +173,42 @@ class ComposeCubit extends Cubit<ComposeState> {
     return super.close();
   }
 
-  void setSentiment(Sentiment? sentiment) => emit(state.copyWith(sentiment: sentiment));
+  void setSentiment(Sentiment? sentiment) {
+    if (state.idea == null) emit(state.copyWith(sentiment: sentiment));
+  }
+
+  Future<void> loadIdeaConfig() async {
+    final feed = _feed;
+    if (feed is! IdeaRepository || state.quoted != null || state.ideaConfig != null) return;
+    try {
+      final config = await (feed as IdeaRepository).ideaConfig();
+      if (!isClosed) emit(state.copyWith(ideaConfig: config));
+    } catch (e) {
+      final mapped = mapError(e);
+      CommunityLoggers.feed.event(
+        Level.INFO,
+        'Ideas are unavailable in the composer',
+        fields: {'kind': mapped.kind, 'code': mapped.code},
+      );
+    }
+  }
+
+  void addIdea({String? stockCode}) {
+    if (!state.canAddIdea) return;
+    final horizons = state.ideaConfig!.horizons;
+    final code = stockCode ?? extractCashtags(_body).firstOrNull ?? '';
+    emit(
+      state.copyWith(
+        idea: IdeaDraft(stockCode: code.toUpperCase(), horizonDays: horizons.first),
+      ),
+    );
+  }
+
+  void updateIdea(IdeaDraft idea) {
+    if (state.idea != null) emit(state.copyWith(idea: idea));
+  }
+
+  void removeIdea() => emit(state.copyWith(idea: null));
 
   Future<void> loadCommentAudience() async {
     final feed = _feed;
@@ -252,6 +297,11 @@ class ComposeCubit extends Cubit<ComposeState> {
       _fail(const CommunityException(CommunityErrorKind.invalidInput, code: 'invalid_poll_draft'));
       return null;
     }
+    final idea = state.idea;
+    if (idea != null && !idea.isValid) {
+      _fail(const CommunityException(CommunityErrorKind.invalidInput, code: 'invalid_idea_draft'));
+      return null;
+    }
     emit(state.copyWith(submitting: true));
     try {
       final feed = _feed;
@@ -260,8 +310,19 @@ class ComposeCubit extends Cubit<ComposeState> {
       if (quoted != null && feed is! QuoteRepository) {
         throw const CommunityException(CommunityErrorKind.invalidInput, code: 'quote_unsupported');
       }
+      if (idea != null && feed is! IdeaRepository) {
+        throw const CommunityException(CommunityErrorKind.invalidInput, code: 'ideas_disabled');
+      }
       final post = await _consent.guard(
-        () => quoted != null
+        () => idea != null
+            ? (feed as IdeaRepository).createIdeaPost(
+                body: withCashtag(text, idea.code),
+                idea: idea,
+                attachments: state.attachments,
+                clientId: _clientId,
+                commentAudience: audience,
+              )
+            : quoted != null
             ? (feed as QuoteRepository).createQuote(
                 quotedPostId: quoted.id,
                 body: text,
@@ -300,6 +361,9 @@ class ComposeCubit extends Cubit<ComposeState> {
             defaultCommentAudience: state.defaultCommentAudience,
             commentsAllOff: state.commentsAllOff,
             quoted: state.quoted,
+            ideaConfig: idea == null
+                ? state.ideaConfig
+                : state.ideaConfig?.copyWith(openCount: state.ideaConfig!.openCount + 1),
           ),
         );
       }
@@ -318,4 +382,9 @@ class ComposeCubit extends Cubit<ComposeState> {
   void _fail(Object error) {
     if (!isClosed) emit(state.copyWith(error: error, errorId: state.errorId + 1));
   }
+}
+
+String withCashtag(String body, String code) {
+  if (extractCashtags(body).any((c) => c.toUpperCase() == code)) return body;
+  return '$body \$$code';
 }
