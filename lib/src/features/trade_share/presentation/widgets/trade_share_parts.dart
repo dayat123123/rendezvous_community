@@ -165,6 +165,21 @@ Future<bool> showTradeShareDocument(
   String? acceptLabel,
   String? confirmLabel,
 }) async {
+  final host = CommunityTradeShareBuilders.of(context, listen: false).routes?.document;
+  if (host != null) {
+    final l10n = context.communityL10n;
+    return host(
+      context,
+      CommunityTradeDocumentDetails(
+        document: document,
+        title: document.title.isEmpty ? l10n.tradeShareTerms : document.title,
+        closeLabel: l10n.close,
+        cancelLabel: l10n.cancel,
+        acceptLabel: acceptLabel,
+        confirmLabel: confirmLabel,
+      ),
+    );
+  }
   final carry = carryCommunityBuilders(context);
   final result = await showDialog<bool>(
     context: context,

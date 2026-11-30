@@ -300,7 +300,7 @@ class _DefaultGroupHeader extends StatelessWidget {
       child: Column(
         children: [
           if (onChangePhoto != null)
-            PopupMenuButton<VoidCallback>(
+            CommunityPopupMenuButton<VoidCallback>(
               tooltip: d.changePhotoLabel,
               onSelected: (action) => action(),
               itemBuilder: (menuContext) => [

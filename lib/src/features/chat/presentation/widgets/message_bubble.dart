@@ -707,7 +707,7 @@ class _DefaultBubbleState extends State<_DefaultBubble> {
                 mainAxisAlignment: d.isMine ? MainAxisAlignment.end : MainAxisAlignment.start,
                 children: [
                   if (d.onReact != null)
-                    PopupMenuButton<String>(
+                    CommunityPopupMenuButton<String>(
                       tooltip: l10n.reactionAdd,
                       iconSize: 18,
                       padding: EdgeInsets.zero,
@@ -734,7 +734,7 @@ class _DefaultBubbleState extends State<_DefaultBubble> {
                       icon: Icon(icons.reply),
                     ),
                   if (menu.isNotEmpty)
-                    PopupMenuButton<VoidCallback>(
+                    CommunityPopupMenuButton<VoidCallback>(
                       tooltip: l10n.moreActions,
                       iconSize: 18,
                       padding: EdgeInsets.zero,

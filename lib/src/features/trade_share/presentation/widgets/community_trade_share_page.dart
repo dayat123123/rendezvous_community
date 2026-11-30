@@ -18,6 +18,7 @@ import 'package:rendezvous_community/src/shared/presentation/load_status.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_theme.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/community_section_header.dart';
+import 'package:rendezvous_community/src/shared/presentation/widgets/community_menu.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/feedback.dart';
 
 class CommunityTradeSharePage extends StatelessWidget {
@@ -379,17 +380,12 @@ class _Delivery extends StatelessWidget {
           ListTile(
             title: Text(l10n.tradeShareDelay),
             subtitle: Text(l10n.tradeShareDelayHint(limits.minDelayMinutes)),
-            trailing: DropdownButton<int>(
+            trailing: CommunitySelectMenu<int>(
               key: const ValueKey('trade-delay'),
               value: draft.delayMinutes,
-              underline: const SizedBox.shrink(),
-              items: [
-                for (final minutes in tradeDelayOptions(limits, draft.delayMinutes))
-                  DropdownMenuItem(value: minutes, child: Text(l10n.tradeShareMinutes(minutes))),
-              ],
-              onChanged: (minutes) {
-                if (minutes != null) cubit.setDelay(minutes);
-              },
+              options: tradeDelayOptions(limits, draft.delayMinutes),
+              labelOf: l10n.tradeShareMinutes,
+              onChanged: cubit.setDelay,
             ),
           ),
           Padding(

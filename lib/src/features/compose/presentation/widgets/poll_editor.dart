@@ -6,6 +6,7 @@ import 'package:rendezvous_community/src/features/feed/presentation/builders/com
 import 'package:rendezvous_community/src/features/poll/domain/entities/poll.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
+import 'package:rendezvous_community/src/shared/presentation/widgets/community_menu.dart';
 
 class PollEditor extends StatefulWidget {
   const PollEditor({super.key, required this.poll, required this.enabled});
@@ -177,16 +178,12 @@ class _DefaultPollEditor extends StatelessWidget {
                   children: [
                     Text(l10n.pollDuration, style: style.typography.label),
                     SizedBox(width: spacing.sm),
-                    DropdownButton<PollDuration>(
+                    CommunitySelectMenu<PollDuration>(
+                      key: const ValueKey('poll-duration'),
                       value: details.duration,
-                      style: style.typography.body.copyWith(fontSize: 14),
-                      underline: const SizedBox.shrink(),
-                      borderRadius: style.radii.cardRadius,
-                      onChanged: durationChanged == null ? null : (d) => d == null ? null : durationChanged(d),
-                      items: [
-                        for (final d in PollDuration.values)
-                          DropdownMenuItem(value: d, child: Text(details.durationLabels[d] ?? d.name)),
-                      ],
+                      options: PollDuration.values,
+                      labelOf: (d) => details.durationLabels[d] ?? d.name,
+                      onChanged: durationChanged,
                     ),
                   ],
                 ),

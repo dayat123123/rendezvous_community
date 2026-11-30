@@ -31,6 +31,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     this.danger = const Color(0xFFD92D20),
     this.menuItemHeight = 36,
     this.menuIconSize = 17,
+    this.menuItemRadius = 0,
+    this.menuAnimation,
     this.icons = const CommunityIcons(),
   });
 
@@ -102,6 +104,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
   final Color danger;
   final double menuItemHeight;
   final double menuIconSize;
+  final double menuItemRadius;
+  final AnimationStyle? menuAnimation;
   final CommunityIcons icons;
 
   double get sectionGap => spacing.sm;
@@ -165,6 +169,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     Color? danger,
     double? menuItemHeight,
     double? menuIconSize,
+    double? menuItemRadius,
+    AnimationStyle? menuAnimation,
     CommunityIcons? icons,
   }) => CommunityStyle(
     background: background ?? this.background,
@@ -191,6 +197,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     danger: danger ?? this.danger,
     menuItemHeight: menuItemHeight ?? this.menuItemHeight,
     menuIconSize: menuIconSize ?? this.menuIconSize,
+    menuItemRadius: menuItemRadius ?? this.menuItemRadius,
+    menuAnimation: menuAnimation ?? this.menuAnimation,
     icons: icons ?? this.icons,
   );
 
@@ -223,6 +231,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
       danger: c(danger, other.danger),
       menuItemHeight: lerpDouble(menuItemHeight, other.menuItemHeight, t)!,
       menuIconSize: lerpDouble(menuIconSize, other.menuIconSize, t)!,
+      menuItemRadius: lerpDouble(menuItemRadius, other.menuItemRadius, t)!,
+      menuAnimation: t < 0.5 ? menuAnimation : other.menuAnimation,
       icons: icons.lerp(other.icons, t),
     );
   }

@@ -464,7 +464,7 @@ class _CommentTileState extends State<CommentTile> {
   }
 
   Widget _commentMenu(CommunityCommentDetails d, CommunityLocalizations l10n, CommunityStyle style) =>
-      PopupMenuButton<String>(
+      CommunityPopupMenuButton<String>(
         icon: Icon(style.icons.more, size: 18, color: style.textSecondary),
         tooltip: '',
         onSelected: (action) => switch (action) {

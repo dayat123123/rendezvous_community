@@ -258,3 +258,21 @@ class CommunityTradeActivityViewDetails {
   final VoidCallback onOpenStock;
   final VoidCallback? onOpenTrader;
 }
+
+class CommunityTradeDocumentDetails {
+  const CommunityTradeDocumentDetails({
+    required this.document,
+    required this.title,
+    required this.closeLabel,
+    required this.cancelLabel,
+    this.acceptLabel,
+    this.confirmLabel,
+  });
+
+  final TradeShareDocument document;
+  final String title;
+  final String closeLabel;
+  final String cancelLabel;
+  final String? acceptLabel;
+  final String? confirmLabel;
+}

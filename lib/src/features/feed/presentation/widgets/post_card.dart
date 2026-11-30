@@ -758,7 +758,7 @@ class _PostMenu extends StatelessWidget {
     final d = details;
     final bookmarked = d.post.isBookmarked;
     final icons = style.icons;
-    return PopupMenuButton<_PostAction>(
+    return CommunityPopupMenuButton<_PostAction>(
       icon: Icon(icons.more, size: 20, color: style.textSecondary),
       onSelected: (action) => switch (action) {
         _PostAction.edit => d.onEdit?.call(),

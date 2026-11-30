@@ -337,7 +337,7 @@ class _ProfileMenu extends StatelessWidget {
     final l10n = context.communityL10n;
     final style = CommunityStyle.of(context);
     final blocked = details.profile.isBlocked;
-    return PopupMenuButton<String>(
+    return CommunityPopupMenuButton<String>(
       icon: Icon(style.icons.more, color: style.textSecondary),
       onSelected: (action) => switch (action) {
         'copy_link' => details.onCopyLink?.call(),

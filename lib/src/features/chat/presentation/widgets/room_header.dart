@@ -141,7 +141,7 @@ class _DefaultRoomHeader extends StatelessWidget {
                 ),
               ),
               if (onToggleMute != null)
-                PopupMenuButton<VoidCallback>(
+                CommunityPopupMenuButton<VoidCallback>(
                   iconColor: style.textSecondary,
                   onSelected: (action) => action(),
                   icon: Icon(style.icons.moreVertical),

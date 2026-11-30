@@ -591,7 +591,7 @@ class _MoreButton extends StatelessWidget {
   final List<(IconData, String, VoidCallback)> items;
 
   @override
-  Widget build(BuildContext context) => PopupMenuButton<VoidCallback>(
+  Widget build(BuildContext context) => CommunityPopupMenuButton<VoidCallback>(
     tooltip: tooltip,
     style: _barStyle(),
     iconSize: _iconSize,
@@ -612,7 +612,7 @@ class _ReactButton extends StatelessWidget {
   final ValueChanged<String> onReact;
 
   @override
-  Widget build(BuildContext context) => PopupMenuButton<String>(
+  Widget build(BuildContext context) => CommunityPopupMenuButton<String>(
     tooltip: context.communityL10n.imageReact,
     style: _barStyle(),
     iconSize: _iconSize,
@@ -620,7 +620,7 @@ class _ReactButton extends StatelessWidget {
     color: const Color(0xFF2D2E30),
     onSelected: onReact,
     itemBuilder: (_) => [
-      PopupMenuItem<String>(
+      CommunityPopupMenuItem<String>(
         enabled: false,
         padding: const EdgeInsets.symmetric(horizontal: 8),
         child: Row(

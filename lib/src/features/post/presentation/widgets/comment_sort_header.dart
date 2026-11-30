@@ -49,7 +49,7 @@ class _DefaultCommentSort extends StatelessWidget {
       child: Row(
         children: [
           Text('${d.title} ·', style: labelStyle),
-          PopupMenuButton<CommunityCommentSort>(
+          CommunityPopupMenuButton<CommunityCommentSort>(
             tooltip: d.tooltip,
             enabled: select != null,
             initialValue: d.selected,

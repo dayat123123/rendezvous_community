@@ -1,6 +1,37 @@
 import 'package:flutter/widgets.dart';
+import 'package:rendezvous_community/src/features/trade_share/domain/entities/trade_activity.dart';
 import 'package:rendezvous_community/src/features/trade_share/presentation/builders/community_trade_share_details.dart';
 import 'package:rendezvous_community/src/shared/presentation/builders/community_part_builder.dart';
+
+class CommunityTradeShareRoutes {
+  const CommunityTradeShareRoutes({
+    this.settings,
+    this.subscriptions,
+    this.subscribers,
+    this.activityFeed,
+    this.activity,
+    this.document,
+  });
+
+  final Future<void> Function(BuildContext context)? settings;
+  final Future<void> Function(BuildContext context)? subscriptions;
+  final Future<void> Function(BuildContext context, {required bool requests})? subscribers;
+  final Future<void> Function(BuildContext context)? activityFeed;
+  final Future<void> Function(BuildContext context, String activityId, TradeActivity? activity)? activity;
+  final Future<bool> Function(BuildContext context, CommunityTradeDocumentDetails details)? document;
+
+  CommunityTradeShareRoutes merge(CommunityTradeShareRoutes? other) {
+    if (other == null) return this;
+    return CommunityTradeShareRoutes(
+      settings: other.settings ?? settings,
+      subscriptions: other.subscriptions ?? subscriptions,
+      subscribers: other.subscribers ?? subscribers,
+      activityFeed: other.activityFeed ?? activityFeed,
+      activity: other.activity ?? activity,
+      document: other.document ?? document,
+    );
+  }
+}
 
 class CommunityTradeShareBuilders {
   const CommunityTradeShareBuilders({
@@ -16,6 +47,7 @@ class CommunityTradeShareBuilders {
     this.subscriberTile,
     this.activityTile,
     this.activityDetail,
+    this.routes,
   });
 
   final CommunityPartBuilder<CommunityTradeLoadingDetails>? loading;
@@ -30,6 +62,7 @@ class CommunityTradeShareBuilders {
   final CommunityPartBuilder<CommunityTradeSubscriberTileDetails>? subscriberTile;
   final CommunityPartBuilder<CommunityTradeActivityTileDetails>? activityTile;
   final CommunityPartBuilder<CommunityTradeActivityViewDetails>? activityDetail;
+  final CommunityTradeShareRoutes? routes;
 
   static CommunityTradeShareBuilders of(BuildContext context, {bool listen = true}) {
     final scope = listen
@@ -53,6 +86,7 @@ class CommunityTradeShareBuilders {
       subscriberTile: other.subscriberTile ?? subscriberTile,
       activityTile: other.activityTile ?? activityTile,
       activityDetail: other.activityDetail ?? activityDetail,
+      routes: routes?.merge(other.routes) ?? other.routes,
     );
   }
 }

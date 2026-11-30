@@ -4,6 +4,7 @@ import 'package:rendezvous_community/src/app/community_feature_scope.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/app/community_trade_share_scope.dart';
 import 'package:rendezvous_community/src/features/trade_share/domain/entities/trade_activity.dart';
+import 'package:rendezvous_community/src/features/trade_share/presentation/builders/community_trade_share_builders.dart';
 import 'package:rendezvous_community/src/features/trade_share/presentation/widgets/community_trade_activity.dart';
 import 'package:rendezvous_community/src/features/trade_share/presentation/widgets/community_trade_share_page.dart';
 import 'package:rendezvous_community/src/features/trade_share/presentation/widgets/community_trade_subscribers_page.dart';
@@ -30,16 +31,24 @@ Future<T?> _push<T>(BuildContext context, Widget page) {
 
 bool canOpenTradeShare(BuildContext context) => CommunityTradeShareScope.maybeOf(context) != null;
 
-Future<void> openCommunityTradeShare(BuildContext context) => _push<void>(context, const CommunityTradeSharePage());
+CommunityTradeShareRoutes? tradeShareRoutes(BuildContext context) =>
+    CommunityTradeShareBuilders.of(context, listen: false).routes;
+
+Future<void> openCommunityTradeShare(BuildContext context) =>
+    tradeShareRoutes(context)?.settings?.call(context) ?? _push<void>(context, const CommunityTradeSharePage());
 
 Future<void> openCommunityTradeSubscriptions(BuildContext context) =>
+    tradeShareRoutes(context)?.subscriptions?.call(context) ??
     _push<void>(context, const CommunityTradeSubscriptionsPage());
 
 Future<void> openCommunityTradeSubscribers(BuildContext context, {bool requests = false}) =>
+    tradeShareRoutes(context)?.subscribers?.call(context, requests: requests) ??
     _push<void>(context, CommunityTradeSubscribersPage(initialRequests: requests));
 
 Future<void> openCommunityTradeActivityFeed(BuildContext context) =>
+    tradeShareRoutes(context)?.activityFeed?.call(context) ??
     _push<void>(context, const CommunityTradeActivityFeedPage());
 
 Future<void> openCommunityTradeActivity(BuildContext context, String activityId, {TradeActivity? activity}) =>
+    tradeShareRoutes(context)?.activity?.call(context, activityId, activity) ??
     _push<void>(context, CommunityTradeActivityPage(activityId: activityId, activity: activity));

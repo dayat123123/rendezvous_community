@@ -336,7 +336,14 @@ export 'src/features/trade_share/domain/entities/trade_subscription.dart';
 export 'src/features/trade_share/domain/repositories/trade_share_repository.dart';
 export 'src/features/trade_share/domain/services/community_trade_share.dart';
 export 'src/features/trade_share/presentation/builders/community_trade_share_builders.dart'
-    show CommunityTradeShareBuilders, CommunityTradeShareBuildersScope;
+    show CommunityTradeShareBuilders, CommunityTradeShareBuildersScope, CommunityTradeShareRoutes;
+export 'src/features/trade_share/presentation/cubit/trade_activity_detail_cubit.dart';
+export 'src/features/trade_share/presentation/cubit/trade_activity_feed_cubit.dart';
+export 'src/features/trade_share/presentation/cubit/trade_list_cubit.dart';
+export 'src/features/trade_share/presentation/cubit/trade_list_state.dart';
+export 'src/features/trade_share/presentation/cubit/trade_share_settings_cubit.dart';
+export 'src/features/trade_share/presentation/cubit/trade_subscribers_cubit.dart';
+export 'src/features/trade_share/presentation/cubit/trade_subscriptions_cubit.dart';
 export 'src/features/trade_share/presentation/builders/community_trade_share_details.dart';
 export 'src/features/trade_share/presentation/trade_share_navigation.dart'
     show
@@ -352,8 +359,9 @@ export 'src/features/trade_share/presentation/widgets/community_trade_activity.d
         CommunityTradeActivityFeedPage,
         CommunityTradeActivityPage;
 export 'src/features/trade_share/presentation/widgets/community_trade_share_gate.dart';
+export 'src/features/trade_share/presentation/trade_share_texts.dart';
 export 'src/features/trade_share/presentation/widgets/community_trade_share_page.dart'
-    show CommunityTradeSharePage, CommunityTradeShareSettings;
+    show CommunityTradeSharePage, CommunityTradeShareSettings, tradeDelayOptions;
 export 'src/features/trade_share/presentation/widgets/community_trade_share_profile_bar.dart';
 export 'src/features/trade_share/presentation/widgets/community_trade_subscribers_page.dart'
     show CommunityTradeSubscribers, CommunityTradeSubscribersPage;

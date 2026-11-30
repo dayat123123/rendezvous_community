@@ -200,7 +200,7 @@ class _DefaultSupportHeader extends StatelessWidget {
               ],
             ),
           ),
-          PopupMenuButton<VoidCallback>(
+          CommunityPopupMenuButton<VoidCallback>(
             tooltip: d.menuTooltip,
             icon: Icon(icons.more, color: style.textSecondary),
             onSelected: (action) => action(),

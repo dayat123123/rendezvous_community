@@ -1,3 +1,10 @@
+## 2.1.0
+
+* **Menu popup seragam.** Semua menu dan pilihan di library kini memakai `CommunityPopupMenuButton` dan `communityMenuItem` (yang kini mengembalikan `CommunityPopupMenuItem`), termasuk menu pesan, header chat, post, komentar, profil, grup, viewer gambar, dan support. `DropdownButton` durasi polling dan jeda Berbagi Trade diganti `CommunitySelectMenu` baru. `CommunityStyle` punya `menuAnimation` (animasi buka/tutup menu) dan `menuItemRadius` (sudut item, bawaan 0), jadi app host cukup mengatur gaya menu di satu tempat. Test `menu_rules_test` menolak `PopupMenuButton`/`DropdownButton` mentah di `lib/`.
+* **Rute Berbagi Trade bisa diambil alih host.** `CommunityTradeShareBuilders(routes: CommunityTradeShareRoutes(...))` dengan `settings`, `subscriptions`, `subscribers`, `activityFeed`, `activity`, dan `document`. `openCommunityTrade*` (dipakai juga oleh notifikasi dan push) serta dialog S&K/Pernyataan Risiko memakai rute host bila diisi, misalnya untuk membuka popup app alih-alih halaman penuh.
+* Cubit Berbagi Trade (`TradeShareSettingsCubit`, `TradeSubscriptionsCubit`, `TradeSubscribersCubit`, `TradeActivityFeedCubit`, `TradeActivityDetailCubit`, `TradeListState`, `TradeShareDraft`), ekstensi teks `TradeShareTexts`, dan `tradeDelayOptions` kini diekspor supaya host bisa membangun layar sendiri dengan logika yang sama.
+* Uji widget yang mencari `PopupMenuItem<T>` perlu diganti ke `CommunityPopupMenuItem<T>`.
+
 ## 2.0.1
 
 * `notificationTypeLabel` dan `notificationTypeDescription` kini diekspor, sehingga app host yang membangun layar pengaturan notifikasi sendiri memakai label yang sama dengan library, termasuk jenis baru seperti `quote`, `idea`, `trade_activity`, dan `trade_share`.
