@@ -12,6 +12,7 @@ class CommunityNotificationBuilders {
     this.error,
     this.icon,
     this.section,
+    this.filter,
   });
 
   final CommunityPartBuilder<CommunityNotificationDetails>? item;
@@ -21,6 +22,7 @@ class CommunityNotificationBuilders {
   final CommunityPartBuilder<CommunityListErrorDetails>? error;
   final CommunityPartBuilder<CommunityNotificationIconDetails>? icon;
   final CommunityPartBuilder<CommunityNotificationSectionDetails>? section;
+  final CommunityPartBuilder<CommunityNotificationFilterDetails>? filter;
 
   static CommunityNotificationBuilders of(BuildContext context, {bool listen = true}) {
     final scope = listen
@@ -39,6 +41,7 @@ class CommunityNotificationBuilders {
       error: other.error ?? error,
       icon: other.icon ?? icon,
       section: other.section ?? section,
+      filter: other.filter ?? filter,
     );
   }
 }

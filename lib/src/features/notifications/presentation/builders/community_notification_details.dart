@@ -66,3 +66,29 @@ class CommunityNotificationSectionDetails {
   final CommunityNotificationSection section;
   final String title;
 }
+
+enum CommunityNotificationFilter { all, trade }
+
+class CommunityNotificationFilterOption {
+  const CommunityNotificationFilterOption({
+    required this.value,
+    required this.label,
+    required this.unread,
+    required this.selected,
+    this.icon,
+  });
+
+  final CommunityNotificationFilter value;
+  final String label;
+  final int unread;
+  final bool selected;
+  final IconData? icon;
+}
+
+class CommunityNotificationFilterDetails {
+  const CommunityNotificationFilterDetails({required this.options, required this.selected, required this.onSelected});
+
+  final List<CommunityNotificationFilterOption> options;
+  final CommunityNotificationFilter selected;
+  final ValueChanged<CommunityNotificationFilter> onSelected;
+}

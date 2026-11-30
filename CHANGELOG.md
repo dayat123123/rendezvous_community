@@ -1,3 +1,7 @@
+## 2.2.0
+
+* **Filter notifikasi bisa digambar host.** `CommunityNotificationBuilders(filter: ...)` menerima `CommunityNotificationFilterDetails` berisi pilihan (`CommunityNotificationFilterOption`: `value`, `label`, `unread`, `selected`, `icon`), pilihan aktif (`CommunityNotificationFilter.all`/`trade`), dan `onSelected`. Tanpa builder, tampilan bawaan tetap `ChoiceChip` "Semua / Trade" seperti sebelumnya.
+
 ## 2.1.0
 
 * **Menu popup seragam.** Semua menu dan pilihan di library kini memakai `CommunityPopupMenuButton` dan `communityMenuItem` (yang kini mengembalikan `CommunityPopupMenuItem`), termasuk menu pesan, header chat, post, komentar, profil, grup, viewer gambar, dan support. `DropdownButton` durasi polling dan jeda Berbagi Trade diganti `CommunitySelectMenu` baru. `CommunityStyle` punya `menuAnimation` (animasi buka/tutup menu) dan `menuItemRadius` (sudut item, bawaan 0), jadi app host cukup mengatur gaya menu di satu tempat. Test `menu_rules_test` menolak `PopupMenuButton`/`DropdownButton` mentah di `lib/`.

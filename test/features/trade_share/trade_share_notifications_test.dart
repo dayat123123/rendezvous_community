@@ -129,6 +129,50 @@ void main() {
       expect(find.text('Bob mulai mengikuti Anda'), findsOneWidget);
     });
 
+    testWidgets('the host draws the filter from the details and switches through onSelected', (tester) async {
+      CommunityNotificationFilterDetails? shown;
+      final repo = FakeTradeShareRepository();
+      final trade = FakeTradeShareDependencies(repo);
+      addTearDown(trade.dispose);
+      final notifications = _Notifications([_activity, _follow, _approved, _request]);
+      addTearDown(notifications.dispose);
+      await pumpTradeApp(
+        tester,
+        CommunityNotificationBuildersScope(
+          builders: CommunityNotificationBuilders(
+            filter: (context, d, fallback) {
+              shown = d;
+              return Row(
+                children: [
+                  for (final option in d.options)
+                    TextButton(
+                      key: ValueKey('host-filter-${option.value.name}'),
+                      onPressed: () => d.onSelected(option.value),
+                      child: Text('${option.label}:${option.unread}:${option.selected}'),
+                    ),
+                ],
+              );
+            },
+          ),
+          child: const CommunityNotificationList(),
+        ),
+        trade: trade,
+        dependencies: FakeDependencies(notifications: notifications),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(ChoiceChip), findsNothing);
+      expect(shown?.selected, CommunityNotificationFilter.all);
+      expect(find.text('Semua:4:true'), findsOneWidget);
+      expect(find.text('Trade:3:false'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('host-filter-trade')));
+      await tester.pumpAndSettle();
+      expect(shown?.selected, CommunityNotificationFilter.trade);
+      expect(find.text('Bob mulai mengikuti Anda'), findsNothing);
+      expect(find.text(r'Alice membeli $BBCA'), findsOneWidget);
+    });
+
     testWidgets('the Trade filter shows its own empty state', (tester) async {
       await _pumpList(tester, [_follow]);
 

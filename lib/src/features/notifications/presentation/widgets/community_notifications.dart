@@ -272,30 +272,45 @@ class _NotificationFilterState extends State<_NotificationFilter> {
         final l10n = context.communityL10n;
         final style = CommunityStyle.of(context);
         final spacing = style.spacing;
+        final details = CommunityNotificationFilterDetails(
+          selected: trade ? CommunityNotificationFilter.trade : CommunityNotificationFilter.all,
+          onSelected: (value) => setState(() => _trade = value == CommunityNotificationFilter.trade),
+          options: [
+            CommunityNotificationFilterOption(
+              value: CommunityNotificationFilter.all,
+              label: l10n.notifFilterAll,
+              unread: widget.items.where((n) => !n.isRead).length,
+              selected: !trade,
+            ),
+            CommunityNotificationFilterOption(
+              value: CommunityNotificationFilter.trade,
+              label: l10n.notifFilterTrade,
+              unread: widget.items.where((n) => n.isTrade && !n.isRead).length,
+              selected: trade,
+              icon: style.icons.tradeShare,
+            ),
+          ],
+        );
+        final fallback = Padding(
+          padding: EdgeInsets.fromLTRB(spacing.lg, spacing.xs, spacing.lg, spacing.xs),
+          child: Wrap(
+            spacing: spacing.sm,
+            children: [
+              for (final option in details.options)
+                ChoiceChip(
+                  key: ValueKey('notification-filter-${option.value.name}'),
+                  selected: option.selected,
+                  avatar: option.icon == null ? null : Icon(option.icon, size: 16),
+                  label: Text(option.label),
+                  onSelected: (_) => details.onSelected(option.value),
+                ),
+            ],
+          ),
+        );
         return Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Padding(
-              padding: EdgeInsets.fromLTRB(spacing.lg, spacing.xs, spacing.lg, spacing.xs),
-              child: Wrap(
-                spacing: spacing.sm,
-                children: [
-                  ChoiceChip(
-                    key: const ValueKey('notification-filter-all'),
-                    selected: !trade,
-                    label: Text(l10n.notifFilterAll),
-                    onSelected: (_) => setState(() => _trade = false),
-                  ),
-                  ChoiceChip(
-                    key: const ValueKey('notification-filter-trade'),
-                    selected: trade,
-                    avatar: Icon(style.icons.tradeShare, size: 16),
-                    label: Text(l10n.notifFilterTrade),
-                    onSelected: (_) => setState(() => _trade = true),
-                  ),
-                ],
-              ),
-            ),
+            buildCommunityPart(CommunityNotificationBuilders.of(context).filter, context, details, fallback),
             Expanded(child: body),
           ],
         );
