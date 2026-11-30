@@ -263,7 +263,11 @@ export 'src/features/notifications/presentation/builders/community_notification_
     show CommunityNotificationBuilders, CommunityNotificationBuildersScope;
 export 'src/features/notifications/presentation/builders/community_notification_details.dart';
 export 'src/features/notifications/presentation/widgets/community_notification_settings.dart'
-    show CommunityNotificationSettings, openCommunityNotificationSettings;
+    show
+        CommunityNotificationSettings,
+        notificationTypeDescription,
+        notificationTypeLabel,
+        openCommunityNotificationSettings;
 export 'src/features/notifications/presentation/widgets/community_notifications.dart'
     show CommunityNotificationBadge, CommunityNotificationList, openCommunityNotification;
 export 'src/features/notifications/presentation/widgets/notification_visuals.dart'

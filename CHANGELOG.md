@@ -1,3 +1,7 @@
+## 2.0.1
+
+* `notificationTypeLabel` dan `notificationTypeDescription` kini diekspor, sehingga app host yang membangun layar pengaturan notifikasi sendiri memakai label yang sama dengan library, termasuk jenis baru seperti `quote`, `idea`, `trade_activity`, dan `trade_share`.
+
 ## 2.0.0
 
 **Breaking.** Library kini netral terhadap app host, sehingga app selain OLT bisa memakainya. Tidak butuh migrasi server; id preferensi notifikasi server (`olt.trade`, `olt.funds`, `olt.market`, `olt.info`, `olt.promo`) tidak berubah.
