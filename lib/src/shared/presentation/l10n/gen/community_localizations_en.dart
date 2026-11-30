@@ -3146,7 +3146,8 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
 
   @override
   String tradeShareHintActive(int minutes) {
-    return 'Your trades are shared with subscribers $minutes minutes after they match.';
+    String _temp0 = intl.Intl.pluralLogic(minutes, locale: localeName, other: '$minutes minutes', one: '1 minute');
+    return 'Your trades are shared with subscribers $_temp0 after they match.';
   }
 
   @override
@@ -3267,7 +3268,8 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
 
   @override
   String tradeShareDelayHint(int minutes) {
-    return 'Notifications are sent at least $minutes minutes after the trade.';
+    String _temp0 = intl.Intl.pluralLogic(minutes, locale: localeName, other: '$minutes minutes', one: '1 minute');
+    return 'Notifications are sent at least $_temp0 after the trade.';
   }
 
   @override

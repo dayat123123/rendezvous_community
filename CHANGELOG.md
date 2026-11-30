@@ -1,3 +1,7 @@
+## 2.2.1
+
+* Teks bahasa Inggris jeda Berbagi Trade kini memakai bentuk tunggal untuk 1 menit ("1 minute", bukan "1 minutes") di `tradeShareDelayHint` dan `tradeShareHintActive`. Teks Indonesia tidak berubah.
+
 ## 2.2.0
 
 * **Filter notifikasi bisa digambar host.** `CommunityNotificationBuilders(filter: ...)` menerima `CommunityNotificationFilterDetails` berisi pilihan (`CommunityNotificationFilterOption`: `value`, `label`, `unread`, `selected`, `icon`), pilihan aktif (`CommunityNotificationFilter.all`/`trade`), dan `onSelected`. Tanpa builder, tampilan bawaan tetap `ChoiceChip` "Semua / Trade" seperti sebelumnya.
