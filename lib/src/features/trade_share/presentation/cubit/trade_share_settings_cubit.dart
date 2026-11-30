@@ -32,6 +32,8 @@ class TradeShareDraft {
         for (final account in status.eligibility.accounts)
           if (account.isActive) account.custId,
       },
+      showPrice: false,
+      showLot: false,
       delayMinutes: limits.minDelayMinutes,
     );
   }

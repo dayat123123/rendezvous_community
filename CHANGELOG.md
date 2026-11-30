@@ -1,3 +1,7 @@
+## 2.5.0
+
+* Pengajuan Berbagi Trade baru kini dimulai dengan "Tampilkan harga" dan "Tampilkan lot" mati (`TradeShareDraft.from` untuk status yang bisa mengajukan). Trader sendiri yang memilih membagikannya. Pengaturan trader yang sudah aktif tetap memakai nilai dari server.
+
 ## 2.4.0
 
 * **Tab Stream Ide.** Isi filter `idea` (`FeedFilterContent.idea`) dikenali: tab dari server dengan `content: 'idea'` (kunci `ideas`, butuh server migrasi `0222`) hanya memuat postingan yang punya jejak ide. Postingan ide baru dari pengguna lain menambah hitungan "postingan baru" hanya bila memang membawa ide (dicek lewat `getPost`), dan postingan ide sendiri langsung masuk ke tab. Ikon server `lightbulb` dipetakan ke `Icons.lightbulb_outline` di `CommunityFeedFilters.icon`. Server menyembunyikan tab ini selama fitur Jejak ide mati, jadi host tidak perlu mengubah apa pun.

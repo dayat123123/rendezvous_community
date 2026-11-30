@@ -37,15 +37,15 @@ void main() {
     expect(find.text('Kedaluwarsa'), findsOneWidget);
 
     expect(find.text(r'Budi Santoso membeli $BBCA'), findsOneWidget);
-    expect(find.text('25 lot @ 9.150'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('trade-show-price')));
-    await tester.pumpAndSettle();
-    expect(find.text('25 lot'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('trade-show-lot')));
-    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('trade-show-price'))).value, isFalse);
+    expect(tester.widget<SwitchListTile>(find.byKey(const ValueKey('trade-show-lot'))).value, isFalse);
     expect(find.byKey(const ValueKey('trade-preview-body')), findsNothing);
     await tester.tap(find.byKey(const ValueKey('trade-show-lot')));
     await tester.pumpAndSettle();
+    expect(find.text('25 lot'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('trade-show-price')));
+    await tester.pumpAndSettle();
+    expect(find.text('25 lot @ 9.150'), findsOneWidget);
 
     await tester.tap(find.byKey(const ValueKey('trade-delay')));
     await tester.pumpAndSettle();
@@ -76,7 +76,7 @@ void main() {
     final (application, termsId) = repo.applications.single;
     expect(termsId, 'doc-terms');
     expect(application.accounts, ['W137']);
-    expect(application.showPrice, isFalse);
+    expect(application.showPrice, isTrue);
     expect(application.showLot, isTrue);
     expect(application.delayMinutes, 60);
     expect(application.subscribeMode, TradeSubscribeMode.approval);
@@ -113,6 +113,8 @@ void main() {
     expect(price.value, isFalse);
     expect(price.onChanged, isNull);
     expect(find.text('Disembunyikan oleh Kepatuhan'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('trade-show-lot')));
+    await tester.pumpAndSettle();
     expect(find.text('25 lot'), findsOneWidget);
   });
 
@@ -265,6 +267,9 @@ void main() {
 
     expect(find.text('Not applied'), findsOneWidget);
     expect(find.text(r'Budi Santoso bought $BBCA'), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('trade-show-price')));
+    await tester.tap(find.byKey(const ValueKey('trade-show-lot')));
+    await tester.pumpAndSettle();
     expect(find.text('25 lots @ 9,150'), findsOneWidget);
     expect(find.text('Apply'), findsOneWidget);
   });

@@ -141,13 +141,13 @@ void main() {
       service.dispose();
     });
 
-    test('an application starts with all active accounts, both values shown and the minimum delay', () async {
+    test('an application starts with all active accounts, price and lots hidden, and the minimum delay', () async {
       await cubit.load();
 
       final draft = cubit.state.draft;
       expect(draft.accounts, {'W137'});
-      expect(draft.showPrice, isTrue);
-      expect(draft.showLot, isTrue);
+      expect(draft.showPrice, isFalse);
+      expect(draft.showLot, isFalse);
       expect(draft.delayMinutes, 20);
       expect(draft.subscribeMode, TradeSubscribeMode.auto);
       expect(cubit.state.canSubmit, isFalse);
@@ -156,7 +156,7 @@ void main() {
     test('submitting needs the terms and sends the terms id', () async {
       await cubit.load();
       cubit
-        ..setShowPrice(false)
+        ..setShowPrice(true)
         ..setDelay(500)
         ..setSubscribeMode(TradeSubscribeMode.approval);
       expect(cubit.state.draft.delayMinutes, 240);
@@ -172,7 +172,8 @@ void main() {
       final (application, termsId) = repo.applications.single;
       expect(termsId, 'doc-terms');
       expect(application.accounts, ['W137']);
-      expect(application.showPrice, isFalse);
+      expect(application.showPrice, isTrue);
+      expect(application.showLot, isFalse);
       expect(application.delayMinutes, 240);
       expect(application.subscribeMode, TradeSubscribeMode.approval);
       expect(cubit.state.data?.status, TradeSharerStatus.pending);
