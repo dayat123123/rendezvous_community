@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_trade_share_scope.dart';
 import 'package:rendezvous_community/src/features/trade_share/domain/entities/trade_subscription.dart';
 import 'package:rendezvous_community/src/features/trade_share/presentation/builders/community_trade_share_builders.dart';
@@ -147,7 +148,7 @@ class _ProfileBarView extends StatelessWidget {
                 TradeBellState.unavailable || TradeBellState.hidden => null,
               };
         final hint = switch (bell) {
-          TradeBellState.unavailable => l10n.tradeBlockedReason(profile.blockedReason),
+          TradeBellState.unavailable => l10n.tradeBlockedReason(profile.blockedReason, host: context.communityHost),
           TradeBellState.active || TradeBellState.muted when !profile.sharing => l10n.tradeNotSharingNow,
           _ => null,
         };

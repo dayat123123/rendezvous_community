@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/app/community_scroll.dart';
 import 'package:rendezvous_community/src/app/community_trade_share_scope.dart';
@@ -228,7 +229,13 @@ class _Checks extends StatelessWidget {
                 details: CommunityTradeShareCheckDetails(
                   check: check,
                   label: l10n.tradeCheckLabel(check.code),
-                  hint: check.ok ? null : l10n.tradeCheckHint(check.code, cooldownUntil: eligibility.cooldownUntil),
+                  hint: check.ok
+                      ? null
+                      : l10n.tradeCheckHint(
+                          check.code,
+                          cooldownUntil: eligibility.cooldownUntil,
+                          host: context.communityHost,
+                        ),
                 ),
               ),
           ],

@@ -2,6 +2,7 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_builders.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_scroll.dart';
 import 'package:rendezvous_community/src/app/community_trade_share_scope.dart';
 import 'package:rendezvous_community/src/features/account/presentation/builders/community_settings_builders.dart';
@@ -80,29 +81,33 @@ String notificationTypeLabel(CommunityLocalizations l10n, String type) => switch
   notificationTradeType => l10n.notifTypeTrade,
   notificationFundsType => l10n.notifTypeFunds,
   notificationMarketType => l10n.notifTypeMarket,
-  notificationOltInfoType => l10n.notifTypeOltInfo,
+  notificationHostInfoType => l10n.notifTypeHostInfo,
   notificationPromoType => l10n.notifTypePromo,
   _ => type,
 };
 
-String? notificationTypeDescription(CommunityLocalizations l10n, String type, {String? watchlistDigestTime}) =>
-    switch (type) {
-      notificationTradeType => l10n.notifTypeTradeHint,
-      notificationFundsType => l10n.notifTypeFundsHint,
-      notificationMarketType => l10n.notifTypeMarketHint,
-      notificationOltInfoType => l10n.notifTypeOltInfoHint,
-      notificationPromoType => l10n.notifTypePromoHint,
-      'followed_post' => l10n.notifTypeFollowedPostHint,
-      'watchlist_digest' when isValidDigestTime(watchlistDigestTime) => l10n.notifTypeWatchlistDigestHintAt(
-        watchlistDigestTime!.substring(0, 2),
-        watchlistDigestTime.substring(3),
-      ),
-      'watchlist_digest' => l10n.notifTypeWatchlistDigestHint,
-      'moderation' => l10n.notifTypeModerationHint,
-      notificationTradeActivityType => l10n.notifTypeTradeActivityHint,
-      notificationTradeShareType => l10n.notifTypeTradeShareHint,
-      _ => null,
-    };
+String? notificationTypeDescription(
+  CommunityLocalizations l10n,
+  String type, {
+  String? watchlistDigestTime,
+  CommunityHost? host,
+}) => switch (type) {
+  notificationTradeType => l10n.notifTypeTradeHint,
+  notificationFundsType => l10n.notifTypeFundsHint,
+  notificationMarketType => l10n.notifTypeMarketHint,
+  notificationHostInfoType => l10n.notifTypeHostInfoHint((host ?? CommunityHost.current).name),
+  notificationPromoType => l10n.notifTypePromoHint,
+  'followed_post' => l10n.notifTypeFollowedPostHint,
+  'watchlist_digest' when isValidDigestTime(watchlistDigestTime) => l10n.notifTypeWatchlistDigestHintAt(
+    watchlistDigestTime!.substring(0, 2),
+    watchlistDigestTime.substring(3),
+  ),
+  'watchlist_digest' => l10n.notifTypeWatchlistDigestHint,
+  'moderation' => l10n.notifTypeModerationHint,
+  notificationTradeActivityType => l10n.notifTypeTradeActivityHint,
+  notificationTradeShareType => l10n.notifTypeTradeShareHint,
+  _ => null,
+};
 
 String? _formatTime(TimeOfDay? time) =>
     time == null ? null : '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
@@ -128,10 +133,12 @@ class _TypeRow extends StatelessWidget {
     final l10n = context.communityL10n;
     final cubit = context.read<NotificationPreferencesCubit>();
     final pref = preference;
+    final host = context.communityHost;
     final details = CommunityNotificationTypeDetails(
       preference: pref,
+      host: host,
       label: notificationTypeLabel(l10n, pref.type),
-      description: notificationTypeDescription(l10n, pref.type, watchlistDigestTime: watchlistDigestTime),
+      description: notificationTypeDescription(l10n, pref.type, watchlistDigestTime: watchlistDigestTime, host: host),
       inAppLabel: l10n.notifInApp,
       pushLabel: l10n.notifPush,
       onInAppChanged: pref.supportsInApp && !pref.inAppLocked
@@ -231,9 +238,10 @@ class _SettingsView extends StatelessWidget {
             break;
         }
         final quiet = state.preferences.quietHours;
-        final oltTypes = [
+        final host = context.communityHost;
+        final hostTypes = [
           for (final pref in state.preferences.types)
-            if (pref.isOlt) pref,
+            if (pref.isFromHost(host)) pref,
         ];
         final hairline = Divider(height: spacing.lg, thickness: style.borderWidth, color: style.divider);
         return Column(
@@ -257,22 +265,25 @@ class _SettingsView extends StatelessWidget {
               ),
             ),
             for (final pref in state.preferences.types)
-              if (!pref.isOlt && (tradeShare || !isTradeShareNotificationType(pref.type)))
+              if (!pref.isFromHost(host) && (tradeShare || !isTradeShareNotificationType(pref.type)))
                 _TypeRow(preference: pref, watchlistDigestTime: state.preferences.watchlistDigestTime),
             Padding(
               padding: EdgeInsets.fromLTRB(spacing.lg, spacing.xs, spacing.lg, spacing.sm),
               child: Text(l10n.notifSupportAlwaysOn, style: muted),
             ),
-            if (oltTypes.isNotEmpty) ...[
+            if (hostTypes.isNotEmpty) ...[
               hairline,
               Padding(
                 padding: EdgeInsets.fromLTRB(spacing.lg, spacing.xs, spacing.lg, spacing.xs),
-                child: Semantics(header: true, child: Text(l10n.notifSectionOlt, style: style.typography.sectionTitle)),
+                child: Semantics(
+                  header: true,
+                  child: Text(l10n.notifSectionHost(host.name), style: style.typography.sectionTitle),
+                ),
               ),
-              for (final pref in oltTypes) _TypeRow(preference: pref),
+              for (final pref in hostTypes) _TypeRow(preference: pref),
               Padding(
                 padding: EdgeInsets.fromLTRB(spacing.lg, spacing.xs, spacing.lg, spacing.sm),
-                child: Text(l10n.notifOltImportantHint, style: muted),
+                child: Text(l10n.notifHostImportantHint(host.name), style: muted),
               ),
             ],
             hairline,

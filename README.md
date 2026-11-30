@@ -6,7 +6,7 @@
 
 Feed saham · komentar berantai · chat realtime · chat CS · notifikasi · moderasi
 
-![Versi](https://img.shields.io/badge/versi-1.71.0-0f766e)
+![Versi](https://img.shields.io/badge/versi-2.0.0-0f766e)
 ![Flutter](https://img.shields.io/badge/Flutter-%E2%89%A5%203.44-02569B?logo=flutter&logoColor=white)
 ![Dart](https://img.shields.io/badge/Dart-%E2%89%A5%203.12-0175C2?logo=dart&logoColor=white)
 ![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Android-555)
@@ -84,7 +84,7 @@ dependencies:
   rendezvous_community:
     git:
       url: https://github.com/dayat123123/rendezvous_community.git
-      ref: v1.71.0          # selalu pin ke tag rilis
+      ref: v2.0.0           # selalu pin ke tag rilis
 ```
 
 - **Laptop developer:** login GitHub sekali lewat Git Credential Manager (ikut terpasang bersama Git for Windows).
@@ -186,7 +186,8 @@ Ikon aksi dan menu (balas, salin, hapus, laporkan, blokir, lainnya, dan lainnya)
 
 - **Data saham milik OLT.** `stockSearch` memberi saran `$KODE`, `stockInfo` mengisi nama/harga di kartu saham, `stockName` mengisi header feed saham. Server hanya menyimpan kode sebagai label.
 - **Berbagi Trade.** Bungkus menu fitur ini dengan `CommunityTradeShareGate` supaya hilang saat tombol darurat dimatikan. Detail aktivitas memanggil `onStockTap`, dan push `olt.trade.matched` tetap push OLT. [Detail](doc/integration.md#berbagi-trade-1280)
-- **Push.** Daftarkan token FCM dengan `registerPushToken(token, platform: CommunityPushPlatform.android)`. Push transaksi (`olt.*`) dibuka layar OLT sendiri lewat `isOltPush(data)` / `onOltNotificationTap`; push komunitas lewat `openCommunityPush(context, data)`. [Detail](doc/features.md#push-transaksi-olt)
+- **Push.** Daftarkan token FCM dengan `registerPushToken(token, platform: CommunityPushPlatform.android)`. Push transaksi dari host (`source`/`kind` milik `CommunityHost.source`, bawaan `olt.*`) dibuka layar host sendiri lewat `isHostPush(data)` / `onHostNotificationTap`; push komunitas lewat `openCommunityPush(context, data)`. [Detail](doc/features.md#push-transaksi-olt)
+- **Identitas host (2.0.0).** `initialize(host: CommunityHost(name: 'OLT', source: 'olt', linkSchemes: {'rendezvous-olt'}))` mengatur nama app di teks UI, sumber push/notifikasi host, dan skema app yang dianggap tautan berbagi. [Detail](doc/integration.md#identitas-host-200)
 - **Offline & privasi.** Cache lokal satu database per user dan dihapus saat `signOut()`, `deleteMyAccount()`, `clearLocalCache()`, atau ganti user. Chat CS tidak pernah di-cache. [Detail](doc/features.md#offline-cache--outbox-130)
 - **Kill switch & versi minimum.** Server bisa mematikan fitur sosial atau memaksa update. Widget lalu menampilkan placeholder, sedangkan chat CS tetap jalan. [Detail](doc/features.md#konfigurasi-klien--kill-switch-130)
 - **Dokumen hukum.** Post/komentar/pesan sebelum menyetujui S&K memunculkan dialog persetujuan, lalu aksinya diulang otomatis. [Detail](doc/features.md#dokumen-hukum--persetujuan)

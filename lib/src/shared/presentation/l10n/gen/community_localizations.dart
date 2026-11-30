@@ -173,8 +173,8 @@ abstract class CommunityLocalizations {
   /// No description provided for @errorUnauthenticated.
   ///
   /// In id, this message translates to:
-  /// **'Sesi berakhir. Silakan login ulang di OLT.'**
-  String get errorUnauthenticated;
+  /// **'Sesi berakhir. Silakan login ulang di {host}.'**
+  String errorUnauthenticated(String host);
 
   /// No description provided for @errorRateLimited.
   ///
@@ -1385,8 +1385,8 @@ abstract class CommunityLocalizations {
   /// No description provided for @supportSensitiveWarning.
   ///
   /// In id, this message translates to:
-  /// **'Pesan ini berisi {kinds} dan akan disamarkan. CS OLT tidak pernah meminta OTP, PIN, atau password.'**
-  String supportSensitiveWarning(String kinds);
+  /// **'Pesan ini berisi {kinds} dan akan disamarkan. CS {host} tidak pernah meminta OTP, PIN, atau password.'**
+  String supportSensitiveWarning(String kinds, String host);
 
   /// No description provided for @supportKindOtp.
   ///
@@ -1739,8 +1739,8 @@ abstract class CommunityLocalizations {
   /// No description provided for @accountDeleteTrading.
   ///
   /// In id, this message translates to:
-  /// **'Akun trading OLT Anda tidak terpengaruh.'**
-  String get accountDeleteTrading;
+  /// **'Akun trading {host} Anda tidak terpengaruh.'**
+  String accountDeleteTrading(String host);
 
   /// No description provided for @accountDeleteFresh.
   ///
@@ -2504,17 +2504,17 @@ abstract class CommunityLocalizations {
   /// **'Alert harga, IPO, dan aksi korporasi'**
   String get notifTypeMarketHint;
 
-  /// No description provided for @notifTypeOltInfo.
+  /// No description provided for @notifTypeHostInfo.
   ///
   /// In id, this message translates to:
   /// **'Info'**
-  String get notifTypeOltInfo;
+  String get notifTypeHostInfo;
 
-  /// No description provided for @notifTypeOltInfoHint.
+  /// No description provided for @notifTypeHostInfoHint.
   ///
   /// In id, this message translates to:
-  /// **'Informasi lain dari OLT'**
-  String get notifTypeOltInfoHint;
+  /// **'Informasi lain dari {host}'**
+  String notifTypeHostInfoHint(String host);
 
   /// No description provided for @notifTypePromo.
   ///
@@ -2528,11 +2528,11 @@ abstract class CommunityLocalizations {
   /// **'Promo dan penawaran'**
   String get notifTypePromoHint;
 
-  /// No description provided for @notifSectionOlt.
+  /// No description provided for @notifSectionHost.
   ///
   /// In id, this message translates to:
-  /// **'Notifikasi OLT'**
-  String get notifSectionOlt;
+  /// **'Notifikasi {host}'**
+  String notifSectionHost(String host);
 
   /// No description provided for @notifGroupNew.
   ///
@@ -2546,11 +2546,11 @@ abstract class CommunityLocalizations {
   /// **'Sebelumnya'**
   String get notifGroupEarlier;
 
-  /// No description provided for @notifOltImportantHint.
+  /// No description provided for @notifHostImportantHint.
   ///
   /// In id, this message translates to:
-  /// **'Pesan penting dari OLT selalu dikirim, termasuk saat jam tenang.'**
-  String get notifOltImportantHint;
+  /// **'Pesan penting dari {host} selalu dikirim, termasuk saat jam tenang.'**
+  String notifHostImportantHint(String host);
 
   /// No description provided for @notifInApp.
   ///
@@ -5681,8 +5681,8 @@ abstract class CommunityLocalizations {
   /// No description provided for @tradeShareCheckAccountHint.
   ///
   /// In id, this message translates to:
-  /// **'Masuk ke fitur komunitas dari aplikasi OLT dengan rekening Anda.'**
-  String get tradeShareCheckAccountHint;
+  /// **'Masuk ke fitur komunitas dari aplikasi {host} dengan rekening Anda.'**
+  String tradeShareCheckAccountHint(String host);
 
   /// No description provided for @tradeShareCheckTerms.
   ///
@@ -6053,8 +6053,8 @@ abstract class CommunityLocalizations {
   /// No description provided for @tradeBlockedNoAccount.
   ///
   /// In id, this message translates to:
-  /// **'Tautkan rekening OLT Anda untuk berlangganan.'**
-  String get tradeBlockedNoAccount;
+  /// **'Tautkan rekening {host} Anda untuk berlangganan.'**
+  String tradeBlockedNoAccount(String host);
 
   /// No description provided for @tradeBlockedSanctioned.
   ///

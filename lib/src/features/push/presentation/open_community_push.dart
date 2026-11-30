@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/widgets.dart';
 import 'package:rendezvous_community/src/app/community_dependencies.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/app/rendezvous_community.dart';
 import 'package:rendezvous_community/src/features/appeals/presentation/widgets/community_appeals.dart';
@@ -19,17 +20,17 @@ import 'package:url_launcher/url_launcher.dart';
 
 bool isCommunityPush(Map<String, Object?> data) => CommunityPushMessage.tryParse(data) != null;
 
-bool isOltPush(Map<String, Object?> data) {
-  final kind = data['kind'];
-  return data['source'] == 'olt' || (kind is String && kind.startsWith('olt.'));
+bool isHostPush(Map<String, Object?> data, {CommunityHost? host}) {
+  final owner = host ?? CommunityHost.current;
+  return owner.isSource(data['source']) || owner.ownsType(data['kind']);
 }
 
 bool openCommunityPush(BuildContext context, Map<String, Object?> data) {
   final reporter = context.communityFeatures?.notificationReporter;
   final source = NotificationSource.fromData(data);
-  if (isOltPush(data)) {
+  if (isHostPush(data, host: context.communityHost)) {
     unawaited(reporter?.opened(source));
-    final opened = _openOltPush(context, data);
+    final opened = _openHostPush(context, data);
     if (opened) unawaited(reporter?.tapped(source));
     return opened;
   }
@@ -97,9 +98,9 @@ bool _openTradePush(BuildContext context, CommunityPushMessage message) {
   return true;
 }
 
-bool _openOltPush(BuildContext context, Map<String, Object?> data) {
+bool _openHostPush(BuildContext context, Map<String, Object?> data) {
   final dependencies = _dependencies(context);
-  final callback = dependencies?.callbacks.onOltNotificationTap;
+  final callback = dependencies?.callbacks.onHostNotificationTap;
   if (dependencies == null || callback == null) return false;
   final notificationId = data['notification_id'];
   if (notificationId is String && notificationId.isNotEmpty) {

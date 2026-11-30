@@ -1,3 +1,32 @@
+## 2.0.0
+
+**Breaking.** Library kini netral terhadap app host, sehingga app selain OLT bisa memakainya. Tidak butuh migrasi server; id preferensi notifikasi server (`olt.trade`, `olt.funds`, `olt.market`, `olt.info`, `olt.promo`) tidak berubah.
+
+* **`CommunityHost` baru** (`name` bawaan `'OLT'`, `source` bawaan `'olt'`, `linkSchemes` bawaan kosong), dipasang lewat `RendezvousCommunity.initialize(host: ...)` / `create(host: ...)` dan dibaca lewat `RendezvousCommunity.instance.host`, `CommunityHost.current` (tanpa context), atau `context.communityHost` / `CommunityHostScope.of(context)`. Di tes cukup bungkus dengan `CommunityHostScope(host: ...)` tanpa `initialize`.
+* **Skema tautan berbagi bisa dibatasi.** Bila `linkSchemes` diisi (mis. `{'rendezvous-olt'}`), hanya skema itu (tanpa membedakan huruf besar/kecil) yang dianggap tautan post/profil `<skema>://p/<kode>` dan `<skema>://u/<handle>`; `otherapp://p/...` tidak lagi dibuka `openCommunityPostLink`/`openCommunityShareLink`. Kosong = semua skema app diterima seperti 1.x. `http`/`https` tidak berubah. `communityPostLinkCode` dan `communityProfileLinkHandle` menerima `host:` opsional.
+* **Push dan notifikasi host mengikuti `CommunityHost.source`**: `source == host.source` atau `kind` berawalan `'${host.source}.'`. `isHostPush`, `isHostNotificationType`, dan `NotificationTypePreference` menerima host lewat parameter `host:` / `isFromHost(host)`; `AppNotification.isFromHost(host)` juga baru.
+* **Teks UI memakai `CommunityHost.name`** alih-alih "OLT" tetap: bagian "Notifikasi {host}", "Informasi lain dari {host}", pesan penting di jam tenang, sesi berakhir, peringatan data sensitif di chat CS, dialog hapus akun, serta petunjuk rekening di Berbagi Trade. `CommunityLocalizations.errorMessage`, `tradeCheckHint`, dan `tradeBlockedReason` menerima `host:` opsional.
+* Nama channel Realtime untuk perubahan tabel kini `community-<tabel>-<n>` (sebelumnya `olt-<tabel>-<n>`); hanya nama di sisi klien, tidak memengaruhi server.
+
+Migrasi nama (tanpa alias lama):
+
+| Lama | Baru |
+|---|---|
+| `CommunityOltNotificationTapCallback` | `CommunityHostNotificationTapCallback` |
+| `initialize(onOltNotificationTap:)`, `create(onOltNotificationTap:)`, `CommunityCallbacks.onOltNotificationTap` | `onHostNotificationTap` |
+| `isOltPush(data)` | `isHostPush(data, {host})` |
+| `AppNotification.isOlt` / `oltKind` / `oltCategory` | `isHost` / `hostKind` / `hostCategory` |
+| `isOltNotificationType(type)` | `isHostNotificationType(type, {host})` |
+| `NotificationTypePreference.isOlt` | `isHost` |
+| `notificationOltInfoType` | `notificationHostInfoType` (nilai tetap `'olt.info'`) |
+| `CommunityNotificationDetails.isOlt`, `CommunityNotificationIconDetails.isOlt`, `CommunityNotificationTypeDetails.isOlt` | `isHost` (plus field `host` opsional) |
+| l10n `notifTypeOltInfo` | `notifTypeHostInfo` |
+| l10n `notifTypeOltInfoHint` | `notifTypeHostInfoHint(String host)` |
+| l10n `notifSectionOlt` | `notifSectionHost(String host)` |
+| l10n `notifOltImportantHint` | `notifHostImportantHint(String host)` |
+| l10n `errorUnauthenticated`, `accountDeleteTrading`, `tradeShareCheckAccountHint`, `tradeBlockedNoAccount` | sekarang fungsi `(String host)` |
+| l10n `supportSensitiveWarning(String kinds)` | `supportSensitiveWarning(String kinds, String host)` |
+
 ## 1.71.0
 
 * **Jejak ide tidak ditawarkan di Stream indeks.** Composer yang dibuka dengan `initialStock` berupa indeks (mis. `COMPOSITE`/`IHSG`) tidak menampilkan tombol Ide dan mengabaikan `CommunityComposerAction.idea`. Parameter baru `allowIdea` di `showCommunityComposer` dan `CommunityComposePost` untuk mematikannya dari host.

@@ -223,7 +223,7 @@ void main() {
         trade: trade,
         dependencies: FakeDependencies(
           notifications: notifications,
-          callbacks: CommunityCallbacks(onOltNotificationTap: (_, payload) => olt.add(payload)),
+          callbacks: CommunityCallbacks(onHostNotificationTap: (_, payload) => olt.add(payload)),
         ),
       );
       await tester.tap(find.text('push'));

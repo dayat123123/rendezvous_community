@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/features/account/presentation/builders/community_settings_builders.dart';
 import 'package:rendezvous_community/src/features/account/presentation/builders/community_settings_details.dart';
 import 'package:rendezvous_community/src/features/account/presentation/cubit/account_settings_cubit.dart';
@@ -48,7 +49,10 @@ class _DeleteAccountDialogState extends State<DeleteAccountDialog> {
                   CommunityDeleteConsequence(icon: Icons.inventory_2_outlined, text: l10n.accountDeleteArchive),
                   CommunityDeleteConsequence(icon: Icons.people_outline, text: l10n.accountDeleteRelations),
                   CommunityDeleteConsequence(icon: Icons.support_agent_outlined, text: l10n.accountDeleteSupport),
-                  CommunityDeleteConsequence(icon: Icons.account_balance_outlined, text: l10n.accountDeleteTrading),
+                  CommunityDeleteConsequence(
+                    icon: Icons.account_balance_outlined,
+                    text: l10n.accountDeleteTrading(context.communityHost.name),
+                  ),
                   CommunityDeleteConsequence(icon: Icons.person_add_alt_outlined, text: l10n.accountDeleteFresh),
                   if (widget.rejoinCooldown case final Duration wait when wait > Duration.zero)
                     CommunityDeleteConsequence(

@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/features/notifications/domain/entities/app_notification.dart';
 
 class CommunityNotificationDetails {
@@ -11,6 +12,7 @@ class CommunityNotificationDetails {
     this.snippet,
     this.important = false,
     this.highlight,
+    this.host,
   });
 
   final AppNotification notification;
@@ -21,10 +23,11 @@ class CommunityNotificationDetails {
   final String timeLabel;
   final bool important;
   final VoidCallback onTap;
+  final CommunityHost? host;
 
   bool get isRead => notification.isRead;
 
-  bool get isOlt => notification.isOlt;
+  bool get isHost => notification.isFromHost(host ?? CommunityHost.current);
 }
 
 class CommunityNotificationIconDetails {
@@ -33,14 +36,16 @@ class CommunityNotificationIconDetails {
     required this.icon,
     this.important = false,
     this.size = 40,
+    this.host,
   });
 
   final AppNotification notification;
   final IconData icon;
   final bool important;
   final double size;
+  final CommunityHost? host;
 
-  bool get isOlt => notification.isOlt;
+  bool get isHost => notification.isFromHost(host ?? CommunityHost.current);
 
   bool get isRead => notification.isRead;
 }

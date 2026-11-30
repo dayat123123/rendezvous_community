@@ -1,5 +1,6 @@
 import 'package:flutter/widgets.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/features/config/domain/entities/client_config.dart';
 import 'package:rendezvous_community/src/features/post_links/domain/post_link.dart';
@@ -24,7 +25,7 @@ Future<bool> shareCommunityProfileLink(BuildContext context, ProfileLinkReposito
     shareCommunityLink(context, () async => (await links.profileLink(userId)).url);
 
 Future<UserSummary?> resolveCommunityProfileLink(BuildContext context, Uri uri) async {
-  final handle = communityProfileLinkHandle(uri);
+  final handle = communityProfileLinkHandle(uri, host: context.communityHost);
   final links = handle == null ? null : _repository(context);
   if (handle == null || links == null) return null;
   try {
@@ -36,7 +37,7 @@ Future<UserSummary?> resolveCommunityProfileLink(BuildContext context, Uri uri) 
 }
 
 Future<bool> openCommunityProfileLink(BuildContext context, Uri uri) async {
-  final handle = communityProfileLinkHandle(uri);
+  final handle = communityProfileLinkHandle(uri, host: context.communityHost);
   final links = handle == null ? null : _repository(context);
   if (handle == null || links == null) return false;
   try {
@@ -54,4 +55,6 @@ Future<bool> openCommunityProfileLink(BuildContext context, Uri uri) async {
 }
 
 Future<bool> openCommunityShareLink(BuildContext context, Uri uri) =>
-    communityPostLinkCode(uri) != null ? openCommunityPostLink(context, uri) : openCommunityProfileLink(context, uri);
+    communityPostLinkCode(uri, host: context.communityHost) != null
+    ? openCommunityPostLink(context, uri)
+    : openCommunityProfileLink(context, uri);

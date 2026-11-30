@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/features/appeals/domain/entities/appeal.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/comment_audience.dart';
 import 'package:rendezvous_community/src/features/legal/domain/entities/legal_document.dart';
@@ -132,6 +133,7 @@ class CommunityNotificationTypeDetails {
     required this.onPushChanged,
     this.description,
     this.onInAppChanged,
+    this.host,
   });
 
   final NotificationTypePreference preference;
@@ -141,6 +143,7 @@ class CommunityNotificationTypeDetails {
   final String pushLabel;
   final ValueChanged<bool>? onInAppChanged;
   final ValueChanged<bool> onPushChanged;
+  final CommunityHost? host;
 
   String get type => preference.type;
 
@@ -152,7 +155,7 @@ class CommunityNotificationTypeDetails {
 
   bool get locked => preference.inAppLocked;
 
-  bool get isOlt => preference.isOlt;
+  bool get isHost => preference.isFromHost(host ?? CommunityHost.current);
 }
 
 class CommunityReportDetails {

@@ -79,11 +79,11 @@ void main() {
       expect(prefs.types.map((t) => t.type), _types);
       for (final type in _types.where((t) => t.startsWith('olt.'))) {
         expect(prefs.of(type)!.supportsInApp, isTrue);
-        expect(prefs.of(type)!.isOlt, isTrue);
+        expect(prefs.of(type)!.isHost, isTrue);
       }
       expect(prefs.of('olt.promo')!.push, isFalse);
       expect(prefs.of('olt.promo')!.inApp, isTrue);
-      expect(prefs.of('like')!.isOlt, isFalse);
+      expect(prefs.of('like')!.isHost, isFalse);
     });
 
     testWidgets('settings list OLT types in their own section with both channels', (tester) async {
@@ -126,10 +126,10 @@ void main() {
     test('the model keeps OLT payloads and localizes titles with fallbacks', () {
       final n = _olt();
       expect(n.type, NotificationType.announcement);
-      expect(n.isOlt, isTrue);
+      expect(n.isHost, isTrue);
       expect(n.actor, isNull);
-      expect(n.oltKind, 'olt.trade');
-      expect(n.oltCategory, 'info');
+      expect(n.hostKind, 'olt.trade');
+      expect(n.hostCategory, 'info');
       expect(n.title, isNull);
       expect(n.localizedTitle('en'), 'BBCA order filled');
       expect(n.localizedTitle('id'), 'Order BBCA terpenuhi');
@@ -140,7 +140,7 @@ void main() {
       expect(_olt(body: null).localizedBody('id'), isNull);
     });
 
-    testWidgets('render localized text and hand the payload to onOltNotificationTap', (tester) async {
+    testWidgets('render localized text and hand the payload to onHostNotificationTap', (tester) async {
       final tapped = <Map<String, Object?>>[];
       final notifications = _Notifications([
         _olt(),
@@ -152,7 +152,7 @@ void main() {
         const CommunityNotificationList(),
         dependencies: FakeDependencies(
           notifications: notifications,
-          callbacks: CommunityCallbacks(onOltNotificationTap: (_, data) => tapped.add(data)),
+          callbacks: CommunityCallbacks(onHostNotificationTap: (_, data) => tapped.add(data)),
         ),
       );
       await tester.pumpAndSettle();
@@ -191,7 +191,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(announcement.isOlt, isFalse);
+      expect(announcement.isHost, isFalse);
       expect(find.text('Fitur baru'), findsOneWidget);
       expect(find.text('Coba sekarang'), findsOneWidget);
       expect(find.byType(CommunityAvatar), findsOneWidget);
@@ -199,7 +199,7 @@ void main() {
   });
 
   group('OLT pushes', () {
-    testWidgets('route to onOltNotificationTap and mark the notification read', (tester) async {
+    testWidgets('route to onHostNotificationTap and mark the notification read', (tester) async {
       final tapped = <Map<String, Object?>>[];
       final notifications = _Notifications(const []);
       late bool handled;
@@ -219,7 +219,7 @@ void main() {
         ),
         dependencies: FakeDependencies(
           notifications: notifications,
-          callbacks: CommunityCallbacks(onOltNotificationTap: (_, data) => tapped.add(data)),
+          callbacks: CommunityCallbacks(onHostNotificationTap: (_, data) => tapped.add(data)),
         ),
       );
       await tester.tap(find.text('push'));
@@ -231,6 +231,119 @@ void main() {
       expect(notifications.marked, [
         ['n-2'],
       ]);
+    });
+  });
+  group('custom host', () {
+    const acme = CommunityHost(name: 'Acme', source: 'acme');
+
+    AppNotification acmeItem(String id, {String kind = 'acme.funds', Object? title}) => AppNotification(
+      id: id,
+      type: NotificationType.announcement,
+      payload: {'source': 'acme', 'kind': kind, 'category': 'info', 'title': ?title},
+      createdAt: DateTime.utc(2026, 11, 3, 5),
+      cursor: 'c-$id',
+    );
+
+    testWidgets('settings group the host types under the host name', (tester) async {
+      final features = FakeFeatureDependencies(config: loadedConfig());
+      addTearDown(features.dispose);
+      features.notificationPreferences.preferences = const NotificationPreferences(
+        types: [
+          NotificationTypePreference(type: 'like', inApp: true),
+          NotificationTypePreference(type: 'acme.funds', inApp: true),
+        ],
+      );
+      await pumpFeatureApp(
+        tester,
+        const SingleChildScrollView(child: CommunityNotificationSettings()),
+        features: features,
+        host: acme,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Notifikasi Acme'), findsOneWidget);
+      expect(find.text('Pesan penting dari Acme selalu dikirim, termasuk saat jam tenang.'), findsOneWidget);
+      expect(find.text('Notifikasi OLT'), findsNothing);
+      expect(find.text('acme.funds'), findsOneWidget);
+    });
+
+    testWidgets('inbox items from the host source use the host tile and onHostNotificationTap', (tester) async {
+      final tapped = <Map<String, Object?>>[];
+      await pumpFeatureApp(
+        tester,
+        const CommunityNotificationList(),
+        dependencies: FakeDependencies(
+          notifications: _Notifications([acmeItem('n-acme')]),
+          callbacks: CommunityCallbacks(onHostNotificationTap: (_, data) => tapped.add(data)),
+        ),
+        host: acme,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Notifikasi Acme'), findsOneWidget);
+      expect(find.byType(CommunityAvatar), findsNothing);
+
+      await tester.tap(find.text('Notifikasi Acme'));
+      await tester.pump();
+
+      expect(tapped.single['kind'], 'acme.funds');
+      expect(tapped.single['notification_id'], 'n-acme');
+    });
+
+    testWidgets('OLT items are regular notifications for another host', (tester) async {
+      await pumpFeatureApp(
+        tester,
+        const CommunityNotificationList(),
+        dependencies: FakeDependencies(notifications: _Notifications([_olt()])),
+        host: acme,
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byType(CommunityAvatar), findsOneWidget);
+    });
+
+    testWidgets('pushes follow the host source', (tester) async {
+      final tapped = <Map<String, Object?>>[];
+      final results = <bool>[];
+      await pumpFeatureApp(
+        tester,
+        Builder(
+          builder: (context) => TextButton(
+            onPressed: () => results
+              ..add(openCommunityPush(context, {'source': 'acme', 'kind': 'acme.funds', 'notification_id': 'n-3'}))
+              ..add(openCommunityPush(context, {'source': 'olt', 'kind': 'olt.funds'})),
+            child: const Text('push'),
+          ),
+        ),
+        dependencies: FakeDependencies(
+          notifications: _Notifications(const []),
+          callbacks: CommunityCallbacks(onHostNotificationTap: (_, data) => tapped.add(data)),
+        ),
+        host: acme,
+      );
+      await tester.tap(find.text('push'));
+      await tester.pump();
+
+      expect(results, [true, false]);
+      expect(tapped.single['kind'], 'acme.funds');
+    });
+
+    testWidgets('texts that name the host use its name', (tester) async {
+      late CommunityLocalizations l10n;
+      await pumpFeatureApp(
+        tester,
+        Builder(
+          builder: (context) {
+            l10n = context.communityL10n;
+            return const SizedBox();
+          },
+        ),
+      );
+      const unauthenticated = CommunityException(CommunityErrorKind.unauthenticated);
+      expect(l10n.errorMessage(unauthenticated), 'Sesi berakhir. Silakan login ulang di OLT.');
+      expect(l10n.errorMessage(unauthenticated, host: acme), 'Sesi berakhir. Silakan login ulang di Acme.');
+      expect(l10n.accountDeleteTrading(acme.name), 'Akun trading Acme Anda tidak terpengaruh.');
+      expect(l10n.notifTypeHostInfoHint(acme.name), 'Informasi lain dari Acme');
     });
   });
 }

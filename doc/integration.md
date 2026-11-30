@@ -14,7 +14,7 @@ dependencies:
   rendezvous_community:
     git:
       url: https://github.com/dayat123123/rendezvous_community.git
-      ref: v1.71.0            # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
+      ref: v2.0.0             # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
   flutter_localizations:
     sdk: flutter
 ```
@@ -88,6 +88,8 @@ Future<void> onOltLoggedIn() async {
     onThreadTap: null,    // null = "Lanjutkan thread" membuka CommunityPostDetail(rootCommentId) bawaan (1.29.0)
     onRoomTap: null,      // null = buka CommunityChatRoom; boleh async, daftar chat menunggu lalu refresh (1.25.1)
     onBannerLink: (context, uri, banner) => OltRouter.tryOpenDeepLink(context, uri), // opsional, true = ditangani OLT (bagian 5)
+    onHostNotificationTap: (context, data) => OltRouter.openMessage(context, data), // push/notifikasi milik host (2.0.0)
+    host: const CommunityHost(name: 'OLT', source: 'olt', linkSchemes: {'rendezvous-olt'}), // identitas host (2.0.0)
     chatStockCards: true, // false = sembunyikan tombol "Kirim kartu saham" di kolom chat (1.15.1)
     postDrafts: true,     // false = composer tidak menyimpan/memuat draf post (1.15.2)
     onOfficialContact: (context, user) => openCommunitySupport(context), // opsional, tombol "Hubungi CS" untuk akun resmi (1.16.0)
@@ -103,7 +105,7 @@ Future<void> onOltLoggedOut() async {
 Yang terjadi di belakang layar:
 - **Penerbitan JWT:** auth-bridge memeriksa tanda tangan token sosial dengan kunci publik OLT, lalu menukarnya menjadi JWT Supabase berumur 15 menit. Server sosial tidak menghubungi OLT.
 - **Refresh otomatis:** JWT diperbarui sebelum kedaluwarsa, termasuk untuk koneksi realtime yang sedang berjalan. Saat refresh, `tokenProvider` dipanggil lagi.
-- **Token sosial ditolak** (kedaluwarsa, salah tanda tangan, atau OLT berhenti menerbitkannya karena akun disuspend/logout): semua API melempar `CommunityException(kind: unauthenticated)`, dan UI menampilkan *"Sesi berakhir. Silakan login ulang di OLT."*. OLT sebaiknya mengarahkan user ke login ulang.
+- **Token sosial ditolak** (kedaluwarsa, salah tanda tangan, atau OLT berhenti menerbitkannya karena akun disuspend/logout): semua API melempar `CommunityException(kind: unauthenticated)`, dan UI menampilkan *"Sesi berakhir. Silakan login ulang di OLT."* (nama app dari `CommunityHost.name`). OLT sebaiknya mengarahkan user ke login ulang.
 - **Log:** library tidak mencetak ke konsol. Tanpa `logHandler`, log hanya muncul di mode debug. Log berbahasa Inggris, field terstruktur, dan data sensitif disamarkan ([logging.md](logging.md)).
 - **Memastikan sesi sejak awal:** `await RendezvousCommunity.instance.ensureSignedIn()` melempar error lebih awal, misalnya bila backend tidak terjangkau.
 
@@ -112,9 +114,32 @@ Yang terjadi di belakang layar:
 - Kode apa pun yang berformat `$KODE` (huruf di depan, 2–12 huruf/angka) diterima sebagai label untuk feed, pantau, dan room saham. Validasi kode yang benar-benar ada adalah tugas app OLT.
 - Nama saham di header `CommunityStockFeed` datang dari parameter `stockName`. Harga dan grafik tetap di halaman saham OLT.
 
+### Identitas host (2.0.0)
+
+`CommunityHost` memberi tahu library siapa app host-nya. Semua field punya bawaan, jadi app OLT cukup mengisi `linkSchemes`:
+
+| Field | Bawaan | Kegunaan |
+|---|---|---|
+| `name` | `'OLT'` | Nama app di teks UI: "Notifikasi OLT", "Informasi lain dari OLT", "Sesi berakhir. Silakan login ulang di OLT.", "CS OLT tidak pernah meminta OTP…", "Akun trading OLT Anda tidak terpengaruh.", petunjuk rekening di Berbagi Trade |
+| `source` | `'olt'` | Penanda server untuk push/notifikasi milik host: `source == 'olt'` atau `kind` berawalan `'olt.'` (`typePrefix`). Dipakai `isHostPush`, `AppNotification.isHost`, `isHostNotificationType`, dan bagian "Notifikasi OLT" di pengaturan |
+| `linkSchemes` | `{}` | Skema app (huruf kecil) yang diterima sebagai tautan berbagi `<skema>://p/<kode>` dan `<skema>://u/<handle>`. Kosong = skema app apa pun diterima (perilaku 1.x). `http`/`https` tidak terpengaruh |
+
+```dart
+await RendezvousCommunity.initialize(
+  // ...
+  host: const CommunityHost(name: 'OLT', source: 'olt', linkSchemes: {'rendezvous-olt'}),
+);
+```
+
+Dengan `linkSchemes: {'rendezvous-olt'}`, `openCommunityShareLink(context, Uri.parse('otherapp://p/<kode>'))` mengembalikan `false` sehingga tautan itu tetap ditangani router host. Perbandingan skema tidak membedakan huruf besar/kecil.
+
+Kode tanpa `BuildContext` membaca host aktif lewat `CommunityHost.current` (host dari `initialize`, atau bawaan bila belum diinisialisasi). Widget membaca `context.communityHost` (`CommunityHostScope.of(context)`): `CommunityHostScope` terdekat, lalu host instance di `CommunityScope`, lalu `CommunityHost.current`. Fungsi tanpa context menerima parameter `host:` opsional: `isHostPush(data, host: ...)`, `isHostNotificationType(type, host: ...)`, `communityPostLinkCode(uri, host: ...)`, `communityProfileLinkHandle(uri, host: ...)`, `AppNotification.isFromHost(host)`, `NotificationTypePreference.isFromHost(host)`. Di tes, bungkus widget dengan `CommunityHostScope(host: CommunityHost(name: 'Acme', source: 'acme'), child: ...)` tanpa perlu `initialize`.
+
+Id preferensi server (`olt.trade`, `olt.funds`, `olt.market`, `olt.info`, `olt.promo`) tetap; itu kontrak server.
+
 ### Klaim `accounts` dan notifikasi transaksi
 
-Server OLT menambahkan klaim `accounts` (cust id rekening **milik** login: LoginType 1 → `TAccountLinked`; sales/cabang/pusat → `[]`) ke token sosial. Aplikasi tidak perlu mengirim daftar rekening; cukup `registerPushToken(...)` seperti biasa. notifEngine lalu mengirim notifikasi per cust id ke `/integration/v1/notify/messages`. Push transaksi (`kind` berawalan `olt.`) tidak dibuka paket: `openCommunityPush` mengembalikan `false` (`isOltPush(data)`), jadi aplikasi OLT memakai `data.screen`/`data.custId` untuk membuka layarnya sendiri. Spesifikasi lengkap: [docs/integration](https://github.com/dayat123123/chat_service_supabase/blob/main/docs/integration/README.md).
+Server OLT menambahkan klaim `accounts` (cust id rekening **milik** login: LoginType 1 → `TAccountLinked`; sales/cabang/pusat → `[]`) ke token sosial. Aplikasi tidak perlu mengirim daftar rekening; cukup `registerPushToken(...)` seperti biasa. notifEngine lalu mengirim notifikasi per cust id ke `/integration/v1/notify/messages`. Push transaksi (`kind` berawalan `olt.`) tidak dibuka paket: tanpa `onHostNotificationTap`, `openCommunityPush` mengembalikan `false` (`isHostPush(data)`), jadi aplikasi OLT memakai `data.screen`/`data.custId` untuk membuka layarnya sendiri. Spesifikasi lengkap: [docs/integration](https://github.com/dayat123123/chat_service_supabase/blob/main/docs/integration/README.md).
 
 ### Konfigurasi klien (1.3.0)
 
@@ -352,7 +377,7 @@ Yang perlu dipasang OLT:
    Untuk panel milik OLT tanpa route baru, tanam `CommunityTradeShareSettings()`, `CommunityTradeSubscriptions()`, `CommunityTradeSubscribers()`, `CommunityTradeActivityFeed()`, atau `CommunityTradeActivityDetail(activityId: id)` (tanpa `Scaffold`). Status mentah tersedia lewat `CommunityTradeShareStatusBuilder(builder: (context, status) => ...)` atau `RendezvousCommunity.instance.tradeShare` (`status()`, `enabled`, `listenable`).
 3. Tanda **Membagikan trade** dan lonceng **Notifikasi trade** di `CommunityUserProfile` sudah otomatis. Bila OLT mengganti header profil lewat builder `profile.header`, tambahkan `CommunityTradeShareProfileBar(user: details.profile.user, following: details.profile.isFollowing)` di posisi yang diinginkan. Tampilannya bisa diganti tanpa menulis ulang logikanya lewat `CommunityBuilders(tradeShare: CommunityTradeShareBuilders(profileBar: ...))`; slot lain (status, syarat, pratinjau, baris langganan dan pelanggan, kartu aktivitas di feed dan notifikasi, detail aktivitas, status halaman) ada di [customization.md](customization.md#berbagi-trade-1280).
 4. Pastikan `onStockTap` sudah diteruskan (sudah dipakai untuk cashtag). Tombol **Buka $KODE** di detail aktivitas memanggil callback itu.
-5. Push `trade_activity` dan `trade_share` dibuka `openCommunityPush` (detail aktivitas, daftar permintaan langganan, profil trader, atau pengaturan). Push trade milik nasabah sendiri `olt.trade.matched` (preferensi `olt.trade`, data `screen: /trade-list`) adalah push OLT: `isOltPush(data)` true, jadi OLT membukanya lewat `onOltNotificationTap` atau routernya sendiri.
+5. Push `trade_activity` dan `trade_share` dibuka `openCommunityPush` (detail aktivitas, daftar permintaan langganan, profil trader, atau pengaturan). Push trade milik nasabah sendiri `olt.trade.matched` (preferensi `olt.trade`, data `screen: /trade-list`) adalah push host: `isHostPush(data)` true, jadi OLT membukanya lewat `onHostNotificationTap` atau routernya sendiri.
 
 Pusat notifikasi menampilkan item `trade_activity` dan `trade_share`, filter **Semua / Trade**, dan preferensi `trade_activity` ("Aktivitas trade") serta `trade_share` ("Berbagi trade") di `CommunityNotificationSettings`. Untuk UI sendiri: `TradeShareRepository` (`RendezvousCommunity.instance.tradeShare.repository`) dan entitas `TradeShareStatus`, `TradeShareProfile`, `TradeSubscriptionEntry`, `TradeSubscriberEntry`, `TradeActivity` (`TradeActivity.fromPayload(notification.payload)`). Di tes, pasang `CommunityTradeShareScope(dependencies: ...)` dengan `CommunityTradeShareDependencies` palsu; tanpa scope dan tanpa `RendezvousCommunity.initialize`, semua UI fitur ini tidak tampil.
 
@@ -429,7 +454,7 @@ Profil dibuka lewat `CommunityNavigator.openUser` (memakai `onUserTap` bila diis
 
 **Platform.** Android: tambahkan `pathPrefix="/u/"` di `intent-filter` App Links `https`, dan host `u` di `intent-filter` skema `rendezvous-olt` (`assetlinks.json` tidak berubah). iOS/macOS: `apple-app-site-association` dari server sudah memuat `/u/*`, tanpa perubahan entitlement. Windows: tidak ada perubahan, `rendezvous-olt://u/<handle>` datang lewat `main(args)` seperti tautan post.
 
-**API.** `ProfileLink(handle, url, appUrl)`, `ProfileLinkRepository` (`profileLink(userId)`, `resolveProfileLink(handle)`, diimplementasikan repository `chatExtras` bawaan), `communityProfileLinkHandle(uri)`, `communityProfileLinks(context)`, `openCommunityProfileLink`, `openCommunityShareLink`, serta callback `CommunityProfileDetails.onCopyLink` / `onShareLink` untuk header profil kustom. Kode error `profile_not_found` punya teks sendiri.
+**API.** `ProfileLink(handle, url, appUrl)`, `ProfileLinkRepository` (`profileLink(userId)`, `resolveProfileLink(handle)`, diimplementasikan repository `chatExtras` bawaan), `communityProfileLinkHandle(uri, host: ...)`, `communityProfileLinks(context)`, `openCommunityProfileLink`, `openCommunityShareLink`, serta callback `CommunityProfileDetails.onCopyLink` / `onShareLink` untuk header profil kustom. Kode error `profile_not_found` punya teks sendiri.
 
 ### Kutip post (1.67.0)
 
@@ -460,7 +485,7 @@ Future<void> onIncomingLink(BuildContext context, Uri uri) async {
 }
 ```
 
-Fungsi ini mengembalikan `false` bila `uri` bukan tautan post (biarkan OLT menanganinya). Selain itu ia membuka post lewat `CommunityNavigator.openPost` (memakai `onPostTap` bila diisi), atau menampilkan "Postingan dari tautan ini tidak tersedia" bila post sudah dihapus atau disembunyikan. Pengguna harus sudah login komunitas; tautan yang datang sebelum login disimpan dulu, lalu diteruskan setelah `initialize(...)` selesai. Paket tidak menambah dependency untuk menerima tautan, jadi OLT memakai cara yang sudah ada di app (mis. package `app_links`, atau argumen `main` di Windows).
+Fungsi ini mengembalikan `false` bila `uri` bukan tautan post (biarkan OLT menanganinya), termasuk tautan app dengan skema di luar `CommunityHost.linkSchemes` bila diisi (2.0.0, lihat [Identitas host](#identitas-host-200)). Selain itu ia membuka post lewat `CommunityNavigator.openPost` (memakai `onPostTap` bila diisi), atau menampilkan "Postingan dari tautan ini tidak tersedia" bila post sudah dihapus atau disembunyikan. Pengguna harus sudah login komunitas; tautan yang datang sebelum login disimpan dulu, lalu diteruskan setelah `initialize(...)` selesai. Paket tidak menambah dependency untuk menerima tautan, jadi OLT memakai cara yang sudah ada di app (mis. package `app_links`, atau argumen `main` di Windows).
 
 **Pengaturan platform di app OLT**
 
@@ -484,7 +509,7 @@ Root: HKCU; Subkey: "Software\Classes\rendezvous-olt\shell\open\command"; ValueT
 
 Di Windows dan Mac, link `https` dibuka browser dulu (kecuali di Mac dengan Universal Links). Halaman pratinjau langsung mencoba `rendezvous-olt://p/<kode>` (di Safari Mac lewat tombol **Buka di aplikasi**), lalu browser menanyakan "Buka OLT?" (dengan pilihan "Selalu izinkan"). Di LAN (http) App Links dan Universal Links tidak bisa diverifikasi. Uji lewat halaman pratinjau, tombol **Buka di aplikasi**, atau `adb shell am start -a android.intent.action.VIEW -d "rendezvous-olt://p/<kode>"`.
 
-API tanpa UI: `PostLinkRepository` (diimplementasikan repository `chatExtras` bawaan), `postLink(postId)` → `PostLink(code, url, appUrl)`, `resolvePostLink(code)` → id post atau `null`, `communityPostLinkCode(uri)`, dan `communityPostLinks(context)` (repository bila flag menyala).
+API tanpa UI: `PostLinkRepository` (diimplementasikan repository `chatExtras` bawaan), `postLink(postId)` → `PostLink(code, url, appUrl)`, `resolvePostLink(code)` → id post atau `null`, `communityPostLinkCode(uri, host: ...)`, dan `communityPostLinks(context)` (repository bila flag menyala).
 
 ### Chat CS (modul `support`)
 

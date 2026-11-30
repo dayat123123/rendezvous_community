@@ -143,7 +143,7 @@ void main() {
         builders: CommunityNotificationBuilders(
           icon: (context, d, fallback) {
             seen.add(d);
-            return Text('I:${d.notification.id}:${d.important}:${d.isOlt}');
+            return Text('I:${d.notification.id}:${d.important}:${d.isHost}');
           },
         ),
       ),

@@ -1,4 +1,5 @@
 import 'package:intl/intl.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/features/trade_share/domain/entities/trade_activity.dart';
 import 'package:rendezvous_community/src/features/trade_share/domain/entities/trade_share.dart';
 import 'package:rendezvous_community/src/features/trade_share/domain/entities/trade_subscription.dart';
@@ -46,14 +47,14 @@ extension TradeShareTexts on CommunityLocalizations {
     _ => code,
   };
 
-  String? tradeCheckHint(String code, {DateTime? cooldownUntil}) => switch (code) {
+  String? tradeCheckHint(String code, {DateTime? cooldownUntil, CommunityHost? host}) => switch (code) {
     TradeShareCheckCode.featureEnabled => tradeShareUnavailable,
     TradeShareCheckCode.pilotInvited => tradeShareCheckPilotHint,
     TradeShareCheckCode.regularProfile => tradeShareCheckProfileHint,
     TradeShareCheckCode.notSanctioned => tradeShareCheckSanctionHint,
     TradeShareCheckCode.accountAge => tradeShareCheckAgeHint,
     TradeShareCheckCode.cooldown when cooldownUntil != null => tradeShareCooldown(tradeDate(cooldownUntil)),
-    TradeShareCheckCode.linkedAccount => tradeShareCheckAccountHint,
+    TradeShareCheckCode.linkedAccount => tradeShareCheckAccountHint((host ?? CommunityHost.current).name),
     TradeShareCheckCode.termsAvailable => tradeShareCheckTermsHint,
     _ => null,
   };
@@ -66,12 +67,12 @@ extension TradeShareTexts on CommunityLocalizations {
     TradeShareAccountState.excluded || TradeShareAccountState.unknown => tradeShareAccountExcluded,
   };
 
-  String tradeBlockedReason(String? reason) => switch (reason) {
+  String tradeBlockedReason(String? reason, {CommunityHost? host}) => switch (reason) {
     TradeSubscribeBlock.featureDisabled => tradeShareUnavailable,
     TradeSubscribeBlock.self => tradeBlockedSelf,
     TradeSubscribeBlock.notSharing => tradeNotSharingNow,
     TradeSubscribeBlock.notCustomer => tradeBlockedNotCustomer,
-    TradeSubscribeBlock.noLinkedAccount => tradeBlockedNoAccount,
+    TradeSubscribeBlock.noLinkedAccount => tradeBlockedNoAccount((host ?? CommunityHost.current).name),
     TradeSubscribeBlock.sanctioned => tradeBlockedSanctioned,
     TradeSubscribeBlock.notFollowing => tradeBlockedNotFollowing,
     TradeSubscribeBlock.riskUnavailable => tradeBlockedRisk,

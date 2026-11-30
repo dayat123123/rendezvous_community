@@ -221,10 +221,10 @@ Dialog, sheet, dan halaman yang didorong chat (aksi pesan, moderasi, kartu saham
 
 | Widget | Pub | Builder | Usulan |
 |---|---|---|---|
-| `CommunityNotificationList`, `_NotificationHeader`, `_NotificationTile`, `_OltNotificationTile`, `_NotificationRow`, `_NotificationSectionHeader` | ya | sudah (`notifications.item`, `header`, `icon`, `section`, `loading`, `empty`, `error`) | `CommunityNotificationSectionDetails` (`section`, `title`) untuk judul "Baru"/"Sebelumnya"; `CommunityNotificationIconDetails` (`notification`, `icon`, `important`, `size`, `isOlt`, `isRead`) untuk penanda jenis (lencana kecil di avatar sosial 44, lingkaran 44 untuk notifikasi OLT) |
+| `CommunityNotificationList`, `_NotificationHeader`, `_NotificationTile`, `_HostNotificationTile`, `_NotificationRow`, `_NotificationSectionHeader` | ya | sudah (`notifications.item`, `header`, `icon`, `section`, `loading`, `empty`, `error`) | `CommunityNotificationSectionDetails` (`section`, `title`) untuk judul "Baru"/"Sebelumnya"; `CommunityNotificationIconDetails` (`notification`, `icon`, `important`, `size`, `isHost`, `isRead`) untuk penanda jenis (lencana kecil di avatar sosial 44, lingkaran 44 untuk notifikasi OLT) |
 | `NotificationTypeIcon` | tidak | sudah (`notifications.icon`) | lihat di atas |
 | `CommunityNotificationBadge` | ya | ya (`badges.countOverlay`) | – |
-| `CommunityNotificationSettings`, `openCommunityNotificationSettings`, `_SettingsView`, `_TypeRow` | ya | sudah (`settings.notificationType`, `settings.loading`, `settings.error`) | `CommunityNotificationTypeDetails` (`preference`, `type`, `label`, `description`, `inAppLabel`, `pushLabel`, `supportsInApp`, `inApp`, `push`, `locked`, `isOlt`; `onInAppChanged` null bila tidak didukung/terkunci, `onPushChanged`) |
+| `CommunityNotificationSettings`, `openCommunityNotificationSettings`, `_SettingsView`, `_TypeRow` | ya | sudah (`settings.notificationType`, `settings.loading`, `settings.error`) | `CommunityNotificationTypeDetails` (`preference`, `type`, `label`, `description`, `inAppLabel`, `pushLabel`, `supportsInApp`, `inApp`, `push`, `locked`, `isHost`; `onInAppChanged` null bila tidak didukung/terkunci, `onPushChanged`) |
 
 ### Moderasi, banding, hukum, akun → set `settings`
 

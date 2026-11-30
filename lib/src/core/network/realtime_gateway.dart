@@ -23,7 +23,7 @@ class RealtimeGateway {
     controller = StreamController<PostgresChangePayload>(
       onListen: () {
         onStatus?.call(RealtimeStatus.connecting);
-        final topic = 'olt-$table-${_seq++}';
+        final topic = 'community-$table-${_seq++}';
         channel = _client
             .channel(topic)
             .onPostgresChanges(

@@ -54,7 +54,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get errorNetwork => 'No connection. Check your network.';
 
   @override
-  String get errorUnauthenticated => 'Your session has ended. Please sign in to OLT again.';
+  String errorUnauthenticated(String host) {
+    return 'Your session has ended. Please sign in to $host again.';
+  }
 
   @override
   String get errorRateLimited => 'You\'re going too fast. Try again in a moment.';
@@ -768,8 +770,8 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get supportRateSubmit => 'Submit rating';
 
   @override
-  String supportSensitiveWarning(String kinds) {
-    return 'This message contains $kinds and will be masked. OLT support never asks for your OTP, PIN, or password.';
+  String supportSensitiveWarning(String kinds, String host) {
+    return 'This message contains $kinds and will be masked. $host support never asks for your OTP, PIN, or password.';
   }
 
   @override
@@ -968,7 +970,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
       'Customer service tickets stay on record for compliance, but support chat messages and attachments are deleted too.';
 
   @override
-  String get accountDeleteTrading => 'Your OLT trading account is not affected.';
+  String accountDeleteTrading(String host) {
+    return 'Your $host trading account is not affected.';
+  }
 
   @override
   String get accountDeleteFresh => 'When you open the community again, a new empty community profile is created.';
@@ -1379,10 +1383,12 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get notifTypeMarketHint => 'Price alerts, IPOs, and corporate actions';
 
   @override
-  String get notifTypeOltInfo => 'Info';
+  String get notifTypeHostInfo => 'Info';
 
   @override
-  String get notifTypeOltInfoHint => 'Other information from OLT';
+  String notifTypeHostInfoHint(String host) {
+    return 'Other information from $host';
+  }
 
   @override
   String get notifTypePromo => 'Promotions';
@@ -1391,7 +1397,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get notifTypePromoHint => 'Promotions and offers';
 
   @override
-  String get notifSectionOlt => 'OLT notifications';
+  String notifSectionHost(String host) {
+    return '$host notifications';
+  }
 
   @override
   String get notifGroupNew => 'New';
@@ -1400,7 +1408,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get notifGroupEarlier => 'Earlier';
 
   @override
-  String get notifOltImportantHint => 'Important messages from OLT are always delivered, even during quiet hours.';
+  String notifHostImportantHint(String host) {
+    return 'Important messages from $host are always delivered, even during quiet hours.';
+  }
 
   @override
   String get notifInApp => 'In app';
@@ -3209,7 +3219,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get tradeShareCheckAccount => 'Has an active linked account';
 
   @override
-  String get tradeShareCheckAccountHint => 'Open the community from the OLT app while signed in to your account.';
+  String tradeShareCheckAccountHint(String host) {
+    return 'Open the community from the $host app while signed in to your account.';
+  }
 
   @override
   String get tradeShareCheckTerms => 'Terms are available';
@@ -3417,7 +3429,9 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get tradeBlockedNotCustomer => 'Only customers can subscribe.';
 
   @override
-  String get tradeBlockedNoAccount => 'Link your OLT account to subscribe.';
+  String tradeBlockedNoAccount(String host) {
+    return 'Link your $host account to subscribe.';
+  }
 
   @override
   String get tradeBlockedSanctioned => 'Your account has an active sanction.';

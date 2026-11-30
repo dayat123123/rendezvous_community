@@ -1,6 +1,7 @@
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/core/error/community_exception.dart';
 import 'package:rendezvous_community/src/core/error/error_mapper.dart';
 import 'package:rendezvous_community/src/features/chat/domain/entities/share_target.dart';
@@ -35,7 +36,7 @@ extension CommunityInfoCardText on CommunityLocalizations {
 }
 
 extension CommunityErrorText on CommunityLocalizations {
-  String errorMessage(Object error) {
+  String errorMessage(Object error, {CommunityHost? host}) {
     final mapped = mapError(error);
     return switch (mapped.code) {
       'poll_closed' => errorPollClosed,
@@ -166,7 +167,7 @@ extension CommunityErrorText on CommunityLocalizations {
       },
       _ => switch (mapped.kind) {
         CommunityErrorKind.network => errorNetwork,
-        CommunityErrorKind.unauthenticated => errorUnauthenticated,
+        CommunityErrorKind.unauthenticated => errorUnauthenticated((host ?? CommunityHost.current).name),
         CommunityErrorKind.rateLimited => errorRateLimited,
         CommunityErrorKind.contentBlocked => errorContentBlocked,
         CommunityErrorKind.invalidInput => errorInvalidInput,

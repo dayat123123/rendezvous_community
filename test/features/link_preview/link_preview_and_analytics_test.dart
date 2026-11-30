@@ -230,10 +230,10 @@ void main() {
     test('OLT trade pushes are not community pushes', () {
       final trade = {'source': 'olt', 'kind': 'olt.trade', 'cust_id': 'W137', 'message_id': 't-1', 'screen': 'orders'};
       expect(isCommunityPush(trade), isFalse);
-      expect(isOltPush(trade), isTrue);
+      expect(isHostPush(trade), isTrue);
       final appeal = {'source': 'rendezvous_community', 'type': 'appeal', 'notification_id': 'n-1'};
       expect(isCommunityPush(appeal), isTrue);
-      expect(isOltPush(appeal), isFalse);
+      expect(isHostPush(appeal), isFalse);
     });
 
     testWidgets('openCommunityPush leaves olt.* pushes to the host', (tester) async {

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/app/community_scroll.dart';
 import 'package:rendezvous_community/src/features/appeals/presentation/widgets/community_appeals.dart';
@@ -137,8 +138,8 @@ class CommunityNotificationList extends StatelessWidget {
 
 bool openCommunityNotification(BuildContext context, AppNotification n) {
   if (n.isTrade) return _openTradeNotification(context, n);
-  if (n.isOlt) {
-    final callback = CommunityScope.of(context).callbacks.onOltNotificationTap;
+  if (n.isFromHost(context.communityHost)) {
+    final callback = CommunityScope.of(context).callbacks.onHostNotificationTap;
     callback?.call(context, Map.unmodifiable({...n.payload, 'notification_id': n.id}));
     return callback != null;
   }
@@ -546,7 +547,7 @@ class _NotificationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = notification;
-    if (n.isOlt) return _OltNotificationTile(notification: n, onTap: onTap);
+    if (n.isFromHost(context.communityHost)) return _HostNotificationTile(notification: n, onTap: onTap);
     final l10n = context.communityL10n;
     final icons = CommunityStyle.of(context).icons;
     final name = n.actor?.name ?? l10n.someone;
@@ -633,6 +634,7 @@ class _NotificationTile extends StatelessWidget {
       timeLabel: l10n.relativeTime(n.createdAt),
       onTap: onTap,
       highlight: grouped ? names : null,
+      host: context.communityHost,
     );
     final style = CommunityStyle.of(context);
     final row = buildCommunityPart(
@@ -653,7 +655,7 @@ class _NotificationTile extends StatelessWidget {
               right: -3,
               bottom: -3,
               child: NotificationTypeIcon(
-                details: CommunityNotificationIconDetails(notification: n, icon: icon, size: 20),
+                details: CommunityNotificationIconDetails(notification: n, icon: icon, size: 20, host: details.host),
               ),
             ),
           ],
@@ -700,8 +702,8 @@ String notificationDigestText(CommunityLocalizations l10n, AppNotification n) {
   return l10n.notifWatchlistDigestBody(n.postCount, codes, others < 0 ? 0 : others);
 }
 
-class _OltNotificationTile extends StatelessWidget {
-  const _OltNotificationTile({required this.notification, required this.onTap});
+class _HostNotificationTile extends StatelessWidget {
+  const _HostNotificationTile({required this.notification, required this.onTap});
 
   final AppNotification notification;
   final VoidCallback onTap;
@@ -709,14 +711,16 @@ class _OltNotificationTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final n = notification;
+    final host = context.communityHost;
     final l10n = context.communityL10n;
     final language = l10n.localeName.split('_').first;
-    final kind = n.oltKind;
+    final kind = n.hostKind;
     final kindLabel = kind == null ? null : notificationTypeLabel(l10n, kind);
     final title =
-        n.localizedTitle(language) ?? (kindLabel == null || kindLabel == kind ? l10n.notifSectionOlt : kindLabel);
+        n.localizedTitle(language) ??
+        (kindLabel == null || kindLabel == kind ? l10n.notifSectionHost(host.name) : kindLabel);
     final body = n.localizedBody(language);
-    final important = n.oltCategory == 'important';
+    final important = n.hostCategory == 'important';
     final icon = important
         ? Icons.notification_important_outlined
         : switch (kind) {
@@ -724,7 +728,7 @@ class _OltNotificationTile extends StatelessWidget {
             notificationFundsType => Icons.account_balance_wallet_outlined,
             notificationMarketType => Icons.show_chart,
             notificationPromoType => Icons.local_offer_outlined,
-            _ => n.oltCategory == 'promo' ? Icons.local_offer_outlined : Icons.info_outline,
+            _ => n.hostCategory == 'promo' ? Icons.local_offer_outlined : Icons.info_outline,
           };
     final details = CommunityNotificationDetails(
       notification: n,
@@ -734,6 +738,7 @@ class _OltNotificationTile extends StatelessWidget {
       important: important,
       timeLabel: l10n.relativeTime(n.createdAt),
       onTap: onTap,
+      host: host,
     );
     return buildCommunityPart(
       CommunityNotificationBuilders.of(context).item,
@@ -747,6 +752,7 @@ class _OltNotificationTile extends StatelessWidget {
             icon: icon,
             important: important,
             size: _leadingSize,
+            host: host,
           ),
         ),
         trailing: n.hasImage

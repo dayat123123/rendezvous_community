@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/features/chat/presentation/cubit/chat_room_cubit.dart';
 import 'package:rendezvous_community/src/features/chat/presentation/widgets/message_composer.dart';
 import 'package:rendezvous_community/src/features/support/presentation/builders/community_support_builders.dart';
@@ -34,7 +35,10 @@ class SupportComposer extends StatelessWidget {
     final replies = ticket != null && ticket.isActive ? ticket.quickReplies : const <String>[];
     final kinds = sensitive.kinds.isEmpty ? const ['otp'] : sensitive.kinds;
     final warning = sensitive.masked
-        ? CommunitySensitiveWarningDetails(kinds: kinds, message: l10n.supportSensitiveWarning(_kinds(l10n, kinds)))
+        ? CommunitySensitiveWarningDetails(
+            kinds: kinds,
+            message: l10n.supportSensitiveWarning(_kinds(l10n, kinds), context.communityHost.name),
+          )
         : null;
     return Column(
       mainAxisSize: MainAxisSize.min,

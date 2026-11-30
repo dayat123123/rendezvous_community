@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/features/config/domain/entities/client_config.dart';
 import 'package:rendezvous_community/src/features/post_links/domain/post_link.dart';
@@ -56,7 +57,7 @@ Future<bool> shareCommunityPostLink(BuildContext context, PostLinkRepository lin
     shareCommunityLink(context, () async => (await links.postLink(postId)).url);
 
 Future<String?> resolveCommunityPostLink(BuildContext context, Uri uri) async {
-  final code = communityPostLinkCode(uri);
+  final code = communityPostLinkCode(uri, host: context.communityHost);
   final links = code == null ? null : _repository(context);
   if (code == null || links == null) return null;
   try {
@@ -67,7 +68,7 @@ Future<String?> resolveCommunityPostLink(BuildContext context, Uri uri) async {
 }
 
 Future<bool> openCommunityPostLink(BuildContext context, Uri uri) async {
-  final code = communityPostLinkCode(uri);
+  final code = communityPostLinkCode(uri, host: context.communityHost);
   final links = code == null ? null : _repository(context);
   if (code == null || links == null) return false;
   try {

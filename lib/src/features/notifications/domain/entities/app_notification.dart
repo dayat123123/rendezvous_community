@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/post_reaction.dart';
 import 'package:rendezvous_community/src/shared/domain/entities/attachment.dart';
 import 'package:rendezvous_community/src/shared/domain/entities/user.dart';
@@ -80,11 +81,12 @@ abstract class AppNotification with _$AppNotification {
   String? get appealStatus => payload['status'] as String?;
   String? get note => payload['note'] as String?;
   int get otherActors => actorCount > 1 ? actorCount - 1 : 0;
-  bool get isOlt => payload['source'] == 'olt';
+  bool get isHost => isFromHost(CommunityHost.current);
+  bool isFromHost(CommunityHost host) => host.isSource(payload['source']);
   String? get noticeId => payload['notice_id'] is String ? payload['notice_id'] as String : null;
   bool get isNotice => noticeId != null;
-  String? get oltKind => payload['kind'] is String ? payload['kind'] as String : null;
-  String? get oltCategory => payload['category'] is String ? payload['category'] as String : null;
+  String? get hostKind => payload['kind'] is String ? payload['kind'] as String : null;
+  String? get hostCategory => payload['category'] is String ? payload['category'] as String : null;
   String? get stockCode => payload['stock_code'] is String ? payload['stock_code'] as String : null;
   List<String> get stocks => _strings(payload['stocks']);
   int get postCount => (payload['post_count'] as num?)?.toInt() ?? 0;

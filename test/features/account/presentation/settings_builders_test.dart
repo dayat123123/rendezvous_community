@@ -120,7 +120,7 @@ void main() {
       features: features,
       settings: CommunitySettingsBuilders(
         notificationType: (context, d, fallback) =>
-            Text('type:${d.type}:${d.supportsInApp}:${d.onInAppChanged != null}:${d.isOlt}'),
+            Text('type:${d.type}:${d.supportsInApp}:${d.onInAppChanged != null}:${d.isHost}'),
       ),
     );
     expect(find.text('type:like:true:true:false'), findsOneWidget);

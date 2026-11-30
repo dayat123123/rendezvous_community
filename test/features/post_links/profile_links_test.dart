@@ -81,6 +81,7 @@ Future<void> _pumpButton(
   Future<void> Function(BuildContext context) onTap, {
   required List<UserSummary> opened,
   List<String>? openedPosts,
+  CommunityHost? host,
 }) async {
   addTearDown(features.dispose);
   await pumpFeatureApp(
@@ -95,6 +96,7 @@ Future<void> _pumpButton(
       ),
     ),
     features: features,
+    host: host,
   );
 }
 
@@ -126,6 +128,14 @@ void main() {
         expect(communityProfileLinkHandle(Uri.parse(bad)), isNull, reason: bad);
       }
       expect(communityPostLinkCode(Uri.parse('olt://u/Ab12Cd34Ef')), isNull);
+    });
+
+    test('honors the host linkSchemes', () {
+      const host = CommunityHost(linkSchemes: {'acme'});
+      expect(communityProfileLinkHandle(Uri.parse('otherapp://u/budi')), 'budi');
+      expect(communityProfileLinkHandle(Uri.parse('ACME://u/budi'), host: host), 'budi');
+      expect(communityProfileLinkHandle(Uri.parse('otherapp://u/budi'), host: host), isNull);
+      expect(communityProfileLinkHandle(Uri.parse('https://share.olt.test/u/budi'), host: host), 'budi');
     });
   });
 
@@ -266,6 +276,36 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(results, [true, true, false]);
+      expect(opened.single.id, 'u-b');
+      expect(posts, ['p-9']);
+    });
+
+    testWidgets('openCommunityShareLink follows the host linkSchemes from the scope', (tester) async {
+      final opened = <UserSummary>[];
+      final posts = <String>[];
+      final results = <bool>[];
+      final features = _features();
+      features.chatExtras.resolvedProfiles['budi'] = 'u-b';
+      features.chatExtras.resolvedLinks['Ab12Cd34Ef'] = 'p-9';
+      await _pumpButton(
+        tester,
+        features,
+        'buka',
+        (context) async {
+          for (final link in ['olt://u/budi', 'olt://p/Ab12Cd34Ef', 'acme://u/budi', 'acme://p/Ab12Cd34Ef']) {
+            if (!context.mounted) return;
+            results.add(await openCommunityShareLink(context, Uri.parse(link)));
+          }
+        },
+        opened: opened,
+        openedPosts: posts,
+        host: const CommunityHost(linkSchemes: {'acme'}),
+      );
+
+      await tester.tap(find.text('buka'));
+      await tester.pumpAndSettle();
+
+      expect(results, [false, false, true, true]);
       expect(opened.single.id, 'u-b');
       expect(posts, ['p-9']);
     });

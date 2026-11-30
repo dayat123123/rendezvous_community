@@ -8,6 +8,7 @@ export 'src/app/community_dependencies.dart';
 export 'src/app/community_feature_scope.dart';
 export 'src/app/community_guest_support_scope.dart';
 export 'src/app/community_help_scope.dart';
+export 'src/app/community_host.dart';
 export 'src/app/community_image_scope.dart';
 export 'src/app/community_official_scope.dart';
 export 'src/app/community_offline_scope.dart';
@@ -295,7 +296,7 @@ export 'src/features/profile/presentation/widgets/community_suggested_users.dart
     show CommunitySuggestedUsers, SuggestedFollowButton;
 export 'src/features/profile/presentation/widgets/community_user_profile.dart' show CommunityUserProfile;
 export 'src/features/push/domain/entities/community_push_message.dart';
-export 'src/features/push/presentation/open_community_push.dart' show isCommunityPush, isOltPush, openCommunityPush;
+export 'src/features/push/presentation/open_community_push.dart' show isCommunityPush, isHostPush, openCommunityPush;
 export 'src/features/search/domain/entities/search_results.dart'
     show SearchResults, SearchType, StockSearchResult, UserSearchResult, normalizeHashtag;
 export 'src/features/search/domain/repositories/search_repository.dart';

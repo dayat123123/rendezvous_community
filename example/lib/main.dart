@@ -93,7 +93,7 @@ Future<void> _startSocial(FakeOltAuth auth) async {
     onStockTap: openStockPage,
     stockSearch: searchStocks,
     stockInfo: (code) => stockNames.containsKey(code) ? CommunityStockInfo(name: stockNames[code]) : null,
-    onOltNotificationTap: showOltNotification,
+    onHostNotificationTap: showOltNotification,
     onBannerLink: openPromoLink,
     onOfficialContact: (context, user) => openCommunitySupport(context),
     appVersion: '1.3.0',

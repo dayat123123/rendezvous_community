@@ -459,19 +459,19 @@ CommunityNotificationList(
 )
 ```
 
-`item` (`CommunityNotificationDetails`: `notification`, `title`, `snippet`, `icon`, `timeLabel`, `important`, `isRead`, `isOlt`; `onTap`), `header` (`CommunityNotificationHeaderDetails`: `title`, `unread`, `onMarkAllRead`), `loading`/`empty`/`error` (detail daftar yang sama dengan feed). `header` adalah judul daftar. Daftar dibagi dua bagian berdasarkan status baca tanpa mengubah urutan: "Baru" (dari atas sampai notifikasi belum dibaca terakhir) dan "Sebelumnya" (sisanya); tanpa notifikasi belum dibaca tidak ada judul bagian. Judul bagian bisa diganti lewat `section` (`CommunityNotificationSectionDetails`: `section` = `CommunityNotificationSection.newer`/`earlier`, `title`).
+`item` (`CommunityNotificationDetails`: `notification`, `title`, `snippet`, `icon`, `timeLabel`, `important`, `isRead`, `isHost`; `onTap`), `header` (`CommunityNotificationHeaderDetails`: `title`, `unread`, `onMarkAllRead`), `loading`/`empty`/`error` (detail daftar yang sama dengan feed). `header` adalah judul daftar. Daftar dibagi dua bagian berdasarkan status baca tanpa mengubah urutan: "Baru" (dari atas sampai notifikasi belum dibaca terakhir) dan "Sebelumnya" (sisanya); tanpa notifikasi belum dibaca tidak ada judul bagian. Judul bagian bisa diganti lewat `section` (`CommunityNotificationSectionDetails`: `section` = `CommunityNotificationSection.newer`/`earlier`, `title`).
 
-Tampilan bawaan (1.7.0) bergaya Facebook/Instagram di atas `style.surface` dengan hairline `CommunityDivider`: avatar pelaku 44 + lencana jenis bulat di pojok (notifikasi sosial) atau lingkaran ikon 44 (notifikasi OLT, merah lembut bila penting), nama pelaku tebal di dalam kalimat ("**Rina** membalas Anda"), waktu abu kecil di bawah, latar `accentMuted` tipis + titik aksen selama belum dibaca. Untuk mengganti penanda jenisnya saja tanpa menulis ulang baris, pakai slot `icon`:
+Tampilan bawaan (1.7.0) bergaya Facebook/Instagram di atas `style.surface` dengan hairline `CommunityDivider`: avatar pelaku 44 + lencana jenis bulat di pojok (notifikasi sosial) atau lingkaran ikon 44 (notifikasi host/OLT, merah lembut bila penting), nama pelaku tebal di dalam kalimat ("**Rina** membalas Anda"), waktu abu kecil di bawah, latar `accentMuted` tipis + titik aksen selama belum dibaca. Untuk mengganti penanda jenisnya saja tanpa menulis ulang baris, pakai slot `icon`:
 
 ```dart
 CommunityNotificationBuilders(
-  icon: (context, d, fallback) => d.isOlt
+  icon: (context, d, fallback) => d.isHost
       ? CircleAvatar(radius: d.size / 2, child: Icon(d.icon, size: d.size / 2))
       : fallback,                              // d.size < 32 = lencana di pojok avatar
 )
 ```
 
-`icon` (`CommunityNotificationIconDetails`: `notification`, `icon`, `important`, `size`, `isOlt`, `isRead`). Builder `item` tetap didahulukan; bila `item` diisi, `icon` tidak dipanggil kecuali `fallback` dipakai.
+`icon` (`CommunityNotificationIconDetails`: `notification`, `icon`, `important`, `size`, `isHost`, `isRead`). Builder `item` tetap didahulukan; bila `item` diisi, `icon` tidak dipanggil kecuali `fallback` dipakai.
 
 ### Chat CS (1.7.0)
 
@@ -671,7 +671,7 @@ CommunityBuildersScope(
 | `dmPolicy` | `CommunityDmPolicyDetails` | `policy`, `title`, `options` (`CommunitySettingsOption`: `value`, `label`, `hint`), `saving`; `onChanged` (null saat menyimpan) |
 | `commentAudience` (1.31.0) | `CommunityCommentAudienceSettingDetails` | "Izinkan komentar dari": `audience`, `title`, `hint`, `options` (empat pilihan, tanpa "Matikan komentar"), `saving`; `onChanged` (null saat menyimpan atau saat semua komentar dimatikan). Sejak 1.33.0: `allOffSupported` (server punya `0170`), `allOff`, `allOffTitle`, `allOffHint`, `allOffNote` (pengganti `hint` saat `allOff`), `onAllOffChanged(bool)` (null saat menyimpan). Widget mandiri: `CommunityCommentAudienceSettings` |
 | `mentionPolicy` (1.35.0) | `CommunityMentionPolicyDetails` | "Siapa yang bisa menyebut saya": `policy` (`MentionPolicy`), `title`, `hint`, `options` (`CommunitySettingsOption<MentionPolicy>`), `saving`; `onChanged` (null saat menyimpan). Bagian ini tampil bila repository profil mengimplementasikan `MentionPolicyRepository` dan server punya `0172`. Widget mandiri: `CommunityMentionPolicySettings` |
-| `notificationType` | `CommunityNotificationTypeDetails` | satu baris jenis notifikasi: `preference`, `label`, `description`, `supportsInApp`, `inApp`, `push`, `locked`, `isOlt`; `onInAppChanged` (null bila tidak didukung/terkunci), `onPushChanged` |
+| `notificationType` | `CommunityNotificationTypeDetails` | satu baris jenis notifikasi: `preference`, `label`, `description`, `supportsInApp`, `inApp`, `push`, `locked`, `isHost`; `onInAppChanged` (null bila tidak didukung/terkunci), `onPushChanged` |
 | `reportDialog` | `CommunityReportDetails` | `target`, `options`, `selected`, `controller`, `hintText`, `maxLength`, `submitting`, `errorMessage`; `onSelect`, `onSubmit`, `onCancel` |
 | `appealDialog` | `CommunityAppealDialogDetails` | `targetType`, `title`, `hint`, `controller`, `maxLength`, `canSubmit`, `submitting`, `errorMessage`; `onSubmit` (null bila alasan belum valid), `onCancel` |
 | `appealTile` | `CommunityAppealTileDetails` | baris sanksi / konten dimoderasi / banding: `kind`, `icon`, `color`, `title`, `subtitle`, `appealLabel`, data mentah (`sanction`, `moderated`, `appeal`, `status`); `onAppeal` |

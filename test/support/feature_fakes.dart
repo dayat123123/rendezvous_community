@@ -478,7 +478,9 @@ Future<void> pumpFeatureApp(
   Widget child, {
   CommunityDependencies? dependencies,
   CommunityFeatureDependencies? features,
+  CommunityHost? host,
 }) async {
+  final scoped = features == null ? child : CommunityFeatureScope(dependencies: features, child: child);
   await tester.pumpWidget(
     MaterialApp(
       locale: const Locale('id'),
@@ -487,7 +489,7 @@ Future<void> pumpFeatureApp(
       home: Scaffold(
         body: CommunityScope(
           dependencies: dependencies ?? FakeDependencies(),
-          child: features == null ? child : CommunityFeatureScope(dependencies: features, child: child),
+          child: host == null ? scoped : CommunityHostScope(host: host, child: scoped),
         ),
       ),
     ),

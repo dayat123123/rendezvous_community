@@ -27,7 +27,7 @@ typedef CommunityRoomTapCallback = FutureOr<void> Function(BuildContext context,
 
 typedef CommunityHashtagTapCallback = void Function(BuildContext context, String tag);
 
-typedef CommunityOltNotificationTapCallback = void Function(BuildContext context, Map<String, Object?> data);
+typedef CommunityHostNotificationTapCallback = void Function(BuildContext context, Map<String, Object?> data);
 
 typedef CommunityStockSearch = Future<List<StockSuggestion>> Function(String query);
 
@@ -47,7 +47,7 @@ class CommunityCallbacks {
     this.onRoomTap,
     this.stockSearch,
     this.onHashtagTap,
-    this.onOltNotificationTap,
+    this.onHostNotificationTap,
     this.stockInfo,
     this.onBannerLink,
     this.chatStockCards = true,
@@ -63,7 +63,7 @@ class CommunityCallbacks {
   final CommunityRoomTapCallback? onRoomTap;
   final CommunityStockSearch? stockSearch;
   final CommunityHashtagTapCallback? onHashtagTap;
-  final CommunityOltNotificationTapCallback? onOltNotificationTap;
+  final CommunityHostNotificationTapCallback? onHostNotificationTap;
   final CommunityStockInfoProvider? stockInfo;
   final CommunityBannerLinkCallback? onBannerLink;
   final bool chatStockCards;

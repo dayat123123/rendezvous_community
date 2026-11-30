@@ -27,6 +27,7 @@ Future<void> _pumpButton(
   String label,
   Future<void> Function(BuildContext context) onTap, {
   List<String>? opened,
+  CommunityHost? host,
 }) async {
   addTearDown(features.dispose);
   await pumpFeatureApp(
@@ -38,6 +39,7 @@ Future<void> _pumpButton(
       callbacks: CommunityCallbacks(onPostTap: opened == null ? null : (_, id) => opened.add(id)),
     ),
     features: features,
+    host: host,
   );
 }
 
@@ -58,6 +60,24 @@ void main() {
       ]) {
         expect(communityPostLinkCode(Uri.parse(bad)), isNull, reason: bad);
       }
+    });
+
+    test('accepts any app scheme when the host sets no linkSchemes', () {
+      expect(communityPostLinkCode(Uri.parse('otherapp://p/$_code')), _code);
+      expect(communityPostLinkCode(Uri.parse('otherapp://p/$_code'), host: const CommunityHost()), _code);
+    });
+
+    test('accepts only the configured app schemes, case-insensitively', () {
+      const host = CommunityHost(linkSchemes: {'olt'});
+      expect(communityPostLinkCode(Uri.parse('olt://p/$_code'), host: host), _code);
+      expect(communityPostLinkCode(Uri.parse('OLT://p/$_code'), host: host), _code);
+      expect(communityPostLinkCode(Uri.parse('olt:/p/$_code'), host: host), _code);
+      expect(communityPostLinkCode(Uri.parse('otherapp://p/$_code'), host: host), isNull);
+      expect(communityPostLinkCode(Uri.parse('https://share.olt.test/p/$_code'), host: host), _code);
+      expect(
+        communityPostLinkCode(Uri.parse('file://p/$_code'), host: const CommunityHost(linkSchemes: {'file'})),
+        isNull,
+      );
     });
   });
 
@@ -186,6 +206,32 @@ void main() {
 
       expect(opened, ['p-9']);
       expect(find.text('Postingan dari tautan ini tidak tersedia.'), findsOneWidget);
+    });
+
+    testWidgets('openCommunityPostLink ignores app schemes the host does not own', (tester) async {
+      final opened = <String>[];
+      final results = <bool>[];
+      final features = _features();
+      features.chatExtras.resolvedLinks[_code] = 'p-9';
+      await _pumpButton(
+        tester,
+        features,
+        'buka',
+        (context) async {
+          for (final link in ['otherapp://p/$_code', 'acme://p/$_code']) {
+            if (!context.mounted) return;
+            results.add(await openCommunityPostLink(context, Uri.parse(link)));
+          }
+        },
+        opened: opened,
+        host: const CommunityHost(linkSchemes: {'acme'}),
+      );
+
+      await tester.tap(find.text('buka'));
+      await tester.pumpAndSettle();
+
+      expect(results, [false, true]);
+      expect(opened, ['p-9']);
     });
 
     testWidgets('a share link tapped in the app opens the post without the external link dialog', (tester) async {

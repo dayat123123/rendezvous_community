@@ -196,7 +196,7 @@ RendezvousCommunity.instance.trackOrderTap(stockCode: 'BBCA', side: 'buy', sourc
 await RendezvousCommunity.initialize(
   // ...
   stockInfo: (code) => CommunityStockInfo(name: oltStocks.name(code), price: oltQuotes.last(code)), // kartu saham
-  onOltNotificationTap: (context, data) => oltRouter.openNotification(data),
+  onHostNotificationTap: (context, data) => oltRouter.openNotification(data),
 );
 
 const CommunityBannerHost();                 // banner dari get_client_config, mis. di atas halaman host
@@ -208,7 +208,7 @@ await RendezvousCommunity.instance.reportNotificationTapped(pushData); // bila h
 - **Banner:** maksimal 3 tampil (atur `maxVisible`), urut `priority`. Gaya per level `info`/`warning`/`critical`, tautan dibuka setelah dialog konfirmasi. Banner yang bisa ditutup dan sudah ditutup tidak tampil lagi untuk user itu: catatan perangkat dipakai selama sesi, dan sejak 1.41.0 (migrasi `0183`) server mengirim `dismissed_at` per user sehingga tetap tersembunyi setelah logout, instal ulang, atau di perangkat lain. Banner yang tidak bisa ditutup selalu tampil. Feed Terbaru/Mengikuti menampilkannya otomatis di atas daftar. Banner `display: "popup"` tidak tampil sebagai strip (lihat [Popup promo](#popup-promo-170)).
 - **Frekuensi strip (1.39.0):** strip mengikuti `frequency` seperti popup (`once` sekali per pengguna, `daily` sekali per hari kalender lokal, `every_open` setiap sesi). Sekali muncul, strip tetap tampil di semua `CommunityBannerHost` sampai sesi berakhir (aplikasi ditutup atau user berganti). Strip yang tidak jatuh tempo tidak memakan jatah `maxVisible`. Riwayat disimpan per user di perangkat (`banner_strips:`); pengunjung tanpa login memakai riwayat tamu. Sejak 1.41.0 riwayat server (`seen_at`) ikut dipakai, lihat [Riwayat banner per akun](#riwayat-banner-per-akun-1410-migrasi-0183).
 - **Statistik strip (1.39.0):** `record_banner_event` menerima `impression` sekali per banner per sesi (walau tampil di beberapa host), `click` saat tombol tautan ditekan, dan `dismiss` saat ditutup. Pengunjung tanpa login tidak mengirim event. Disediakan `CommunityStripViews` lewat `CommunityStripViewDependencies`; dependensi buatan sendiri tanpa interface ini tetap menampilkan strip tanpa frekuensi dan statistik.
-- **Statistik notifikasi:** membuka item kotak notifikasi atau push melapor `opened`, mengikuti tujuannya melapor `tapped` (`report_notification_event`; `notification_id`, lalu `campaign_id`/`broadcast_id`). Tidak pernah menahan UI; gagal karena jaringan diantrekan di memori sampai online. Push OLT yang diteruskan ke `onOltNotificationTap` dihitung `tapped`.
+- **Statistik notifikasi:** membuka item kotak notifikasi atau push melapor `opened`, mengikuti tujuannya melapor `tapped` (`report_notification_event`; `notification_id`, lalu `campaign_id`/`broadcast_id`). Tidak pernah menahan UI; gagal karena jaringan diantrekan di memori sampai online. Push host yang diteruskan ke `onHostNotificationTap` dihitung `tapped`.
 - **Notifikasi baru:** `followed_post` → postingan, `watchlist_digest` → feed saham teratas (`onStockTap`), `moderation` → "Banding saya" dengan keterangan bisa/tidaknya banding, mention di room saham → room. Sakelar in-app jenis yang dikunci server (`moderation`) nonaktif. Keterangan `watchlist_digest` memakai jam kirim dari server (`NotificationPreferences.watchlistDigestTime`, diatur Super Admin di Hub; server tanpa migrasi `0147` = 17.05 WIB).
 - **Draf:** composer menyimpan otomatis ke perangkat dan server (`save_post_draft`). Bila draf diubah di perangkat lain dan lebih baru, versi itu dimuat dan pengguna diberi tahu; batas 20 draf atau offline → draf hanya di perangkat. Saat terbit, `client_draft_id` dipakai sebagai `client_id` sehingga server menghapus drafnya. `initialize(postDrafts: false)` mematikan draf; `clearPostDrafts()` menghapus semua draf user (1.15.2).
 - **Kartu saham:** tombol "Kirim kartu saham" di composer chat (DM, grup, room saham; tidak di chat CS), maksimal 3 kode. Harga tidak dikirim ke server; nama/harga di kartu berasal dari `stockInfo` host atau builder `CommunityChatBuilders(stockCard:)`. `initialize(chatStockCards: false)` menyembunyikan tombolnya; kartu yang sudah diterima tetap tampil (1.15.1).
@@ -441,19 +441,19 @@ const CommunityOfflineBanner();                          // banner "Anda sedang 
 
 ## Push transaksi OLT
 
-Push dari backend OLT (`/integration/v1/notify/messages`) berisi `source: "olt"`, `kind` berawalan `olt.` (`olt.trade`, `olt.funds`, `olt.market`, `olt.info`, `olt.promo`), `category`, `message_id`, `cust_id`, `notification_id`, dan isi `data` dari OLT (mis. `screen`, `order_id`). Pesan yang sama juga masuk ke kotak notifikasi. Daftarkan `onOltNotificationTap` di `initialize` supaya ketukan di kotak notifikasi (payload lengkap: `kind`, `category`, `message_id`, `title`, `body`, `data`, `notification_id`) dan `openCommunityPush` untuk push OLT diteruskan ke router OLT; notifikasinya ditandai terbaca otomatis:
+Push dari backend OLT (`/integration/v1/notify/messages`) berisi `source: "olt"`, `kind` berawalan `olt.` (`olt.trade`, `olt.funds`, `olt.market`, `olt.info`, `olt.promo`), `category`, `message_id`, `cust_id`, `notification_id`, dan isi `data` dari OLT (mis. `screen`, `order_id`). Pesan yang sama juga masuk ke kotak notifikasi. Sejak 2.0.0 penanda ini mengikuti `CommunityHost.source` (bawaan `olt`, lihat [integration.md](integration.md#identitas-host-200)). Daftarkan `onHostNotificationTap` di `initialize` supaya ketukan di kotak notifikasi (payload lengkap: `kind`, `category`, `message_id`, `title`, `body`, `data`, `notification_id`) dan `openCommunityPush` untuk push OLT diteruskan ke router OLT; notifikasinya ditandai terbaca otomatis:
 
 ```dart
 await RendezvousCommunity.initialize(
   // ...
-  onOltNotificationTap: (context, data) => oltRouter.openOltMessage(data),
+  onHostNotificationTap: (context, data) => oltRouter.openOltMessage(data),
 );
 ```
 
 Tanpa callback itu, `openCommunityPush` mengembalikan `false` untuk push OLT supaya app OLT yang membuka layarnya sendiri:
 
 ```dart
-if (isOltPush(message.data)) return oltRouter.openTradePush(message.data);
+if (isHostPush(message.data)) return oltRouter.openTradePush(message.data);
 if (isCommunityPush(message.data)) openCommunityPush(context, message.data);
 ```
 

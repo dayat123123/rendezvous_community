@@ -10,6 +10,7 @@ import 'package:rendezvous_community/src/app/community_dependencies.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
 import 'package:rendezvous_community/src/app/community_guest_support_scope.dart';
 import 'package:rendezvous_community/src/app/community_help_scope.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/app/community_offline_scope.dart';
 import 'package:rendezvous_community/src/app/community_scroll.dart';
 import 'package:rendezvous_community/src/app/community_support_scope.dart';
@@ -151,6 +152,7 @@ class RendezvousCommunity
     required this._tokens,
     required this._chatImpl,
     required this.callbacks,
+    required this.host,
     required this.feed,
     required this.comments,
     required this.polls,
@@ -228,7 +230,8 @@ class RendezvousCommunity
     CommunityStockSearch? stockSearch,
     CommunityStockInfoProvider? stockInfo,
     CommunityHashtagTapCallback? onHashtagTap,
-    CommunityOltNotificationTapCallback? onOltNotificationTap,
+    CommunityHostNotificationTapCallback? onHostNotificationTap,
+    CommunityHost host = const CommunityHost(),
     CommunityBannerLinkCallback? onBannerLink,
     bool chatStockCards = true,
     bool postDrafts = true,
@@ -264,7 +267,8 @@ class RendezvousCommunity
       stockSearch: stockSearch,
       stockInfo: stockInfo,
       onHashtagTap: onHashtagTap,
-      onOltNotificationTap: onOltNotificationTap,
+      onHostNotificationTap: onHostNotificationTap,
+      host: host,
       onBannerLink: onBannerLink,
       chatStockCards: chatStockCards,
       postDrafts: postDrafts,
@@ -303,7 +307,8 @@ class RendezvousCommunity
     CommunityStockSearch? stockSearch,
     CommunityStockInfoProvider? stockInfo,
     CommunityHashtagTapCallback? onHashtagTap,
-    CommunityOltNotificationTapCallback? onOltNotificationTap,
+    CommunityHostNotificationTapCallback? onHostNotificationTap,
+    CommunityHost host = const CommunityHost(),
     CommunityBannerLinkCallback? onBannerLink,
     bool chatStockCards = true,
     bool postDrafts = true,
@@ -383,6 +388,7 @@ class RendezvousCommunity
       client: client,
       tokens: tokens,
       chatImpl: chatImpl,
+      host: host,
       callbacks: CommunityCallbacks(
         onStockTap: onStockTap,
         onIndexTap: onIndexTap,
@@ -393,7 +399,7 @@ class RendezvousCommunity
         stockSearch: stockSearch,
         stockInfo: stockInfo,
         onHashtagTap: onHashtagTap,
-        onOltNotificationTap: onOltNotificationTap,
+        onHostNotificationTap: onHostNotificationTap,
         onBannerLink: onBannerLink,
         chatStockCards: chatStockCards,
         postDrafts: postDrafts,
@@ -638,6 +644,7 @@ class RendezvousCommunity
 
   @override
   final CommunityCallbacks callbacks;
+  final CommunityHost host;
   @override
   final FeedRepository feed;
   @override

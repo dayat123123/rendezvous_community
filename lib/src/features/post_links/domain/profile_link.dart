@@ -1,3 +1,4 @@
+import 'package:rendezvous_community/src/app/community_host.dart';
 import 'package:rendezvous_community/src/features/post_links/domain/share_link_path.dart';
 
 class ProfileLink {
@@ -16,4 +17,5 @@ abstract interface class ProfileLinkRepository {
 
 final _handlePattern = RegExp(r'^[A-Za-z0-9_]{3,30}$');
 
-String? communityProfileLinkHandle(Uri uri) => shareLinkSegment(uri, 'u', _handlePattern);
+String? communityProfileLinkHandle(Uri uri, {CommunityHost? host}) =>
+    shareLinkSegment(uri, 'u', _handlePattern, host: host);

@@ -54,7 +54,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get errorNetwork => 'Tidak ada koneksi. Periksa jaringan Anda.';
 
   @override
-  String get errorUnauthenticated => 'Sesi berakhir. Silakan login ulang di OLT.';
+  String errorUnauthenticated(String host) {
+    return 'Sesi berakhir. Silakan login ulang di $host.';
+  }
 
   @override
   String get errorRateLimited => 'Terlalu cepat. Coba lagi sebentar lagi.';
@@ -760,8 +762,8 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get supportRateSubmit => 'Kirim nilai';
 
   @override
-  String supportSensitiveWarning(String kinds) {
-    return 'Pesan ini berisi $kinds dan akan disamarkan. CS OLT tidak pernah meminta OTP, PIN, atau password.';
+  String supportSensitiveWarning(String kinds, String host) {
+    return 'Pesan ini berisi $kinds dan akan disamarkan. CS $host tidak pernah meminta OTP, PIN, atau password.';
   }
 
   @override
@@ -960,7 +962,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
       'Tiket layanan CS tetap tercatat untuk keperluan kepatuhan, tetapi pesan dan lampiran chat CS ikut dihapus.';
 
   @override
-  String get accountDeleteTrading => 'Akun trading OLT Anda tidak terpengaruh.';
+  String accountDeleteTrading(String host) {
+    return 'Akun trading $host Anda tidak terpengaruh.';
+  }
 
   @override
   String get accountDeleteFresh => 'Saat membuka komunitas lagi, profil komunitas baru yang kosong akan dibuat.';
@@ -1370,10 +1374,12 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get notifTypeMarketHint => 'Alert harga, IPO, dan aksi korporasi';
 
   @override
-  String get notifTypeOltInfo => 'Info';
+  String get notifTypeHostInfo => 'Info';
 
   @override
-  String get notifTypeOltInfoHint => 'Informasi lain dari OLT';
+  String notifTypeHostInfoHint(String host) {
+    return 'Informasi lain dari $host';
+  }
 
   @override
   String get notifTypePromo => 'Promo';
@@ -1382,7 +1388,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get notifTypePromoHint => 'Promo dan penawaran';
 
   @override
-  String get notifSectionOlt => 'Notifikasi OLT';
+  String notifSectionHost(String host) {
+    return 'Notifikasi $host';
+  }
 
   @override
   String get notifGroupNew => 'Baru';
@@ -1391,7 +1399,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get notifGroupEarlier => 'Sebelumnya';
 
   @override
-  String get notifOltImportantHint => 'Pesan penting dari OLT selalu dikirim, termasuk saat jam tenang.';
+  String notifHostImportantHint(String host) {
+    return 'Pesan penting dari $host selalu dikirim, termasuk saat jam tenang.';
+  }
 
   @override
   String get notifInApp => 'Di aplikasi';
@@ -3195,7 +3205,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get tradeShareCheckAccount => 'Punya rekening tertaut yang aktif';
 
   @override
-  String get tradeShareCheckAccountHint => 'Masuk ke fitur komunitas dari aplikasi OLT dengan rekening Anda.';
+  String tradeShareCheckAccountHint(String host) {
+    return 'Masuk ke fitur komunitas dari aplikasi $host dengan rekening Anda.';
+  }
 
   @override
   String get tradeShareCheckTerms => 'Syarat & Ketentuan tersedia';
@@ -3402,7 +3414,9 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get tradeBlockedNotCustomer => 'Hanya nasabah yang bisa berlangganan.';
 
   @override
-  String get tradeBlockedNoAccount => 'Tautkan rekening OLT Anda untuk berlangganan.';
+  String tradeBlockedNoAccount(String host) {
+    return 'Tautkan rekening $host Anda untuk berlangganan.';
+  }
 
   @override
   String get tradeBlockedSanctioned => 'Akun Anda sedang dalam sanksi.';

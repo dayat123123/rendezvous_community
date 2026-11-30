@@ -1,14 +1,15 @@
 import 'package:freezed_annotation/freezed_annotation.dart';
+import 'package:rendezvous_community/src/app/community_host.dart';
 
 part 'notification_preferences.freezed.dart';
 
 const notificationTradeType = 'olt.trade';
 const notificationFundsType = 'olt.funds';
 const notificationMarketType = 'olt.market';
-const notificationOltInfoType = 'olt.info';
+const notificationHostInfoType = 'olt.info';
 const notificationPromoType = 'olt.promo';
 
-bool isOltNotificationType(String type) => type.startsWith('olt.');
+bool isHostNotificationType(String type, {CommunityHost? host}) => (host ?? CommunityHost.current).ownsType(type);
 
 const notificationTradeActivityType = 'trade_activity';
 const notificationTradeShareType = 'trade_share';
@@ -32,7 +33,8 @@ abstract class NotificationTypePreference with _$NotificationTypePreference {
   const NotificationTypePreference._();
 
   bool get supportsInApp => inApp != null;
-  bool get isOlt => isOltNotificationType(type);
+  bool get isHost => isHostNotificationType(type);
+  bool isFromHost(CommunityHost host) => host.ownsType(type);
 }
 
 @freezed
