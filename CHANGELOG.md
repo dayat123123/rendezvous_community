@@ -1,3 +1,7 @@
+## 2.4.0
+
+* **Tab Stream Ide.** Isi filter `idea` (`FeedFilterContent.idea`) dikenali: tab dari server dengan `content: 'idea'` (kunci `ideas`, butuh server migrasi `0222`) hanya memuat postingan yang punya jejak ide. Postingan ide baru dari pengguna lain menambah hitungan "postingan baru" hanya bila memang membawa ide (dicek lewat `getPost`), dan postingan ide sendiri langsung masuk ke tab. Ikon server `lightbulb` dipetakan ke `Icons.lightbulb_outline` di `CommunityFeedFilters.icon`. Server menyembunyikan tab ini selama fitur Jejak ide mati, jadi host tidak perlu mengubah apa pun.
+
 ## 2.3.0
 
 * `CommunityTradeShareProfileBar(builder: ...)` baru. Builder dipanggil dengan `CommunityTradeProfileBarDetails` saat trader bisa dilanggan, dan `null` saat fitur tidak terpasang, mati, sedang dimuat, atau tidak berlaku untuk profil ini. Host bisa memakai satu status trade untuk menata seluruh area profil, misalnya ikon "Membagikan trade" di samping nama dan tombol lonceng di baris tombol. Tanpa `builder`, perilaku sama seperti sebelumnya.

@@ -20,7 +20,9 @@ final _poll = Poll(
   options: const [],
 );
 
-Post _post(String id, {bool media = false, bool poll = false, String body = 'Halo'}) => Post(
+const _idea = PostIdea(stockCode: 'BBCA', direction: IdeaDirection.bullish, horizonDays: 5, status: IdeaStatus.open);
+
+Post _post(String id, {bool media = false, bool poll = false, bool idea = false, String body = 'Halo'}) => Post(
   id: id,
   author: alice,
   body: body,
@@ -28,6 +30,7 @@ Post _post(String id, {bool media = false, bool poll = false, String body = 'Hal
   cursor: 'c-$id',
   attachments: media ? const [Attachment(path: 'posts/u/a.png')] : const [],
   poll: poll ? _poll : null,
+  idea: idea ? _idea : null,
 );
 
 const _serverFilters = [
@@ -43,12 +46,14 @@ const _serverFilters = [
   ),
   FeedFilter(key: 'polls', labelEn: 'Polls', labelId: 'Polling', content: 'poll', icon: 'poll', position: 3),
   FeedFilter(key: 'videos', labelEn: 'Videos', labelId: 'Video', content: 'video', position: 4),
+  FeedFilter(key: 'ideas', labelEn: 'Ideas', labelId: 'Ide', content: 'idea', icon: 'lightbulb', position: 5),
 ];
 
 class _FilterFeed extends FakeFeedRepository implements FeedQueryRepository, FeedFilterRepository {
   final queries = <String?>[];
   final changes = StreamController<PostChange>.broadcast();
   final polls = <String>{};
+  final ideas = <String>{};
   var filterCalls = 0;
 
   @override
@@ -80,7 +85,8 @@ class _FilterFeed extends FakeFeedRepository implements FeedQueryRepository, Fee
   Future<List<PinnedPost>> getPinned(FeedScope scope) async => const [];
 
   @override
-  Future<Post?> getPost(String postId) async => _post(postId, poll: polls.contains(postId));
+  Future<Post?> getPost(String postId) async =>
+      _post(postId, poll: polls.contains(postId), idea: ideas.contains(postId));
 
   @override
   Stream<PostChange> watchPosts({String? postId}) => changes.stream;
@@ -232,6 +238,34 @@ void main() {
       expect(cubit.state.newPosts, 1);
     });
 
+    test('ideas filter checks the post for an idea', () async {
+      final feed = _FilterFeed()..ideas.add('n-2');
+      final cubit = await _cubit(feed, 'ideas');
+      addTearDown(cubit.close);
+
+      expect(cubit.filterDef?.content, FeedFilterContent.idea);
+      expect(cubit.filterDef?.knownContent, isTrue);
+      await _emit(feed, _inserted('n-1'));
+      expect(cubit.state.newPosts, 0);
+      await _emit(feed, _inserted('n-2'));
+      expect(cubit.state.newPosts, 1);
+    });
+
+    test('own idea posts are inserted only into the ideas tab when they carry an idea', () async {
+      final feed = _FilterFeed();
+      final cubit = await _cubit(feed, 'ideas');
+      addTearDown(cubit.close);
+
+      cubit.insertOwnPost(_post('mine-1'));
+      cubit.insertOwnPost(_post('mine-2', idea: true));
+
+      expect(cubit.state.posts.map((p) => p.id), ['mine-2', 'p-ideas']);
+    });
+
+    test('the ideas tab uses the light bulb icon', () {
+      expect(CommunityFeedFilters.icon('lightbulb'), Icons.lightbulb_outline);
+    });
+
     test('top filters ignore realtime inserts and unknown content only shows the banner', () async {
       final feed = _FilterFeed();
       final top = await _cubit(feed, 'top');
@@ -335,7 +369,7 @@ void main() {
         dependencies: FakeDependencies(feed: feed),
       );
 
-      expect(find.text('tabs Terbaru,Teratas,Grafik & Media,Polling,Video'), findsOneWidget);
+      expect(find.text('tabs Terbaru,Teratas,Grafik & Media,Polling,Video,Ide'), findsOneWidget);
       expect(seen?.selected, 'top');
       expect(seen?.loading, isFalse);
     });
