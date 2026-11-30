@@ -566,6 +566,22 @@ class CommunityPollEditorDetails {
   bool get canAddOption => onAddOption != null;
 }
 
+class CommunityIdeaCardDetails {
+  const CommunityIdeaCardDetails({
+    required this.postId,
+    required this.idea,
+    this.busy = false,
+    this.onToggleFollow,
+    this.onClose,
+  });
+
+  final String postId;
+  final PostIdea idea;
+  final bool busy;
+  final VoidCallback? onToggleFollow;
+  final VoidCallback? onClose;
+}
+
 class CommunityIdeaEditorDetails {
   const CommunityIdeaEditorDetails({
     required this.idea,

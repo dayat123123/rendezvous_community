@@ -575,6 +575,40 @@ void main() {
       expect(find.byKey(const ValueKey('post-idea-close')), findsNothing);
     });
 
+    testWidgets('the host app can draw the idea card and use its actions', (tester) async {
+      final feed = _IdeaFeed();
+      CommunityIdeaCardDetails? shown;
+      await _pump(
+        tester,
+        CommunityFeedBuildersScope(
+          builders: CommunityFeedBuilders(
+            ideaCard: (context, d, fallback) {
+              shown = d;
+              return Column(
+                children: [
+                  Text('host:${d.idea.stockCode}:${d.idea.isFollowing}'),
+                  if (d.onToggleFollow case final follow?)
+                    TextButton(key: const ValueKey('host-idea-follow'), onPressed: follow, child: const Text('f')),
+                ],
+              );
+            },
+          ),
+          child: PostIdeaCard(postId: 'p-1', idea: parseIdea(_ideaJson())!),
+        ),
+        feed: feed,
+      );
+
+      expect(find.byKey(const ValueKey('post-idea-follow')), findsNothing);
+      expect(find.text('host:BBCA:false'), findsOneWidget);
+      expect(shown?.postId, 'p-1');
+      expect(shown?.onClose, isNull);
+
+      await tester.tap(find.byKey(const ValueKey('host-idea-follow')));
+      await tester.pumpAndSettle();
+      expect(feed.follows, [('p-1', true)]);
+      expect(find.text('host:BBCA:true'), findsOneWidget);
+    });
+
     testWidgets('finished and void ideas show the result or the reason', (tester) async {
       await _pump(
         tester,

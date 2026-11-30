@@ -17,8 +17,8 @@ import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/load_status.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_theme.dart';
-import 'package:rendezvous_community/src/shared/presentation/widgets/community_section_header.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/community_menu.dart';
+import 'package:rendezvous_community/src/shared/presentation/widgets/community_section_header.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/feedback.dart';
 
 class CommunityTradeSharePage extends StatelessWidget {

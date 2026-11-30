@@ -1,3 +1,7 @@
+## 2.6.0
+
+* **Kartu Jejak ide bisa digambar host.** `CommunityFeedBuilders(ideaCard: ...)` menerima `CommunityIdeaCardDetails` (`postId`, `idea`, `busy`, `onToggleFollow`, `onClose`). `PostIdeaCard` tetap mengurus pemanggilan server, konfirmasi tutup ide, dan pembaruan status. Host cukup menggambar kartunya. Tanpa builder, tampilan bawaan tidak berubah.
+
 ## 2.5.1
 
 * Judul S&K Berbagi Trade dan Pernyataan Risiko kini mengikuti bahasa aplikasi (`tradeShareTerms`, `tradeRiskTitle`), bukan judul dokumen dari server yang hanya satu bahasa. `showTradeShareDocument` menerima `title:` opsional, dan `CommunityTradeDocumentDetails.title` berisi judul tersebut. Isi dokumen tetap seperti yang diterbitkan.

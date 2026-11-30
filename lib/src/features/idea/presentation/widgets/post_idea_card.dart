@@ -1,6 +1,8 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
+import 'package:rendezvous_community/src/features/feed/presentation/builders/community_feed_builders.dart';
+import 'package:rendezvous_community/src/features/feed/presentation/builders/community_feed_details.dart';
 import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
 import 'package:rendezvous_community/src/features/idea/domain/repositories/idea_repository.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
@@ -70,18 +72,38 @@ class _PostIdeaCardState extends State<PostIdeaCard> {
     if (mounted) await _run((repository) => repository.closeIdea(widget.postId));
   }
 
+  bool _canFollow(PostIdea idea) =>
+      _repository != null && (idea.canFollow || (idea.isFollowing && idea.status.isActive));
+
+  bool _canClose(PostIdea idea) => _repository != null && idea.canClose;
+
   @override
   Widget build(BuildContext context) {
+    final idea = _idea;
+    final canFollow = _canFollow(idea);
+    final canClose = _canClose(idea);
+    final details = CommunityIdeaCardDetails(
+      postId: widget.postId,
+      idea: idea,
+      busy: _busy,
+      onToggleFollow: canFollow && !_busy
+          ? () => _run((r) => r.followIdea(widget.postId, follow: !idea.isFollowing))
+          : null,
+      onClose: canClose && !_busy ? _close : null,
+    );
+    return buildFeedPart((b) => b.ideaCard, context, details, _defaultCard(context, details));
+  }
+
+  Widget _defaultCard(BuildContext context, CommunityIdeaCardDetails details) {
     final l10n = context.communityL10n;
     final style = CommunityStyle.of(context);
     final spacing = style.spacing;
-    final idea = _idea;
+    final idea = details.idea;
     final meta = style.typography.meta;
     final value = style.typography.label;
     final bullish = idea.direction == IdeaDirection.bullish;
-    final repository = _repository;
-    final canFollow = repository != null && (idea.canFollow || (idea.isFollowing && idea.status.isActive));
-    final canClose = repository != null && idea.canClose;
+    final canFollow = _canFollow(idea);
+    final canClose = _canClose(idea);
     final entry = idea.entryPrice;
     final entryDate = idea.entryDate;
     Widget fact(String label, String text, {Key? key}) => Padding(
