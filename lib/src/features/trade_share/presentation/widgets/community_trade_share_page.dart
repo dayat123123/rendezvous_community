@@ -468,7 +468,7 @@ class _Terms extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         CommunitySectionHeader(
-          title: terms?.title.isNotEmpty ?? false ? terms!.title : l10n.tradeShareTerms,
+          title: l10n.tradeShareTerms,
           actionLabel: terms == null ? null : l10n.tradeShareReadTerms,
           onAction: terms == null ? null : () => showTradeShareDocument(context, terms),
         ),

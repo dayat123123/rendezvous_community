@@ -96,6 +96,7 @@ void main() {
       ),
       trade: trade,
       dependencies: FakeDependencies(feed: _EmptyFeed(), profiles: _Profiles()),
+      locale: const Locale('en'),
     );
     await tester.pumpAndSettle();
 
@@ -103,9 +104,41 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(shown?.document.id, 'doc-risk');
+    expect(shown?.title, 'Risk statement');
     expect(shown?.acceptLabel, isNotNull);
     expect(shown?.confirmLabel, isNotNull);
     expect(find.byType(AlertDialog), findsNothing);
     expect(repo.subscribes.single, (alice.id, 'doc-risk'));
+  });
+
+  testWidgets('the terms open with the title in the app language, not the document title', (tester) async {
+    CommunityTradeDocumentDetails? shown;
+    final trade = FakeTradeShareDependencies(FakeTradeShareRepository(status: tradeStatus()));
+    addTearDown(trade.dispose);
+    await pumpTradeApp(
+      tester,
+      CommunityTradeShareBuildersScope(
+        builders: CommunityTradeShareBuilders(
+          routes: CommunityTradeShareRoutes(
+            document: (context, details) async {
+              shown = details;
+              return false;
+            },
+          ),
+        ),
+        child: const CommunityTradeShareSettings(),
+      ),
+      trade: trade,
+      locale: const Locale('en'),
+      size: const Size(900, 3000),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Trade Sharing Terms'), findsOneWidget);
+    expect(find.text('S&K Berbagi Trade'), findsNothing);
+    await tester.tap(find.text('Read the terms'));
+    await tester.pumpAndSettle();
+    expect(shown?.document.id, 'doc-terms');
+    expect(shown?.title, 'Trade Sharing Terms');
   });
 }

@@ -56,6 +56,7 @@ class _ProfileBarView extends StatelessWidget {
       final accepted = await showTradeShareDocument(
         context,
         risk,
+        title: l10n.tradeRiskTitle,
         acceptLabel: l10n.tradeRiskAccept,
         confirmLabel: l10n.tradeRiskSubscribe,
       );

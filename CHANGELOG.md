@@ -1,3 +1,7 @@
+## 2.5.1
+
+* Judul S&K Berbagi Trade dan Pernyataan Risiko kini mengikuti bahasa aplikasi (`tradeShareTerms`, `tradeRiskTitle`), bukan judul dokumen dari server yang hanya satu bahasa. `showTradeShareDocument` menerima `title:` opsional, dan `CommunityTradeDocumentDetails.title` berisi judul tersebut. Isi dokumen tetap seperti yang diterbitkan.
+
 ## 2.5.0
 
 * Pengajuan Berbagi Trade baru kini dimulai dengan "Tampilkan harga" dan "Tampilkan lot" mati (`TradeShareDraft.from` untuk status yang bisa mengajukan). Trader sendiri yang memilih membagikannya. Pengaturan trader yang sudah aktif tetap memakai nilai dari server.

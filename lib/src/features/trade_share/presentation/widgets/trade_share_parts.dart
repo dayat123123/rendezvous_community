@@ -162,9 +162,11 @@ class TradeNotificationPreview extends StatelessWidget {
 Future<bool> showTradeShareDocument(
   BuildContext context,
   TradeShareDocument document, {
+  String? title,
   String? acceptLabel,
   String? confirmLabel,
 }) async {
+  final heading = title ?? context.communityL10n.tradeShareTerms;
   final host = CommunityTradeShareBuilders.of(context, listen: false).routes?.document;
   if (host != null) {
     final l10n = context.communityL10n;
@@ -172,7 +174,7 @@ Future<bool> showTradeShareDocument(
       context,
       CommunityTradeDocumentDetails(
         document: document,
-        title: document.title.isEmpty ? l10n.tradeShareTerms : document.title,
+        title: heading,
         closeLabel: l10n.close,
         cancelLabel: l10n.cancel,
         acceptLabel: acceptLabel,
@@ -183,16 +185,18 @@ Future<bool> showTradeShareDocument(
   final carry = carryCommunityBuilders(context);
   final result = await showDialog<bool>(
     context: context,
-    builder: (dialogContext) =>
-        carry(_TradeDocumentDialog(document: document, acceptLabel: acceptLabel, confirmLabel: confirmLabel)),
+    builder: (dialogContext) => carry(
+      _TradeDocumentDialog(document: document, title: heading, acceptLabel: acceptLabel, confirmLabel: confirmLabel),
+    ),
   );
   return result ?? false;
 }
 
 class _TradeDocumentDialog extends StatefulWidget {
-  const _TradeDocumentDialog({required this.document, this.acceptLabel, this.confirmLabel});
+  const _TradeDocumentDialog({required this.document, required this.title, this.acceptLabel, this.confirmLabel});
 
   final TradeShareDocument document;
+  final String title;
   final String? acceptLabel;
   final String? confirmLabel;
 
@@ -211,7 +215,7 @@ class _TradeDocumentDialogState extends State<_TradeDocumentDialog> {
     final confirmLabel = widget.confirmLabel;
     final document = widget.document;
     return AlertDialog(
-      title: Text(document.title.isEmpty ? l10n.tradeShareTerms : document.title),
+      title: Text(widget.title),
       content: SizedBox(
         width: 480,
         child: Column(
