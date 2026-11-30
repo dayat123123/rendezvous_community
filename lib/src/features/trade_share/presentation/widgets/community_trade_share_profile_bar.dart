@@ -14,21 +14,25 @@ import 'package:rendezvous_community/src/shared/presentation/theme/community_sty
 import 'package:rendezvous_community/src/shared/presentation/widgets/community_sheet.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/feedback.dart';
 
+typedef CommunityTradeProfileBarBuilder =
+    Widget Function(BuildContext context, CommunityTradeProfileBarDetails? details);
+
 class CommunityTradeShareProfileBar extends StatelessWidget {
-  const CommunityTradeShareProfileBar({super.key, required this.user, this.following, this.padding});
+  const CommunityTradeShareProfileBar({super.key, required this.user, this.following, this.padding, this.builder});
 
   final UserSummary user;
   final bool? following;
   final EdgeInsetsGeometry? padding;
+  final CommunityTradeProfileBarBuilder? builder;
 
   @override
   Widget build(BuildContext context) {
     final service = CommunityTradeShareScope.serviceOf(context);
-    if (service == null || user.id.isEmpty) return const SizedBox.shrink();
+    if (service == null || user.id.isEmpty) return builder?.call(context, null) ?? const SizedBox.shrink();
     return BlocProvider(
       key: ValueKey('trade-share-${user.id}-$following'),
       create: (_) => TradeShareProfileCubit(service, traderId: user.id)..load(),
-      child: _ProfileBarView(user: user, padding: padding),
+      child: _ProfileBarView(user: user, padding: padding, builder: builder),
     );
   }
 }
@@ -36,10 +40,11 @@ class CommunityTradeShareProfileBar extends StatelessWidget {
 enum _BellAction { mute, unmute, cancel }
 
 class _ProfileBarView extends StatelessWidget {
-  const _ProfileBarView({required this.user, this.padding});
+  const _ProfileBarView({required this.user, this.padding, this.builder});
 
   final UserSummary user;
   final EdgeInsetsGeometry? padding;
+  final CommunityTradeProfileBarBuilder? builder;
 
   Future<void> _subscribe(BuildContext context) async {
     final l10n = context.communityL10n;
@@ -129,7 +134,9 @@ class _ProfileBarView extends StatelessWidget {
       builder: (context, state) {
         final profile = state.profile;
         final bell = state.bell;
-        if (profile == null || bell == TradeBellState.hidden) return const SizedBox.shrink();
+        if (profile == null || bell == TradeBellState.hidden) {
+          return builder?.call(context, null) ?? const SizedBox.shrink();
+        }
         final l10n = context.communityL10n;
         final style = CommunityStyle.of(context);
         final icons = style.icons;
@@ -173,6 +180,8 @@ class _ProfileBarView extends StatelessWidget {
               ? () => _cancel(context, bell)
               : null,
         );
+        final custom = builder;
+        if (custom != null) return custom(context, details);
         return buildTradeSharePart(
           (b) => b.profileBar,
           context,

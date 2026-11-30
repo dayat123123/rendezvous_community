@@ -1,3 +1,7 @@
+## 2.3.0
+
+* `CommunityTradeShareProfileBar(builder: ...)` baru. Builder dipanggil dengan `CommunityTradeProfileBarDetails` saat trader bisa dilanggan, dan `null` saat fitur tidak terpasang, mati, sedang dimuat, atau tidak berlaku untuk profil ini. Host bisa memakai satu status trade untuk menata seluruh area profil, misalnya ikon "Membagikan trade" di samping nama dan tombol lonceng di baris tombol. Tanpa `builder`, perilaku sama seperti sebelumnya.
+
 ## 2.2.1
 
 * Teks bahasa Inggris jeda Berbagi Trade kini memakai bentuk tunggal untuk 1 menit ("1 minute", bukan "1 minutes") di `tradeShareDelayHint` dan `tradeShareHintActive`. Teks Indonesia tidak berubah.

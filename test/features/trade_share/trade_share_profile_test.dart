@@ -163,6 +163,48 @@ void main() {
     expect(find.descendant(of: _bell, matching: find.text('Notifikasi trade')), findsOneWidget);
   });
 
+  testWidgets('a builder lays out the whole area from one trade state, with or without trade sharing', (tester) async {
+    final seen = <CommunityTradeProfileBarDetails?>[];
+    Widget bar() => CommunityTradeShareProfileBar(
+      user: alice,
+      following: true,
+      builder: (context, d) {
+        seen.add(d);
+        return Column(
+          children: [
+            Text(d == null ? 'no-trade' : 'badge:${d.sharing}'),
+            if (d != null)
+              TextButton(key: const ValueKey('host-bell'), onPressed: d.onSubscribe, child: Text(d.bellLabel)),
+          ],
+        );
+      },
+    );
+    final repo = FakeTradeShareRepository(
+      profile: tradeProfile(
+        risk: const TradeShareDocument(id: 'doc-risk', version: 1, title: 'Risiko', body: 'Isi', accepted: true),
+      ),
+    );
+    final trade = FakeTradeShareDependencies(repo);
+    addTearDown(trade.dispose);
+    await pumpTradeApp(tester, bar(), trade: trade);
+    expect(find.text('no-trade'), findsOneWidget);
+    await tester.pumpAndSettle();
+
+    expect(find.text('badge:true'), findsOneWidget);
+    expect(find.text('Notifikasi trade'), findsOneWidget);
+    expect(seen.last?.bell, TradeBellState.subscribe);
+
+    repo.nextProfile = tradeProfile(subscription: const TradeSubscription(status: TradeSubscriptionStatus.active));
+    await tester.tap(find.byKey(const ValueKey('host-bell')));
+    await tester.pumpAndSettle();
+    expect(seen.last?.bell, TradeBellState.active);
+    expect(seen.last?.onMute, isNotNull);
+
+    await pumpTradeApp(tester, KeyedSubtree(key: const ValueKey('off'), child: bar()));
+    await tester.pumpAndSettle();
+    expect(find.text('no-trade'), findsOneWidget);
+  });
+
   testWidgets('a blocked subscription shows why it is unavailable', (tester) async {
     await _pumpProfile(tester, tradeProfile(canSubscribe: false, blockedReason: 'not_following'), following: false);
 
