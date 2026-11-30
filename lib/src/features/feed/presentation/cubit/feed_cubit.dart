@@ -426,7 +426,8 @@ class FeedCubit extends Cubit<FeedState> {
     final matches = switch (def?.content) {
       null when def != null => true,
       FeedFilterContent.media => change.hasMedia,
-      FeedFilterContent.poll => await _hasPoll(change.postId),
+      FeedFilterContent.poll => await _fetchedMatches(change.postId, (post) => post.poll != null),
+      FeedFilterContent.idea => await _fetchedMatches(change.postId, (post) => post.idea != null),
       _ => true,
     };
     if (matches && !isClosed && !state.posts.any((p) => p.id == change.postId)) {
@@ -434,9 +435,10 @@ class FeedCubit extends Cubit<FeedState> {
     }
   }
 
-  Future<bool> _hasPoll(String postId) async {
+  Future<bool> _fetchedMatches(String postId, bool Function(Post post) test) async {
     try {
-      return (await _feed.getPost(postId))?.poll != null;
+      final post = await _feed.getPost(postId);
+      return post != null && test(post);
     } catch (_) {
       return false;
     }

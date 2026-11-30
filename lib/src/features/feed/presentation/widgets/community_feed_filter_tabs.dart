@@ -24,6 +24,7 @@ abstract final class CommunityFeedFilters {
     'trending_up' => Icons.trending_up,
     'image' => Icons.image_outlined,
     'poll' => Icons.poll_outlined,
+    'lightbulb' => Icons.lightbulb_outline,
     'chart' || 'show_chart' => Icons.show_chart,
     'star' => Icons.star_outline,
     'video' => Icons.videocam_outlined,
