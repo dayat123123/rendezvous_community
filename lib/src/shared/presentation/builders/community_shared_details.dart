@@ -285,6 +285,7 @@ class CommunityConfirmDetails {
     required this.cancelLabel,
     required this.onConfirm,
     required this.onCancel,
+    this.destructive = false,
   });
 
   final String message;
@@ -292,6 +293,7 @@ class CommunityConfirmDetails {
   final String cancelLabel;
   final VoidCallback onConfirm;
   final VoidCallback onCancel;
+  final bool destructive;
 }
 
 class CommunityLinkConfirmDetails {

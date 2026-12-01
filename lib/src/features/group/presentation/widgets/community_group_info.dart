@@ -533,6 +533,7 @@ class _MemberTile extends StatelessWidget {
               context,
               l10n.groupMakeOwnerConfirm(user.name),
               confirmLabel: l10n.groupMakeOwner,
+              destructive: false,
             )) {
               await cubit.transferOwnership(user.id);
             }

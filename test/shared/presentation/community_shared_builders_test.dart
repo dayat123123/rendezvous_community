@@ -262,6 +262,43 @@ void main() {
       expect(CommunitySharedBuilders(tag: a).merge(const CommunitySharedBuilders()).tag, same(a));
     });
 
+    testWidgets('confirm details say whether the action is destructive', (tester) async {
+      final seen = <bool>[];
+      await tester.pumpWidget(
+        _app(
+          Builder(
+            builder: (context) => Column(
+              children: [
+                TextButton(onPressed: () => confirmCommunityAction(context, 'Hapus?'), child: const Text('delete')),
+                TextButton(
+                  onPressed: () => confirmCommunityAction(context, 'Buka?', confirmLabel: 'OK', destructive: false),
+                  child: const Text('unblock'),
+                ),
+              ],
+            ),
+          ),
+          shared: CommunitySharedBuilders(
+            confirmDialog: (context, d, fallback) {
+              seen.add(d.destructive);
+              return AlertDialog(
+                actions: [TextButton(onPressed: d.onCancel, child: const Text('cancel'))],
+              );
+            },
+          ),
+        ),
+      );
+      await tester.tap(find.text('delete'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('cancel'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('unblock'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('cancel'));
+      await tester.pumpAndSettle();
+      expect(seen.first, isTrue);
+      expect(seen.last, isFalse);
+    });
+
     testWidgets('confirm and link dialogs use their builders', (tester) async {
       bool? confirmed;
       bool? opened;

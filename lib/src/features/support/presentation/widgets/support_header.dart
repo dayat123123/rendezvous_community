@@ -96,7 +96,12 @@ class SupportHeader extends StatelessWidget {
     final cubit = context.read<SupportCubit>();
     switch (action) {
       case _MenuAction.complaint:
-        if (await confirmSupport(context, message: l10n.supportComplaintConfirm, confirm: l10n.supportComplaint)) {
+        if (await confirmSupport(
+          context,
+          message: l10n.supportComplaintConfirm,
+          confirm: l10n.supportComplaint,
+          destructive: false,
+        )) {
           await cubit.fileComplaint();
         }
       case _MenuAction.reportFake:

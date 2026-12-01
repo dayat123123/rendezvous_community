@@ -141,7 +141,13 @@ class _CommunityBlockedUsersState extends State<CommunityBlockedUsers> {
     final user = entry.user;
     final l10n = context.communityL10n;
     if (_pending.contains(user.id)) return;
-    if (!await confirmCommunityAction(context, l10n.unblockConfirm(user.name), confirmLabel: l10n.unblock)) return;
+    final ok = await confirmCommunityAction(
+      context,
+      l10n.unblockConfirm(user.name),
+      confirmLabel: l10n.unblock,
+      destructive: false,
+    );
+    if (!ok) return;
     if (!mounted) return;
     setState(() => _pending.add(user.id));
     try {

@@ -22,7 +22,12 @@ void showCommunityMessage(BuildContext context, String message, {String? actionL
     );
 }
 
-Future<bool> confirmCommunityAction(BuildContext context, String message, {String? confirmLabel}) async {
+Future<bool> confirmCommunityAction(
+  BuildContext context,
+  String message, {
+  String? confirmLabel,
+  bool destructive = true,
+}) async {
   final l10n = context.communityL10n;
   final builder = CommunitySharedBuilders.of(context, listen: false).confirmDialog;
   final ok = await showDialog<bool>(
@@ -34,6 +39,7 @@ Future<bool> confirmCommunityAction(BuildContext context, String message, {Strin
         cancelLabel: l10n.cancel,
         onConfirm: () => Navigator.pop(context, true),
         onCancel: () => Navigator.pop(context, false),
+        destructive: destructive,
       );
       final fallback = AlertDialog(
         content: Text(details.message),

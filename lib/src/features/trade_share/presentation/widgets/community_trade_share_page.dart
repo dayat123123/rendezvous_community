@@ -499,6 +499,7 @@ class _PrimaryAction extends StatelessWidget {
         context,
         '${l10n.tradeShareScopeTitle}\n\n${l10n.tradeShareScopeConfirm}',
         confirmLabel: l10n.tradeShareConfirm,
+        destructive: false,
       );
       if (!ok) return;
       result = await cubit.save(confirm: true);

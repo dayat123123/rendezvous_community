@@ -1,3 +1,7 @@
+## 2.7.0
+
+* `CommunityConfirmDetails.destructive` baru (bawaan `false`) memberi tahu host apakah aksi yang dikonfirmasi bersifat merusak, misalnya hapus, keluar grup, blokir, atau berhenti berlangganan, sehingga host bisa mewarnai tombol konfirmasi merah. `confirmCommunityAction` menerima `destructive:` (bawaan `true`, sesuai label bawaan "Hapus"). Konfirmasi yang tidak merusak kini mengirim `false`: jadikan pemilik grup, buka blokir, konfirmasi cakupan Berbagi Trade, dan ajukan komplain support.
+
 ## 2.6.0
 
 * **Kartu Jejak ide bisa digambar host.** `CommunityFeedBuilders(ideaCard: ...)` menerima `CommunityIdeaCardDetails` (`postId`, `idea`, `busy`, `onToggleFollow`, `onClose`). `PostIdeaCard` tetap mengurus pemanggilan server, konfirmasi tutup ide, dan pembaruan status. Host cukup menggambar kartunya. Tanpa builder, tampilan bawaan tidak berubah.

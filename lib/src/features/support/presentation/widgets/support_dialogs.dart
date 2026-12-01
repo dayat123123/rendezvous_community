@@ -419,5 +419,9 @@ class _DefaultFakeCsDialog extends StatelessWidget {
   }
 }
 
-Future<bool> confirmSupport(BuildContext context, {required String message, required String confirm}) =>
-    confirmCommunityAction(context, message, confirmLabel: confirm);
+Future<bool> confirmSupport(
+  BuildContext context, {
+  required String message,
+  required String confirm,
+  bool destructive = true,
+}) => confirmCommunityAction(context, message, confirmLabel: confirm, destructive: destructive);
