@@ -23,6 +23,7 @@ enum NotificationType {
   tradeShare,
   quote,
   idea,
+  priceAlert,
 }
 
 const notificationTypeKeys = {
@@ -30,6 +31,7 @@ const notificationTypeKeys = {
   NotificationType.watchlistDigest: 'watchlist_digest',
   NotificationType.tradeActivity: 'trade_activity',
   NotificationType.tradeShare: 'trade_share',
+  NotificationType.priceAlert: 'price_alert',
 };
 
 String? notificationCommentRoot(String type, Map<String, Object?> payload, {int eventCount = 1}) {
@@ -104,6 +106,8 @@ abstract class AppNotification with _$AppNotification {
   String? get tradeTraderId => payload['trader_id'] is String ? payload['trader_id'] as String : null;
   String? get quotePostId => payload['quote_post_id'] is String ? payload['quote_post_id'] as String : null;
   String? get replyScope => payload['scope'] is String ? payload['scope'] as String : null;
+  String? get priceAlertId => payload['alert_id'] is String ? payload['alert_id'] as String : null;
+  String? get priceAlertEvent => payload['event'] is String ? payload['event'] as String : null;
   String? get commentRoot =>
       notificationCommentRoot(notificationTypeKeys[type] ?? type.name, payload, eventCount: eventCount);
   List<UserSummary> get knownActors => actors.isNotEmpty ? actors : [?actor];

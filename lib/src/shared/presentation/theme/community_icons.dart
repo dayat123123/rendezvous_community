@@ -40,6 +40,7 @@ class CommunityIcons {
     this.tradeBellActive = Icons.notifications_active_outlined,
     this.tradeBellMuted = Icons.notifications_off_outlined,
     this.tradePending = Icons.hourglass_top_outlined,
+    this.priceAlert = Icons.notifications_active_outlined,
   });
 
   final IconData reply;
@@ -78,6 +79,7 @@ class CommunityIcons {
   final IconData tradeBellActive;
   final IconData tradeBellMuted;
   final IconData tradePending;
+  final IconData priceAlert;
 
   List<IconData> get _values => [
     reply,
@@ -116,6 +118,7 @@ class CommunityIcons {
     tradeBellActive,
     tradeBellMuted,
     tradePending,
+    priceAlert,
   ];
 
   CommunityIcons copyWith({
@@ -155,6 +158,7 @@ class CommunityIcons {
     IconData? tradeBellActive,
     IconData? tradeBellMuted,
     IconData? tradePending,
+    IconData? priceAlert,
   }) => CommunityIcons(
     reply: reply ?? this.reply,
     copy: copy ?? this.copy,
@@ -192,6 +196,7 @@ class CommunityIcons {
     tradeBellActive: tradeBellActive ?? this.tradeBellActive,
     tradeBellMuted: tradeBellMuted ?? this.tradeBellMuted,
     tradePending: tradePending ?? this.tradePending,
+    priceAlert: priceAlert ?? this.priceAlert,
   );
 
   CommunityIcons lerp(CommunityIcons other, double t) => t < 0.5 ? this : other;

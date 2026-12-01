@@ -1,5 +1,6 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rendezvous_community/src/app/community_feature_scope.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/features/feed/domain/entities/post.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/builders/community_feed_builders.dart';
@@ -8,6 +9,7 @@ import 'package:rendezvous_community/src/features/feed/presentation/post_open_mo
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/community_feed_list.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/compose_prompt_card.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/widgets/editorial_section.dart';
+import 'package:rendezvous_community/src/features/price_alerts/presentation/widgets/price_alert_form.dart';
 import 'package:rendezvous_community/src/features/stocks/presentation/cubit/stock_cubit.dart';
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
@@ -60,37 +62,57 @@ class _StockHeader extends StatelessWidget {
 
   final String? name;
 
+  Future<void> _setAlert(BuildContext context, String code) async {
+    final l10n = context.communityL10n;
+    final saved = await showPriceAlertSheet(context, stockCode: code);
+    if (saved == null || !context.mounted) return;
+    showCommunityMessage(
+      context,
+      l10n.priceAlertCreated('\$${saved.stockCode}'),
+      actionLabel: l10n.priceAlertView,
+      onAction: () => CommunityNavigator.openPriceAlerts(context, stockCode: saved.stockCode),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.communityL10n;
-    return BlocBuilder<StockCubit, StockState>(
-      builder: (context, state) {
-        final cubit = context.read<StockCubit>();
-        final stock = state.stock;
-        final details = CommunityStockHeaderDetails(
-          code: cubit.code,
-          name: name,
-          subtitle: stock != null
-              ? [?name, l10n.watchers(stock.watcherCount)].join(' · ')
-              : state.loaded
-              ? l10n.stockNotFound
-              : null,
-          found: stock != null,
-          loaded: state.loaded,
-          watching: state.watching,
-          joining: state.joining,
-          watchLabel: state.watching ? l10n.watching : l10n.watch,
-          discussionLabel: l10n.stockDiscussion,
-          onToggleWatch: stock == null ? null : cubit.toggleWatch,
-          onOpenDiscussion: stock == null || state.joining
-              ? null
-              : () async {
-                  final roomId = await cubit.joinDiscussion();
-                  if (roomId != null && context.mounted) CommunityNavigator.openRoom(context, roomId);
-                },
-        );
-        return buildFeedPart((b) => b.stockHeader, context, details, _DefaultStockHeader(details: details));
-      },
+    final alerts = context.communityPriceAlerts?..ensureLoaded();
+    return ListenableBuilder(
+      listenable: alerts ?? Listenable.merge(const []),
+      builder: (context, _) => BlocBuilder<StockCubit, StockState>(
+        builder: (context, state) {
+          final cubit = context.read<StockCubit>();
+          final stock = state.stock;
+          final details = CommunityStockHeaderDetails(
+            code: cubit.code,
+            name: name,
+            subtitle: stock != null
+                ? [?name, l10n.watchers(stock.watcherCount)].join(' · ')
+                : state.loaded
+                ? l10n.stockNotFound
+                : null,
+            found: stock != null,
+            loaded: state.loaded,
+            watching: state.watching,
+            joining: state.joining,
+            watchLabel: state.watching ? l10n.watching : l10n.watch,
+            discussionLabel: l10n.stockDiscussion,
+            onToggleWatch: stock == null ? null : cubit.toggleWatch,
+            onOpenDiscussion: stock == null || state.joining
+                ? null
+                : () async {
+                    final roomId = await cubit.joinDiscussion();
+                    if (roomId != null && context.mounted) CommunityNavigator.openRoom(context, roomId);
+                  },
+            alertLabel: l10n.priceAlertSet,
+            onSetAlert: stock != null && (alerts?.available ?? false)
+                ? () => _setAlert(context, cubit.canonicalCode)
+                : null,
+          );
+          return buildFeedPart((b) => b.stockHeader, context, details, _DefaultStockHeader(details: details));
+        },
+      ),
     );
   }
 }
@@ -130,6 +152,14 @@ class _DefaultStockHeader extends StatelessWidget {
                   ],
                 ),
               ),
+              if (details.onSetAlert case final onSetAlert?)
+                IconButton(
+                  key: const ValueKey('stock-price-alert'),
+                  tooltip: details.alertLabel,
+                  color: style.accent,
+                  onPressed: onSetAlert,
+                  icon: Icon(style.icons.priceAlert),
+                ),
             ],
           ),
           if (details.found) ...[

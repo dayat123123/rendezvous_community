@@ -3929,4 +3929,278 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
 
   @override
   String get errorQuoteUnsupported => 'The server doesn\'t support quoting posts yet.';
+
+  @override
+  String get priceAlertsTitle => 'Price alerts';
+
+  @override
+  String get priceAlertSet => 'Set alert';
+
+  @override
+  String priceAlertFormTitle(String code) {
+    return 'Set an alert for $code';
+  }
+
+  @override
+  String priceAlertEditTitle(String code) {
+    return 'Edit alert for $code';
+  }
+
+  @override
+  String get priceAlertLastPrice => 'Last price';
+
+  @override
+  String get priceAlertClosePrice => 'Closing price';
+
+  @override
+  String get priceAlertNoQuote => 'No price is available for this stock yet.';
+
+  @override
+  String get priceAlertSuspended => 'Suspended';
+
+  @override
+  String get priceAlertKindLabel => 'Condition';
+
+  @override
+  String get priceAlertKindAbove => 'Price rises to';
+
+  @override
+  String get priceAlertKindBelow => 'Price falls to';
+
+  @override
+  String get priceAlertKindDayChange => 'Daily change';
+
+  @override
+  String get priceAlertKindRefChange => 'From a reference price';
+
+  @override
+  String get priceAlertTargetLabel => 'Target price';
+
+  @override
+  String get priceAlertPercentLabel => 'Change (%)';
+
+  @override
+  String get priceAlertPercentHint => '0.5 to 100';
+
+  @override
+  String get priceAlertRefLabel => 'Reference price';
+
+  @override
+  String get priceAlertRefHint => 'For example, your buy price';
+
+  @override
+  String get priceAlertDayChangeHint => 'Compared with the previous trading day\'s close.';
+
+  @override
+  String get priceAlertDirectionUp => 'Up';
+
+  @override
+  String get priceAlertDirectionDown => 'Down';
+
+  @override
+  String get priceAlertDirectionBoth => 'Up or down';
+
+  @override
+  String get priceAlertExpiryLabel => 'Valid for';
+
+  @override
+  String priceAlertExpiryDays(int days) {
+    String _temp0 = intl.Intl.pluralLogic(days, locale: localeName, other: '$days days', one: '1 day');
+    return '$_temp0';
+  }
+
+  @override
+  String get priceAlertNoteLabel => 'Note (optional)';
+
+  @override
+  String get priceAlertNoteHint => 'For example: check the earnings report';
+
+  @override
+  String priceAlertActiveCount(int active, int max) {
+    return '$active of $max active alerts';
+  }
+
+  @override
+  String priceAlertLimitReached(int max) {
+    return 'You already have $max active alerts. Delete one before setting a new alert.';
+  }
+
+  @override
+  String get priceAlertProblemPercent => 'Enter 0.5 to 100 with at most one decimal place.';
+
+  @override
+  String priceAlertProblemNote(int max) {
+    return 'Notes can be up to $max characters.';
+  }
+
+  @override
+  String priceAlertCreated(String code) {
+    return 'Alert for $code is set';
+  }
+
+  @override
+  String get priceAlertUpdated => 'Alert updated';
+
+  @override
+  String get priceAlertView => 'View';
+
+  @override
+  String get priceAlertDisclaimer =>
+      'You\'ll get a notification when the price meets the condition. Prices can be slightly delayed, and alerts aren\'t trading advice.';
+
+  @override
+  String get priceAlertsActive => 'Active';
+
+  @override
+  String get priceAlertsHistory => 'History';
+
+  @override
+  String get priceAlertsEmpty => 'No active alerts. Set one from a stock page.';
+
+  @override
+  String get priceAlertsHistoryEmpty => 'No alert history yet.';
+
+  @override
+  String get priceAlertsUnavailable => 'Price alerts aren\'t available yet.';
+
+  @override
+  String priceAlertConditionAbove(String price) {
+    return 'Price ≥ $price';
+  }
+
+  @override
+  String priceAlertConditionBelow(String price) {
+    return 'Price ≤ $price';
+  }
+
+  @override
+  String priceAlertConditionDayUp(String percent) {
+    return 'Up $percent today';
+  }
+
+  @override
+  String priceAlertConditionDayDown(String percent) {
+    return 'Down $percent today';
+  }
+
+  @override
+  String priceAlertConditionDayBoth(String percent) {
+    return 'Up/down $percent today';
+  }
+
+  @override
+  String priceAlertConditionRefUp(String percent, String price) {
+    return '+$percent from reference $price';
+  }
+
+  @override
+  String priceAlertConditionRefDown(String percent, String price) {
+    return '−$percent from reference $price';
+  }
+
+  @override
+  String priceAlertConditionRefBoth(String percent, String price) {
+    return '±$percent from reference $price';
+  }
+
+  @override
+  String priceAlertSinceRef(String change) {
+    return '$change since reference';
+  }
+
+  @override
+  String priceAlertNow(String price) {
+    return 'Now $price';
+  }
+
+  @override
+  String priceAlertExpiresOn(String date) {
+    return 'Valid until $date';
+  }
+
+  @override
+  String priceAlertEndedOn(String date) {
+    return 'Ended $date';
+  }
+
+  @override
+  String priceAlertTriggeredAt(String price, String time) {
+    return 'Triggered at $price · $time';
+  }
+
+  @override
+  String get priceAlertStatusActive => 'Active';
+
+  @override
+  String get priceAlertStatusTriggered => 'Triggered';
+
+  @override
+  String get priceAlertStatusExpired => 'Expired';
+
+  @override
+  String get priceAlertStatusVoid => 'Cancelled';
+
+  @override
+  String get priceAlertVoidCorporateAction =>
+      'Cancelled because a corporate action changed the exchange reference price.';
+
+  @override
+  String get priceAlertReactivate => 'Turn on again';
+
+  @override
+  String get priceAlertReactivated => 'Alert is on again';
+
+  @override
+  String get priceAlertDeleteConfirm => 'Delete this alert?';
+
+  @override
+  String get priceAlertDeleted => 'Alert deleted';
+
+  @override
+  String get notifTypePriceAlert => 'Price alert';
+
+  @override
+  String get errorPriceAlertsDisabled => 'Price alerts aren\'t available yet.';
+
+  @override
+  String get errorInvalidPriceAlert => 'This alert isn\'t valid. Check it and try again.';
+
+  @override
+  String get errorAlertIndexNotAllowed => 'Price alerts are for stocks only, not indices.';
+
+  @override
+  String get errorAlertStockExcluded => 'Alerts aren\'t available for this stock.';
+
+  @override
+  String get errorInvalidAlertPrice => 'The target price must match the IDX tick size.';
+
+  @override
+  String get errorInvalidAlertPercent => 'The percentage must be 0.5 to 100 with one decimal place.';
+
+  @override
+  String get errorAlertRefRequired => 'No price is available for this stock yet. Enter a reference price.';
+
+  @override
+  String get errorInvalidAlertRef => 'The reference price must match the IDX tick size.';
+
+  @override
+  String get errorInvalidAlertExpiry => 'Choose one of the available durations.';
+
+  @override
+  String get errorInvalidAlertNote => 'Notes can be up to 120 characters.';
+
+  @override
+  String get errorAlertAlreadyMet => 'The current price already meets this condition.';
+
+  @override
+  String get errorPriceAlertLimit => 'You\'ve reached your limit of active alerts.';
+
+  @override
+  String get errorPriceAlertStockLimit => 'You\'ve reached the limit of active alerts for this stock.';
+
+  @override
+  String get errorPriceAlertStocksLimit => 'You\'ve reached the limit of stocks with alerts.';
+
+  @override
+  String get errorPriceAlertNotFound => 'Alert not found.';
 }

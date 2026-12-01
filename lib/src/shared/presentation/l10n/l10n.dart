@@ -70,6 +70,27 @@ extension CommunityErrorText on CommunityLocalizations {
       'idea_own' => errorIdeaOwn,
       'idea_finished' => errorIdeaFinished,
       'idea_follow_limit' => errorIdeaFollowLimit,
+      'price_alerts_disabled' => errorPriceAlertsDisabled,
+      'invalid_price_alert' ||
+      'invalid_alert_stock' ||
+      'invalid_alert_kind' ||
+      'invalid_alert_direction' => errorInvalidPriceAlert,
+      'alert_index_not_allowed' => errorAlertIndexNotAllowed,
+      'alert_stock_excluded' => errorAlertStockExcluded,
+      'invalid_alert_price' => errorInvalidAlertPrice,
+      'invalid_alert_percent' => errorInvalidAlertPercent,
+      'alert_ref_required' => errorAlertRefRequired,
+      'invalid_alert_ref' => errorInvalidAlertRef,
+      'invalid_alert_expiry' => errorInvalidAlertExpiry,
+      'invalid_alert_note' => errorInvalidAlertNote,
+      'alert_already_met' => switch (mapped.message) {
+        final String message when message.trim().isNotEmpty && message != mapped.code => message,
+        _ => errorAlertAlreadyMet,
+      },
+      'price_alert_limit' => errorPriceAlertLimit,
+      'price_alert_stock_limit' => errorPriceAlertStockLimit,
+      'price_alert_stocks_limit' => errorPriceAlertStocksLimit,
+      'price_alert_not_found' => errorPriceAlertNotFound,
       'quoted_post_not_found' => errorQuotedPostNotFound,
       'quote_not_allowed' => errorQuoteNotAllowed,
       'quote_unsupported' => errorQuoteUnsupported,

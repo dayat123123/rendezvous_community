@@ -14,6 +14,7 @@ import 'package:rendezvous_community/src/features/group/presentation/widgets/com
 import 'package:rendezvous_community/src/features/instruments/presentation/community_instruments.dart';
 import 'package:rendezvous_community/src/features/instruments/presentation/widgets/community_index_feed.dart';
 import 'package:rendezvous_community/src/features/post/presentation/widgets/community_post_detail.dart';
+import 'package:rendezvous_community/src/features/price_alerts/presentation/widgets/community_price_alerts_page.dart';
 import 'package:rendezvous_community/src/features/profile/domain/entities/user_profile.dart';
 import 'package:rendezvous_community/src/features/profile/presentation/widgets/community_follow_list.dart';
 import 'package:rendezvous_community/src/features/profile/presentation/widgets/community_user_profile.dart';
@@ -134,6 +135,9 @@ abstract final class CommunityNavigator {
 
   static Future<bool?> openGroupInfo(BuildContext context, String roomId) =>
       _push<bool>(context, context.communityL10n.groupInfo, CommunityGroupInfo(roomId: roomId));
+
+  static Future<void> openPriceAlerts(BuildContext context, {String? stockCode}) =>
+      _push<void>(context, context.communityL10n.priceAlertsTitle, CommunityPriceAlertList(stockCode: stockCode));
 
   static Future<T?> _push<T>(BuildContext context, String? title, Widget body) =>
       Navigator.of(context).push(_route<T>(context, title, body));
