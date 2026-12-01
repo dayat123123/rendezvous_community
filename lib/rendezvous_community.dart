@@ -287,6 +287,15 @@ export 'src/features/post_links/domain/profile_link.dart';
 export 'src/features/post_links/presentation/post_link_actions.dart' show communityPostLinks, openCommunityPostLink;
 export 'src/features/post_links/presentation/profile_link_actions.dart'
     show communityProfileLinks, openCommunityProfileLink, openCommunityShareLink;
+export 'src/features/price_alerts/domain/entities/price_alert.dart';
+export 'src/features/price_alerts/domain/repositories/price_alert_repository.dart';
+export 'src/features/price_alerts/domain/services/community_price_alerts.dart';
+export 'src/features/price_alerts/presentation/cubit/price_alert_form_cubit.dart';
+export 'src/features/price_alerts/presentation/cubit/price_alerts_cubit.dart';
+export 'src/features/price_alerts/presentation/price_alert_texts.dart';
+export 'src/features/price_alerts/presentation/widgets/community_price_alerts_page.dart'
+    show CommunityPriceAlertList, CommunityPriceAlertsPage, PriceAlertTile;
+export 'src/features/price_alerts/presentation/widgets/price_alert_form.dart' show PriceAlertForm, showPriceAlertSheet;
 export 'src/features/profile/domain/entities/mention_policy.dart';
 export 'src/features/profile/domain/entities/user_profile.dart';
 export 'src/features/profile/domain/repositories/profile_repository.dart';

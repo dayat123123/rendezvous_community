@@ -100,6 +100,8 @@ import 'package:rendezvous_community/src/features/poll/data/repositories/poll_re
 import 'package:rendezvous_community/src/features/poll/domain/repositories/poll_repository.dart';
 import 'package:rendezvous_community/src/features/post/data/repositories/comment_repository_impl.dart';
 import 'package:rendezvous_community/src/features/post/domain/repositories/comment_repository.dart';
+import 'package:rendezvous_community/src/features/price_alerts/data/repositories/price_alert_repository_impl.dart';
+import 'package:rendezvous_community/src/features/price_alerts/domain/services/community_price_alerts.dart';
 import 'package:rendezvous_community/src/features/profile/data/repositories/profile_repository_impl.dart';
 import 'package:rendezvous_community/src/features/profile/domain/repositories/profile_repository.dart';
 import 'package:rendezvous_community/src/features/push/data/repositories/push_repository_impl.dart';
@@ -146,6 +148,7 @@ class RendezvousCommunity
         CommunityNoticeDependencies,
         CommunityOfflineDependencies,
         CommunityTradeShareDependencies,
+        CommunityPriceAlertDependencies,
         CommunityUserChanges {
   RendezvousCommunity._({
     required this.client,
@@ -189,6 +192,7 @@ class RendezvousCommunity
     required this.drafts,
     required this.groups,
     required this.tradeShare,
+    required this.priceAlerts,
     required this.connectivity,
     required this._offline,
     required this.chatCache,
@@ -460,6 +464,7 @@ class RendezvousCommunity
       drafts: CommunityDrafts(PostDraftRepositoryImpl(api), PostDraftStoreImpl(localValues)),
       groups: GroupRepositoryImpl(api),
       tradeShare: CommunityTradeShare(TradeShareRepositoryImpl(api)),
+      priceAlerts: CommunityPriceAlerts(PriceAlertRepositoryImpl(api)),
       analytics: CommunityAnalytics(
         AnalyticsRepositoryImpl(api),
         enabled: () => configService.current.feature(CommunityFlags.analytics),
@@ -497,6 +502,7 @@ class RendezvousCommunity
         social.promoPopups.onUserChanged(userId);
         social.stripViews.onUserChanged(userId);
         social.tradeShare.onUserChanged(userId);
+        social.priceAlerts.onUserChanged(userId);
         if (social._started) unawaited(social.configService.refresh());
         if (session != null) unawaited(social._bindOffline(session.user));
       }
@@ -569,6 +575,8 @@ class RendezvousCommunity
   final GroupRepository groups;
   @override
   final CommunityTradeShare tradeShare;
+  @override
+  final CommunityPriceAlerts priceAlerts;
   @override
   final CommunityConnectivity connectivity;
   @override
@@ -789,6 +797,7 @@ class RendezvousCommunity
     promoPopups.dispose();
     stripViews.dispose();
     tradeShare.dispose();
+    priceAlerts.dispose();
     await configService.dispose();
     await _sessionSub?.cancel();
     await _connectivitySub?.cancel();

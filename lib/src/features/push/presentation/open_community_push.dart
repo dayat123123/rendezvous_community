@@ -65,6 +65,8 @@ bool _openMessage(BuildContext context, CommunityPushMessage message) {
     unawaited(openCommunityAppeals(context));
   } else if (message.type == 'watchlist_digest' && message.stocks.isNotEmpty) {
     CommunityNavigator.openStocks(context, message.stocks, title: context.communityL10n.notifWatchlistDigest);
+  } else if (message.type == 'price_alert' && message.stockCode != null) {
+    CommunityNavigator.openStock(context, message.stockCode!, source: 'price_alert');
   } else if ((message.type == 'message' || (message.type == 'mention' && postId == null)) && roomId != null) {
     CommunityNavigator.openRoom(context, roomId);
   } else if (message.type == 'follow' && actorId != null) {

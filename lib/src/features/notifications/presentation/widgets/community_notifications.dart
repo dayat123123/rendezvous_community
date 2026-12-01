@@ -165,6 +165,10 @@ bool openCommunityNotification(BuildContext context, AppNotification n) {
   } else if (n.type == NotificationType.watchlistDigest) {
     if (n.stocks.isEmpty) return false;
     CommunityNavigator.openStocks(context, n.stocks, title: context.communityL10n.notifWatchlistDigest);
+  } else if (n.type == NotificationType.priceAlert) {
+    final code = n.stockCode;
+    if (code == null) return false;
+    CommunityNavigator.openStock(context, code, source: 'price_alert');
   } else if (n.type == NotificationType.announcement && postId == null && url != null && url.scheme == 'https') {
     unawaited(launchUrl(url, mode: LaunchMode.externalApplication));
   } else if ((n.type == NotificationType.message || n.isRoomMention) && roomId != null) {
@@ -565,6 +569,7 @@ class _NotificationTile extends StatelessWidget {
     if (n.isFromHost(context.communityHost)) return _HostNotificationTile(notification: n, onTap: onTap);
     final l10n = context.communityL10n;
     final icons = CommunityStyle.of(context).icons;
+    final language = l10n.localeName.split('_').first;
     final name = n.actor?.name ?? l10n.someone;
     final names = notificationActorNames(l10n, n) ?? name;
     final grouped = switch (n.type) {
@@ -589,6 +594,7 @@ class _NotificationTile extends StatelessWidget {
       NotificationType.mention => l10n.notifMention(name),
       NotificationType.quote => l10n.notifQuotedPost(names),
       NotificationType.idea => n.eventCount > 1 ? l10n.notifIdeasFinished(n.eventCount) : n.title ?? l10n.notifTypeIdea,
+      NotificationType.priceAlert => n.localizedTitle(language) ?? l10n.notifTypePriceAlert,
       NotificationType.like when n.targetType == 'post' => switch (n.reactionEmoji) {
         final String emoji when emoji != postLikeReaction => l10n.notifReactedPost(names, emoji),
         _ => l10n.notifLikedPost(names),
@@ -614,6 +620,7 @@ class _NotificationTile extends StatelessWidget {
       NotificationType.mention => Icons.alternate_email,
       NotificationType.quote => Icons.format_quote,
       NotificationType.idea => Icons.track_changes,
+      NotificationType.priceAlert => icons.priceAlert,
       NotificationType.like => Icons.favorite,
       NotificationType.follow => Icons.person_add_alt,
       NotificationType.message => Icons.chat_bubble,
@@ -639,6 +646,7 @@ class _NotificationTile extends StatelessWidget {
       NotificationType.tradeActivity => activityText?.body ?? n.body,
       NotificationType.tradeShare => notificationTradeShareBody(l10n, n),
       NotificationType.idea => n.eventCount > 1 ? null : n.body,
+      NotificationType.priceAlert => n.localizedBody(language),
       _ => n.snippet,
     };
     final details = CommunityNotificationDetails(

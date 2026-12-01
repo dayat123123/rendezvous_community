@@ -762,6 +762,8 @@ class CommunityStockHeaderDetails {
     this.subtitle,
     this.onToggleWatch,
     this.onOpenDiscussion,
+    this.alertLabel,
+    this.onSetAlert,
   });
 
   final String code;
@@ -775,6 +777,8 @@ class CommunityStockHeaderDetails {
   final String? subtitle;
   final VoidCallback? onToggleWatch;
   final VoidCallback? onOpenDiscussion;
+  final String? alertLabel;
+  final VoidCallback? onSetAlert;
 }
 
 class CommunityEditDialogDetails {

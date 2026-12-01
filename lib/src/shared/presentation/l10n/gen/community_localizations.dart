@@ -6907,6 +6907,468 @@ abstract class CommunityLocalizations {
   /// In id, this message translates to:
   /// **'Server belum mendukung kutipan post.'**
   String get errorQuoteUnsupported;
+
+  /// No description provided for @priceAlertsTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert harga'**
+  String get priceAlertsTitle;
+
+  /// No description provided for @priceAlertSet.
+  ///
+  /// In id, this message translates to:
+  /// **'Pasang alert'**
+  String get priceAlertSet;
+
+  /// No description provided for @priceAlertFormTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Pasang alert {code}'**
+  String priceAlertFormTitle(String code);
+
+  /// No description provided for @priceAlertEditTitle.
+  ///
+  /// In id, this message translates to:
+  /// **'Ubah alert {code}'**
+  String priceAlertEditTitle(String code);
+
+  /// No description provided for @priceAlertLastPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga terakhir'**
+  String get priceAlertLastPrice;
+
+  /// No description provided for @priceAlertClosePrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga penutupan'**
+  String get priceAlertClosePrice;
+
+  /// No description provided for @priceAlertNoQuote.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga saham ini belum tersedia.'**
+  String get priceAlertNoQuote;
+
+  /// No description provided for @priceAlertSuspended.
+  ///
+  /// In id, this message translates to:
+  /// **'Disuspensi'**
+  String get priceAlertSuspended;
+
+  /// No description provided for @priceAlertKindLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Kondisi'**
+  String get priceAlertKindLabel;
+
+  /// No description provided for @priceAlertKindAbove.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga naik ke'**
+  String get priceAlertKindAbove;
+
+  /// No description provided for @priceAlertKindBelow.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga turun ke'**
+  String get priceAlertKindBelow;
+
+  /// No description provided for @priceAlertKindDayChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan harian'**
+  String get priceAlertKindDayChange;
+
+  /// No description provided for @priceAlertKindRefChange.
+  ///
+  /// In id, this message translates to:
+  /// **'Dari harga acuan'**
+  String get priceAlertKindRefChange;
+
+  /// No description provided for @priceAlertTargetLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga target'**
+  String get priceAlertTargetLabel;
+
+  /// No description provided for @priceAlertPercentLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan (%)'**
+  String get priceAlertPercentLabel;
+
+  /// No description provided for @priceAlertPercentHint.
+  ///
+  /// In id, this message translates to:
+  /// **'0,5 sampai 100'**
+  String get priceAlertPercentHint;
+
+  /// No description provided for @priceAlertRefLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga acuan'**
+  String get priceAlertRefLabel;
+
+  /// No description provided for @priceAlertRefHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Misalnya harga beli Anda'**
+  String get priceAlertRefHint;
+
+  /// No description provided for @priceAlertDayChangeHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibandingkan dengan harga penutupan hari bursa sebelumnya.'**
+  String get priceAlertDayChangeHint;
+
+  /// No description provided for @priceAlertDirectionUp.
+  ///
+  /// In id, this message translates to:
+  /// **'Naik'**
+  String get priceAlertDirectionUp;
+
+  /// No description provided for @priceAlertDirectionDown.
+  ///
+  /// In id, this message translates to:
+  /// **'Turun'**
+  String get priceAlertDirectionDown;
+
+  /// No description provided for @priceAlertDirectionBoth.
+  ///
+  /// In id, this message translates to:
+  /// **'Naik atau turun'**
+  String get priceAlertDirectionBoth;
+
+  /// No description provided for @priceAlertExpiryLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku selama'**
+  String get priceAlertExpiryLabel;
+
+  /// No description provided for @priceAlertExpiryDays.
+  ///
+  /// In id, this message translates to:
+  /// **'{days} hari'**
+  String priceAlertExpiryDays(int days);
+
+  /// No description provided for @priceAlertNoteLabel.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan (opsional)'**
+  String get priceAlertNoteLabel;
+
+  /// No description provided for @priceAlertNoteHint.
+  ///
+  /// In id, this message translates to:
+  /// **'Misalnya: cek laporan keuangan'**
+  String get priceAlertNoteHint;
+
+  /// No description provided for @priceAlertActiveCount.
+  ///
+  /// In id, this message translates to:
+  /// **'{active} dari {max} alert aktif'**
+  String priceAlertActiveCount(int active, int max);
+
+  /// No description provided for @priceAlertLimitReached.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda sudah punya {max} alert aktif. Hapus alert lain dulu untuk memasang yang baru.'**
+  String priceAlertLimitReached(int max);
+
+  /// No description provided for @priceAlertProblemPercent.
+  ///
+  /// In id, this message translates to:
+  /// **'Isi 0,5 sampai 100, paling banyak satu angka desimal.'**
+  String get priceAlertProblemPercent;
+
+  /// No description provided for @priceAlertProblemNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan maksimal {max} karakter.'**
+  String priceAlertProblemNote(int max);
+
+  /// No description provided for @priceAlertCreated.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert {code} dipasang'**
+  String priceAlertCreated(String code);
+
+  /// No description provided for @priceAlertUpdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert diperbarui'**
+  String get priceAlertUpdated;
+
+  /// No description provided for @priceAlertView.
+  ///
+  /// In id, this message translates to:
+  /// **'Lihat'**
+  String get priceAlertView;
+
+  /// No description provided for @priceAlertDisclaimer.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert dikirim lewat notifikasi saat harga memenuhi kondisi. Harga bisa sedikit tertunda, dan alert bukan rekomendasi transaksi.'**
+  String get priceAlertDisclaimer;
+
+  /// No description provided for @priceAlertsActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get priceAlertsActive;
+
+  /// No description provided for @priceAlertsHistory.
+  ///
+  /// In id, this message translates to:
+  /// **'Riwayat'**
+  String get priceAlertsHistory;
+
+  /// No description provided for @priceAlertsEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada alert aktif. Pasang alert dari halaman saham.'**
+  String get priceAlertsEmpty;
+
+  /// No description provided for @priceAlertsHistoryEmpty.
+  ///
+  /// In id, this message translates to:
+  /// **'Belum ada riwayat alert.'**
+  String get priceAlertsHistoryEmpty;
+
+  /// No description provided for @priceAlertsUnavailable.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert harga belum tersedia.'**
+  String get priceAlertsUnavailable;
+
+  /// No description provided for @priceAlertConditionAbove.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga ≥ {price}'**
+  String priceAlertConditionAbove(String price);
+
+  /// No description provided for @priceAlertConditionBelow.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga ≤ {price}'**
+  String priceAlertConditionBelow(String price);
+
+  /// No description provided for @priceAlertConditionDayUp.
+  ///
+  /// In id, this message translates to:
+  /// **'Naik {percent} hari ini'**
+  String priceAlertConditionDayUp(String percent);
+
+  /// No description provided for @priceAlertConditionDayDown.
+  ///
+  /// In id, this message translates to:
+  /// **'Turun {percent} hari ini'**
+  String priceAlertConditionDayDown(String percent);
+
+  /// No description provided for @priceAlertConditionDayBoth.
+  ///
+  /// In id, this message translates to:
+  /// **'Naik/turun {percent} hari ini'**
+  String priceAlertConditionDayBoth(String percent);
+
+  /// No description provided for @priceAlertConditionRefUp.
+  ///
+  /// In id, this message translates to:
+  /// **'+{percent} dari acuan {price}'**
+  String priceAlertConditionRefUp(String percent, String price);
+
+  /// No description provided for @priceAlertConditionRefDown.
+  ///
+  /// In id, this message translates to:
+  /// **'−{percent} dari acuan {price}'**
+  String priceAlertConditionRefDown(String percent, String price);
+
+  /// No description provided for @priceAlertConditionRefBoth.
+  ///
+  /// In id, this message translates to:
+  /// **'±{percent} dari acuan {price}'**
+  String priceAlertConditionRefBoth(String percent, String price);
+
+  /// No description provided for @priceAlertSinceRef.
+  ///
+  /// In id, this message translates to:
+  /// **'{change} sejak acuan'**
+  String priceAlertSinceRef(String change);
+
+  /// No description provided for @priceAlertNow.
+  ///
+  /// In id, this message translates to:
+  /// **'Sekarang {price}'**
+  String priceAlertNow(String price);
+
+  /// No description provided for @priceAlertExpiresOn.
+  ///
+  /// In id, this message translates to:
+  /// **'Berlaku sampai {date}'**
+  String priceAlertExpiresOn(String date);
+
+  /// No description provided for @priceAlertEndedOn.
+  ///
+  /// In id, this message translates to:
+  /// **'Berakhir {date}'**
+  String priceAlertEndedOn(String date);
+
+  /// No description provided for @priceAlertTriggeredAt.
+  ///
+  /// In id, this message translates to:
+  /// **'Terpicu di {price} · {time}'**
+  String priceAlertTriggeredAt(String price, String time);
+
+  /// No description provided for @priceAlertStatusActive.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktif'**
+  String get priceAlertStatusActive;
+
+  /// No description provided for @priceAlertStatusTriggered.
+  ///
+  /// In id, this message translates to:
+  /// **'Terpicu'**
+  String get priceAlertStatusTriggered;
+
+  /// No description provided for @priceAlertStatusExpired.
+  ///
+  /// In id, this message translates to:
+  /// **'Kedaluwarsa'**
+  String get priceAlertStatusExpired;
+
+  /// No description provided for @priceAlertStatusVoid.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan'**
+  String get priceAlertStatusVoid;
+
+  /// No description provided for @priceAlertVoidCorporateAction.
+  ///
+  /// In id, this message translates to:
+  /// **'Dibatalkan karena aksi korporasi mengubah harga acuan bursa.'**
+  String get priceAlertVoidCorporateAction;
+
+  /// No description provided for @priceAlertReactivate.
+  ///
+  /// In id, this message translates to:
+  /// **'Aktifkan lagi'**
+  String get priceAlertReactivate;
+
+  /// No description provided for @priceAlertReactivated.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert aktif lagi'**
+  String get priceAlertReactivated;
+
+  /// No description provided for @priceAlertDeleteConfirm.
+  ///
+  /// In id, this message translates to:
+  /// **'Hapus alert ini?'**
+  String get priceAlertDeleteConfirm;
+
+  /// No description provided for @priceAlertDeleted.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert dihapus'**
+  String get priceAlertDeleted;
+
+  /// No description provided for @notifTypePriceAlert.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert harga'**
+  String get notifTypePriceAlert;
+
+  /// No description provided for @errorPriceAlertsDisabled.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert harga belum tersedia.'**
+  String get errorPriceAlertsDisabled;
+
+  /// No description provided for @errorInvalidPriceAlert.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert tidak valid. Periksa kembali isinya.'**
+  String get errorInvalidPriceAlert;
+
+  /// No description provided for @errorAlertIndexNotAllowed.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert harga hanya untuk saham, bukan indeks.'**
+  String get errorAlertIndexNotAllowed;
+
+  /// No description provided for @errorAlertStockExcluded.
+  ///
+  /// In id, this message translates to:
+  /// **'Saham ini tidak bisa dipasangi alert.'**
+  String get errorAlertStockExcluded;
+
+  /// No description provided for @errorInvalidAlertPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga target harus sesuai fraksi harga BEI.'**
+  String get errorInvalidAlertPrice;
+
+  /// No description provided for @errorInvalidAlertPercent.
+  ///
+  /// In id, this message translates to:
+  /// **'Persentase harus 0,5 sampai 100 dengan satu angka desimal.'**
+  String get errorInvalidAlertPercent;
+
+  /// No description provided for @errorAlertRefRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga saham ini belum tersedia. Isi harga acuan sendiri.'**
+  String get errorAlertRefRequired;
+
+  /// No description provided for @errorInvalidAlertRef.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga acuan harus sesuai fraksi harga BEI.'**
+  String get errorInvalidAlertRef;
+
+  /// No description provided for @errorInvalidAlertExpiry.
+  ///
+  /// In id, this message translates to:
+  /// **'Pilih masa berlaku yang tersedia.'**
+  String get errorInvalidAlertExpiry;
+
+  /// No description provided for @errorInvalidAlertNote.
+  ///
+  /// In id, this message translates to:
+  /// **'Catatan maksimal 120 karakter.'**
+  String get errorInvalidAlertNote;
+
+  /// No description provided for @errorAlertAlreadyMet.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga sekarang sudah memenuhi kondisi alert.'**
+  String get errorAlertAlreadyMet;
+
+  /// No description provided for @errorPriceAlertLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas alert aktif Anda sudah tercapai.'**
+  String get errorPriceAlertLimit;
+
+  /// No description provided for @errorPriceAlertStockLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas alert aktif untuk saham ini sudah tercapai.'**
+  String get errorPriceAlertStockLimit;
+
+  /// No description provided for @errorPriceAlertStocksLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas jumlah saham yang bisa dipasangi alert sudah tercapai.'**
+  String get errorPriceAlertStocksLimit;
+
+  /// No description provided for @errorPriceAlertNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert tidak ditemukan.'**
+  String get errorPriceAlertNotFound;
 }
 
 class _CommunityLocalizationsDelegate extends LocalizationsDelegate<CommunityLocalizations> {

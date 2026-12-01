@@ -3900,4 +3900,276 @@ class CommunityLocalizationsId extends CommunityLocalizations {
 
   @override
   String get errorQuoteUnsupported => 'Server belum mendukung kutipan post.';
+
+  @override
+  String get priceAlertsTitle => 'Alert harga';
+
+  @override
+  String get priceAlertSet => 'Pasang alert';
+
+  @override
+  String priceAlertFormTitle(String code) {
+    return 'Pasang alert $code';
+  }
+
+  @override
+  String priceAlertEditTitle(String code) {
+    return 'Ubah alert $code';
+  }
+
+  @override
+  String get priceAlertLastPrice => 'Harga terakhir';
+
+  @override
+  String get priceAlertClosePrice => 'Harga penutupan';
+
+  @override
+  String get priceAlertNoQuote => 'Harga saham ini belum tersedia.';
+
+  @override
+  String get priceAlertSuspended => 'Disuspensi';
+
+  @override
+  String get priceAlertKindLabel => 'Kondisi';
+
+  @override
+  String get priceAlertKindAbove => 'Harga naik ke';
+
+  @override
+  String get priceAlertKindBelow => 'Harga turun ke';
+
+  @override
+  String get priceAlertKindDayChange => 'Perubahan harian';
+
+  @override
+  String get priceAlertKindRefChange => 'Dari harga acuan';
+
+  @override
+  String get priceAlertTargetLabel => 'Harga target';
+
+  @override
+  String get priceAlertPercentLabel => 'Perubahan (%)';
+
+  @override
+  String get priceAlertPercentHint => '0,5 sampai 100';
+
+  @override
+  String get priceAlertRefLabel => 'Harga acuan';
+
+  @override
+  String get priceAlertRefHint => 'Misalnya harga beli Anda';
+
+  @override
+  String get priceAlertDayChangeHint => 'Dibandingkan dengan harga penutupan hari bursa sebelumnya.';
+
+  @override
+  String get priceAlertDirectionUp => 'Naik';
+
+  @override
+  String get priceAlertDirectionDown => 'Turun';
+
+  @override
+  String get priceAlertDirectionBoth => 'Naik atau turun';
+
+  @override
+  String get priceAlertExpiryLabel => 'Berlaku selama';
+
+  @override
+  String priceAlertExpiryDays(int days) {
+    return '$days hari';
+  }
+
+  @override
+  String get priceAlertNoteLabel => 'Catatan (opsional)';
+
+  @override
+  String get priceAlertNoteHint => 'Misalnya: cek laporan keuangan';
+
+  @override
+  String priceAlertActiveCount(int active, int max) {
+    return '$active dari $max alert aktif';
+  }
+
+  @override
+  String priceAlertLimitReached(int max) {
+    return 'Anda sudah punya $max alert aktif. Hapus alert lain dulu untuk memasang yang baru.';
+  }
+
+  @override
+  String get priceAlertProblemPercent => 'Isi 0,5 sampai 100, paling banyak satu angka desimal.';
+
+  @override
+  String priceAlertProblemNote(int max) {
+    return 'Catatan maksimal $max karakter.';
+  }
+
+  @override
+  String priceAlertCreated(String code) {
+    return 'Alert $code dipasang';
+  }
+
+  @override
+  String get priceAlertUpdated => 'Alert diperbarui';
+
+  @override
+  String get priceAlertView => 'Lihat';
+
+  @override
+  String get priceAlertDisclaimer =>
+      'Alert dikirim lewat notifikasi saat harga memenuhi kondisi. Harga bisa sedikit tertunda, dan alert bukan rekomendasi transaksi.';
+
+  @override
+  String get priceAlertsActive => 'Aktif';
+
+  @override
+  String get priceAlertsHistory => 'Riwayat';
+
+  @override
+  String get priceAlertsEmpty => 'Belum ada alert aktif. Pasang alert dari halaman saham.';
+
+  @override
+  String get priceAlertsHistoryEmpty => 'Belum ada riwayat alert.';
+
+  @override
+  String get priceAlertsUnavailable => 'Alert harga belum tersedia.';
+
+  @override
+  String priceAlertConditionAbove(String price) {
+    return 'Harga ≥ $price';
+  }
+
+  @override
+  String priceAlertConditionBelow(String price) {
+    return 'Harga ≤ $price';
+  }
+
+  @override
+  String priceAlertConditionDayUp(String percent) {
+    return 'Naik $percent hari ini';
+  }
+
+  @override
+  String priceAlertConditionDayDown(String percent) {
+    return 'Turun $percent hari ini';
+  }
+
+  @override
+  String priceAlertConditionDayBoth(String percent) {
+    return 'Naik/turun $percent hari ini';
+  }
+
+  @override
+  String priceAlertConditionRefUp(String percent, String price) {
+    return '+$percent dari acuan $price';
+  }
+
+  @override
+  String priceAlertConditionRefDown(String percent, String price) {
+    return '−$percent dari acuan $price';
+  }
+
+  @override
+  String priceAlertConditionRefBoth(String percent, String price) {
+    return '±$percent dari acuan $price';
+  }
+
+  @override
+  String priceAlertSinceRef(String change) {
+    return '$change sejak acuan';
+  }
+
+  @override
+  String priceAlertNow(String price) {
+    return 'Sekarang $price';
+  }
+
+  @override
+  String priceAlertExpiresOn(String date) {
+    return 'Berlaku sampai $date';
+  }
+
+  @override
+  String priceAlertEndedOn(String date) {
+    return 'Berakhir $date';
+  }
+
+  @override
+  String priceAlertTriggeredAt(String price, String time) {
+    return 'Terpicu di $price · $time';
+  }
+
+  @override
+  String get priceAlertStatusActive => 'Aktif';
+
+  @override
+  String get priceAlertStatusTriggered => 'Terpicu';
+
+  @override
+  String get priceAlertStatusExpired => 'Kedaluwarsa';
+
+  @override
+  String get priceAlertStatusVoid => 'Dibatalkan';
+
+  @override
+  String get priceAlertVoidCorporateAction => 'Dibatalkan karena aksi korporasi mengubah harga acuan bursa.';
+
+  @override
+  String get priceAlertReactivate => 'Aktifkan lagi';
+
+  @override
+  String get priceAlertReactivated => 'Alert aktif lagi';
+
+  @override
+  String get priceAlertDeleteConfirm => 'Hapus alert ini?';
+
+  @override
+  String get priceAlertDeleted => 'Alert dihapus';
+
+  @override
+  String get notifTypePriceAlert => 'Alert harga';
+
+  @override
+  String get errorPriceAlertsDisabled => 'Alert harga belum tersedia.';
+
+  @override
+  String get errorInvalidPriceAlert => 'Alert tidak valid. Periksa kembali isinya.';
+
+  @override
+  String get errorAlertIndexNotAllowed => 'Alert harga hanya untuk saham, bukan indeks.';
+
+  @override
+  String get errorAlertStockExcluded => 'Saham ini tidak bisa dipasangi alert.';
+
+  @override
+  String get errorInvalidAlertPrice => 'Harga target harus sesuai fraksi harga BEI.';
+
+  @override
+  String get errorInvalidAlertPercent => 'Persentase harus 0,5 sampai 100 dengan satu angka desimal.';
+
+  @override
+  String get errorAlertRefRequired => 'Harga saham ini belum tersedia. Isi harga acuan sendiri.';
+
+  @override
+  String get errorInvalidAlertRef => 'Harga acuan harus sesuai fraksi harga BEI.';
+
+  @override
+  String get errorInvalidAlertExpiry => 'Pilih masa berlaku yang tersedia.';
+
+  @override
+  String get errorInvalidAlertNote => 'Catatan maksimal 120 karakter.';
+
+  @override
+  String get errorAlertAlreadyMet => 'Harga sekarang sudah memenuhi kondisi alert.';
+
+  @override
+  String get errorPriceAlertLimit => 'Batas alert aktif Anda sudah tercapai.';
+
+  @override
+  String get errorPriceAlertStockLimit => 'Batas alert aktif untuk saham ini sudah tercapai.';
+
+  @override
+  String get errorPriceAlertStocksLimit => 'Batas jumlah saham yang bisa dipasangi alert sudah tercapai.';
+
+  @override
+  String get errorPriceAlertNotFound => 'Alert tidak ditemukan.';
 }

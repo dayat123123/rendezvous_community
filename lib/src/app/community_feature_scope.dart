@@ -16,6 +16,7 @@ import 'package:rendezvous_community/src/features/link_preview/domain/services/l
 import 'package:rendezvous_community/src/features/message_requests/domain/repositories/message_request_repository.dart';
 import 'package:rendezvous_community/src/features/notifications/domain/repositories/notification_preferences_repository.dart';
 import 'package:rendezvous_community/src/features/notifications/domain/services/notification_reporter.dart';
+import 'package:rendezvous_community/src/features/price_alerts/domain/services/community_price_alerts.dart';
 import 'package:rendezvous_community/src/features/search/domain/repositories/search_repository.dart';
 import 'package:rendezvous_community/src/features/trending/domain/repositories/trending_repository.dart';
 
@@ -45,6 +46,10 @@ abstract interface class CommunityStripViewDependencies {
   CommunityStripViews get stripViews;
 }
 
+abstract interface class CommunityPriceAlertDependencies {
+  CommunityPriceAlerts get priceAlerts;
+}
+
 class CommunityFeatureScope extends InheritedWidget {
   const CommunityFeatureScope({super.key, required this.dependencies, required super.child});
 
@@ -72,6 +77,11 @@ extension CommunityFeatureContext on BuildContext {
 
   CommunityStripViews? get communityStripViews => switch (communityFeatures) {
     final CommunityStripViewDependencies features => features.stripViews,
+    _ => null,
+  };
+
+  CommunityPriceAlerts? get communityPriceAlerts => switch (communityFeatures) {
+    final CommunityPriceAlertDependencies features => features.priceAlerts,
     _ => null,
   };
 
