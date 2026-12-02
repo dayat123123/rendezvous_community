@@ -1,3 +1,7 @@
+## 2.12.0
+
+* Widget baru `CommunitySelectedChip` untuk item yang sudah dipilih: bentuk pil setinggi 26, avatar opsional di kiri (`avatarRadius` 9), label, dan tombol hapus ×. Warnanya dari token seleksi `CommunityStyle` (`selectionFill`, `selectionSide`, `selectionLabel`), jadi mengikuti host. Dipakai di pemilih kartu saham/index chat, dialog grup baru bawaan, dan filter saham halaman Alert harga, menggantikan `InputChip`.
+
 ## 2.11.0
 
 * **Pesan batas menampilkan angkanya** bila server (migrasi `0227`) mengirim `details` JSON: `price_alert_limit`, `price_alert_stock_limit`, `price_alert_stocks_limit`, `idea_limit`, `idea_follow_limit`, `pin_limit`, `too_many_targets`, `subscription_limit`, `too_many_links`, `too_many_mentions`, `too_many_stock_tags` (`max`), `query_too_short` (`min`), `edit_window_expired` dan `edit_window_closed` (`minutes`), `attachment_too_large` (`max_bytes`), `attachment_too_long` (`max_seconds`). `invalid_idea_levels` dengan `direction` dan `last_price` menjelaskan target harus di atas atau di bawah harga terakhir. Tanpa angka, teks lama tetap dipakai. Kode `too_many_links`, `too_many_mentions`, `too_many_stock_tags`, dan `subscription_limit` kini punya teks sendiri.

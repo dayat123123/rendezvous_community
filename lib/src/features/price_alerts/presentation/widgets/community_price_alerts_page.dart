@@ -17,6 +17,7 @@ import 'package:rendezvous_community/src/shared/presentation/theme/community_sty
 import 'package:rendezvous_community/src/shared/presentation/widgets/community_divider.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/feedback.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/state_views.dart';
+import 'package:rendezvous_community/src/shared/presentation/widgets/community_selected_chip.dart';
 
 class CommunityPriceAlertsPage extends StatelessWidget {
   const CommunityPriceAlertsPage({super.key, this.stockCode, this.initialFilter = PriceAlertListFilter.active});
@@ -93,10 +94,10 @@ class _CommunityPriceAlertListState extends State<CommunityPriceAlertList> {
                   onSelected: (_) => setState(() => _filter = filter),
                 ),
               if (stock != null)
-                InputChip(
+                CommunitySelectedChip(
                   key: const ValueKey('price-alerts-stock'),
-                  label: Text('\$$stock'),
-                  onDeleted: () => setState(() => _stock = null),
+                  label: '\$$stock',
+                  onRemove: () => setState(() => _stock = null),
                 ),
               if (stock != null)
                 ListenableBuilder(

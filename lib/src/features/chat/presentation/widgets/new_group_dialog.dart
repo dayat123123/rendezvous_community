@@ -11,6 +11,7 @@ import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/community_avatar.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/feedback.dart';
+import 'package:rendezvous_community/src/shared/presentation/widgets/community_selected_chip.dart';
 
 Future<String?> showNewGroupDialog(BuildContext context) {
   final deps = CommunityScope.of(context);
@@ -136,14 +137,10 @@ class _DefaultNewGroupDialog extends StatelessWidget {
                     runSpacing: spacing.xs,
                     children: [
                       for (final u in d.selected)
-                        InputChip(
-                          avatar: CommunityAvatar(user: u, radius: 10),
-                          label: Text(u.name),
-                          labelStyle: style.typography.label.copyWith(color: style.onChip),
-                          backgroundColor: style.chip,
-                          shape: const StadiumBorder(),
-                          side: style.borderSide,
-                          onDeleted: () => d.onToggle(u, false),
+                        CommunitySelectedChip(
+                          leading: CommunityAvatar(user: u, radius: CommunitySelectedChip.avatarRadius),
+                          label: u.name,
+                          onRemove: () => d.onToggle(u, false),
                         ),
                     ],
                   ),

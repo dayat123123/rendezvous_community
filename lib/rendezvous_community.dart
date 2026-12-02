@@ -417,6 +417,7 @@ export 'src/shared/presentation/widgets/community_actions.dart';
 export 'src/shared/presentation/widgets/community_author_row.dart';
 export 'src/shared/presentation/widgets/community_avatar.dart';
 export 'src/shared/presentation/widgets/community_card.dart';
+export 'src/shared/presentation/widgets/community_selected_chip.dart';
 export 'src/shared/presentation/widgets/community_composer_field.dart';
 export 'src/shared/presentation/widgets/community_count_badge.dart';
 export 'src/shared/presentation/widgets/community_disclaimer.dart';

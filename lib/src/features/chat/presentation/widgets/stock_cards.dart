@@ -7,6 +7,7 @@ import 'package:rendezvous_community/src/features/chat/presentation/builders/com
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_theme.dart';
+import 'package:rendezvous_community/src/shared/presentation/widgets/community_selected_chip.dart';
 
 class StockCards extends StatelessWidget {
   const StockCards({super.key, required this.codes, required this.isMine});
@@ -237,15 +238,7 @@ class _DefaultStockCardPicker extends StatelessWidget {
             spacing: spacing.xs + spacing.xxs,
             runSpacing: spacing.xs + spacing.xxs,
             children: [
-              for (final code in d.codes)
-                InputChip(
-                  label: Text('\$$code'),
-                  labelStyle: style.typography.label.copyWith(color: style.onChip),
-                  backgroundColor: style.chip,
-                  shape: const StadiumBorder(),
-                  side: style.borderSide,
-                  onDeleted: () => d.onRemove(code),
-                ),
+              for (final code in d.codes) CommunitySelectedChip(label: '\$$code', onRemove: () => d.onRemove(code)),
             ],
           ),
         ],
