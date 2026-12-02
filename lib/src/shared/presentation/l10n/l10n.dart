@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
@@ -83,10 +85,15 @@ extension CommunityErrorText on CommunityLocalizations {
       'invalid_alert_ref' => errorInvalidAlertRef,
       'invalid_alert_expiry' => errorInvalidAlertExpiry,
       'invalid_alert_note' => errorInvalidAlertNote,
-      'alert_already_met' => switch (mapped.message) {
-        final String message when message.trim().isNotEmpty && message != mapped.code => message,
-        _ => errorAlertAlreadyMet,
-      },
+      'alert_already_met' => alertAlreadyMet(mapped.message),
+      'risk_outdated' => errorRiskOutdated,
+      'terms_outdated' => errorTermsOutdated,
+      'cannot_subscribe' => errorCannotSubscribe,
+      'subscription_not_found' => errorSubscriptionNotFound,
+      'not_eligible' => errorNotEligible,
+      'already_applied' => errorAlreadyApplied,
+      'confirmation_required' => errorConfirmationRequired,
+      'comment_not_found' => errorCommentNotFound,
       'price_alert_limit' => errorPriceAlertLimit,
       'price_alert_stock_limit' => errorPriceAlertStockLimit,
       'price_alert_stocks_limit' => errorPriceAlertStocksLimit,
@@ -200,6 +207,20 @@ extension CommunityErrorText on CommunityLocalizations {
     };
   }
 
+  String alertAlreadyMet(String? details) {
+    final data = errorDetails(details);
+    final code = data?['stock_code'];
+    final price = data?['price'];
+    final change = data?['change_pct'];
+    if (code is String && code.isNotEmpty && price is num) {
+      return errorAlertAlreadyMetPrice('\$$code', NumberFormat.decimalPattern(localeName).format(price));
+    }
+    if (code is String && code.isNotEmpty && change is num) {
+      return errorAlertAlreadyMetMove('\$$code', '${NumberFormat('+#,##0.##;-#,##0.##', localeName).format(change)}%');
+    }
+    return errorAlertAlreadyMet;
+  }
+
   String waitDuration(Duration wait) {
     final hours = (wait.inMinutes / 60).ceil().clamp(1, 1 << 20);
     return hours >= 48 ? pollTimeDays((hours / 24).ceil()) : pollTimeHours(hours);
@@ -234,5 +255,16 @@ extension CommunityErrorText on CommunityLocalizations {
     if (left.inDays >= 1) return pollTimeDays(left.inDays);
     if (left.inHours >= 1) return pollTimeHours(left.inHours);
     return pollTimeMinutes(left.inMinutes < 1 ? 1 : left.inMinutes);
+  }
+}
+
+Map<String, Object?>? errorDetails(String? details) {
+  final text = details?.trim() ?? '';
+  if (!text.startsWith('{')) return null;
+  try {
+    final value = jsonDecode(text);
+    return value is Map<String, Object?> ? value : null;
+  } on FormatException {
+    return null;
   }
 }

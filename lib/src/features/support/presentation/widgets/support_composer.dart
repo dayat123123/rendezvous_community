@@ -21,7 +21,7 @@ class SupportComposer extends StatelessWidget {
         'card' => l10n.supportKindCard,
         'nik' => l10n.supportKindNik,
         'account' => l10n.supportKindAccount,
-        _ => kind,
+        _ => l10n.supportKindOther,
       },
   }.join(', ');
 

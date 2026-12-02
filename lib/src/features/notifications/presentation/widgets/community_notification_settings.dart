@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_builders.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
@@ -111,6 +112,11 @@ String? notificationTypeDescription(
 
 String? _formatTime(TimeOfDay? time) =>
     time == null ? null : '${time.hour.toString().padLeft(2, '0')}:${time.minute.toString().padLeft(2, '0')}';
+
+String _quietLabel(CommunityLocalizations l10n, String value) {
+  final time = _parseTime(value);
+  return time == null ? value : DateFormat.Hm(l10n.localeName).format(DateTime(2000, 1, 1, time.hour, time.minute));
+}
 
 TimeOfDay? _parseTime(String? value) {
   final parts = (value ?? '').split(':');
@@ -296,7 +302,7 @@ class _SettingsView extends StatelessWidget {
               ),
               subtitle: Text(
                 quiet.enabled && quiet.start != null && quiet.end != null
-                    ? '${l10n.quietHoursRange(quiet.start!, quiet.end!)}\n${l10n.quietHoursHint}'
+                    ? '${l10n.quietHoursRange(_quietLabel(l10n, quiet.start!), _quietLabel(l10n, quiet.end!))}\n${l10n.quietHoursHint}'
                     : l10n.quietHoursHint,
                 style: muted,
               ),
@@ -321,13 +327,13 @@ class _SettingsView extends StatelessWidget {
                       style: style.secondaryButtonStyle(),
                       onPressed: () => _pickTime(context, quiet, start: true),
                       icon: const Icon(Icons.bedtime_outlined, size: 18),
-                      label: Text('${l10n.quietHoursStart} ${quiet.start ?? '22:00'}'),
+                      label: Text('${l10n.quietHoursStart} ${_quietLabel(l10n, quiet.start ?? '22:00')}'),
                     ),
                     OutlinedButton.icon(
                       style: style.secondaryButtonStyle(),
                       onPressed: () => _pickTime(context, quiet, start: false),
                       icon: const Icon(Icons.wb_sunny_outlined, size: 18),
-                      label: Text('${l10n.quietHoursEnd} ${quiet.end ?? '06:00'}'),
+                      label: Text('${l10n.quietHoursEnd} ${_quietLabel(l10n, quiet.end ?? '06:00')}'),
                     ),
                   ],
                 ),

@@ -578,7 +578,10 @@ class _PendingFile extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                         style: style.typography.label.copyWith(color: style.textPrimary),
                       ),
-                      Text(documentSize(file.size), style: style.typography.meta.copyWith(color: style.textSecondary)),
+                      Text(
+                        documentSize(file.size, locale: context.communityL10n.localeName),
+                        style: style.typography.meta.copyWith(color: style.textSecondary),
+                      ),
                     ],
                   ),
                 ),

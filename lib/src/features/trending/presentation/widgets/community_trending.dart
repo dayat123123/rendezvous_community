@@ -1,4 +1,5 @@
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
@@ -248,8 +249,9 @@ class _DefaultTrendingTabs extends StatelessWidget {
   }
 }
 
-String formatGrowth(double value) =>
-    value == value.roundToDouble() ? value.toStringAsFixed(0) : value.toStringAsFixed(1);
+String formatGrowth(double value, {String? locale}) => locale == null
+    ? (value == value.roundToDouble() ? value.toStringAsFixed(0) : value.toStringAsFixed(1))
+    : NumberFormat('#,##0.#', locale).format(value);
 
 class _TrendingStockTile extends StatelessWidget {
   const _TrendingStockTile({required this.rank, required this.stock});
@@ -266,7 +268,9 @@ class _TrendingStockTile extends StatelessWidget {
       rank: rank,
       code: stock.code,
       postsLabel: l10n.trendingPostCount(stock.posts),
-      growthLabel: growth != null && growth > 0 ? l10n.trendingGrowth(formatGrowth(growth)) : null,
+      growthLabel: growth != null && growth > 0
+          ? l10n.trendingGrowth(formatGrowth(growth, locale: l10n.localeName))
+          : null,
       bullishPct: stock.bullishPct,
       bearishPct: stock.bearishPct,
       onOpen: () => CommunityNavigator.openStock(context, stock.code, source: 'trending'),
@@ -290,7 +294,7 @@ class _RisingStockTile extends StatelessWidget {
       rank: rank,
       code: stock.code,
       postsLabel: l10n.trendingPostCount(stock.posts),
-      growthLabel: growth == null ? null : l10n.trendingGrowth(formatGrowth(growth)),
+      growthLabel: growth == null ? null : l10n.trendingGrowth(formatGrowth(growth, locale: l10n.localeName)),
       onOpen: () => CommunityNavigator.openStock(context, stock.code, source: 'trending'),
     );
     return buildDiscoveryPart((b) => b.trendingStock, context, details, _DefaultTrendingStock(details: details));

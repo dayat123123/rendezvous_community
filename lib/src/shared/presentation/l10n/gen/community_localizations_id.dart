@@ -4172,4 +4172,68 @@ class CommunityLocalizationsId extends CommunityLocalizations {
 
   @override
   String get errorPriceAlertNotFound => 'Alert tidak ditemukan.';
+
+  @override
+  String errorAlertAlreadyMetPrice(String code, String price) {
+    return 'Harga $code sekarang $price, kondisi alert sudah terpenuhi.';
+  }
+
+  @override
+  String errorAlertAlreadyMetMove(String code, String change) {
+    return '$code sudah bergerak $change hari ini, kondisi alert sudah terpenuhi.';
+  }
+
+  @override
+  String get errorRiskOutdated => 'Pernyataan risiko sudah diperbarui. Baca ulang sebelum melanjutkan.';
+
+  @override
+  String get errorTermsOutdated => 'Syarat & Ketentuan sudah diperbarui. Baca ulang sebelum melanjutkan.';
+
+  @override
+  String get errorCannotSubscribe => 'Anda belum bisa berlangganan trader ini.';
+
+  @override
+  String get errorSubscriptionNotFound => 'Langganan tidak ditemukan.';
+
+  @override
+  String get errorNotEligible => 'Anda belum memenuhi syarat untuk ini.';
+
+  @override
+  String get errorAlreadyApplied => 'Pengajuan atau keikutsertaan Anda masih berjalan.';
+
+  @override
+  String get errorConfirmationRequired => 'Perubahan ini perlu dikonfirmasi dulu.';
+
+  @override
+  String get errorCommentNotFound => 'Komentar tidak ditemukan.';
+
+  @override
+  String notifIdeaResult(String code, String status) {
+    return 'Ide $code: $status';
+  }
+
+  @override
+  String notifIdeaMove(String change) {
+    return 'Harga $change dari harga acuan.';
+  }
+
+  @override
+  String notifIdeaMoveDays(int days, String change) {
+    return 'Setelah $days hari bursa, harga $change dari harga acuan.';
+  }
+
+  @override
+  String get notifAppealSanctionLifted => 'Sanksi Anda telah dicabut.';
+
+  @override
+  String get notifAppealContentRestored => 'Konten Anda telah dipulihkan.';
+
+  @override
+  String get notifAppealUpheld => 'Keputusan moderasi tetap berlaku.';
+
+  @override
+  String get tradeShareCheckOther => 'Syarat lainnya';
+
+  @override
+  String get supportKindOther => 'data sensitif';
 }

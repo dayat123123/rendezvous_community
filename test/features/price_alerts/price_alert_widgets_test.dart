@@ -160,12 +160,12 @@ void main() {
       expect(_save(tester).onPressed, isNull);
     });
 
-    testWidgets('the server message for an already met condition is shown in the form', (tester) async {
+    testWidgets('an already met condition is explained in the app language', (tester) async {
       final repository = FakePriceAlertRepository()
         ..saveError = const CommunityException(
           CommunityErrorKind.invalidInput,
           code: 'alert_already_met',
-          message: r'Harga $BBCA sekarang 10.500, kondisi alert sudah terpenuhi',
+          message: '{"stock_code":"BBCA","price":10500}',
         );
       await _pumpForm(tester, repository: repository);
 
@@ -174,7 +174,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('price-alert-save')));
       await tester.pumpAndSettle();
 
-      expect(find.text(r'Harga $BBCA sekarang 10.500, kondisi alert sudah terpenuhi'), findsOneWidget);
+      expect(find.text(r'Harga $BBCA sekarang 10.500, kondisi alert sudah terpenuhi.'), findsOneWidget);
     });
 
     testWidgets('editing fills the fields from the alert', (tester) async {

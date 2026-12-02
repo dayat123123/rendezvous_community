@@ -1,3 +1,4 @@
+import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/features/feed/presentation/builders/community_feed_builders.dart';
@@ -32,13 +33,14 @@ IconData documentTypeIcon(CommunityDocumentType type) => switch (type) {
   CommunityDocumentType.other => Icons.description_outlined,
 };
 
-String documentSize(int? bytes) {
+String documentSize(int? bytes, {String? locale}) {
   if (bytes == null) return '';
   if (bytes < 1024) return '$bytes B';
   final kb = bytes / 1024;
   if (kb < 1024) return '${kb.round()} KB';
   final mb = kb / 1024;
-  return '${mb.toStringAsFixed(mb < 10 ? 1 : 0)} MB';
+  if (locale == null) return '${mb.toStringAsFixed(mb < 10 ? 1 : 0)} MB';
+  return '${NumberFormat(mb < 10 ? '0.0' : '0', locale).format(mb)} MB';
 }
 
 class DocumentAttachments extends StatelessWidget {
@@ -124,7 +126,7 @@ class _DocumentTileState extends State<_DocumentTile> {
         : type == CommunityDocumentType.pdf
         ? l10n.documentFallbackName
         : _fileName(l10n);
-    final size = documentSize(a.size);
+    final size = documentSize(a.size, locale: l10n.localeName);
     final typeLabel = documentTypeLabel(l10n, type);
     final details = CommunityDocumentDetails(
       attachment: a,

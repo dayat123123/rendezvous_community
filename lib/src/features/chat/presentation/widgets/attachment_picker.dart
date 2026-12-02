@@ -68,7 +68,7 @@ String acceptedFormatsLabel(CommunityAttachmentPolicy policy) => [
       for (final f in rule.formats) f.extension.toUpperCase(),
 ].join(', ');
 
-String attachmentLimitLabel(int bytes) => documentSize(bytes);
+String attachmentLimitLabel(int bytes, {String? locale}) => documentSize(bytes, locale: locale);
 
 Future<AttachmentPickResult> prepareAttachments(
   List<XFile> picked,
@@ -99,7 +99,7 @@ Future<AttachmentPickResult> prepareAttachments(
     }
     final length = await _length(file);
     if (rule.maxBytes > 0 && length > rule.maxBytes) {
-      errors.add(l10n.attachmentFileTooLarge(name, attachmentLimitLabel(rule.maxBytes)));
+      errors.add(l10n.attachmentFileTooLarge(name, attachmentLimitLabel(rule.maxBytes, locale: l10n.localeName)));
       continue;
     }
     files.add(
