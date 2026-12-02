@@ -236,6 +236,8 @@ abstract class RoomSummaryModel with _$RoomSummaryModel {
     String? lastMessagePreview,
     String? lastMessageSenderId,
     String? lastMessageStatus,
+    String? lastMessageKind,
+    Map<String, dynamic>? lastMessagePayload,
     required DateTime createdAt,
     String? myRole,
     @Default(false) bool muted,
@@ -268,6 +270,8 @@ abstract class RoomSummaryModel with _$RoomSummaryModel {
     lastMessagePreview: lastMessagePreview,
     lastMessageSenderId: lastMessageSenderId,
     lastMessageStatus: parseReceiptStatus(lastMessageStatus),
+    lastMessageKind: lastMessageKind,
+    lastMessagePayload: lastMessagePayload,
     createdAt: createdAt,
     myRole: parseRole(myRole),
     muted: muted,
@@ -460,6 +464,10 @@ RoomPreviewPage parseRoomPreviewPage(Map<String, dynamic> json) {
             lastMessageAt: DateTime.tryParse(row['last_message_at'] as String? ?? '')?.toUtc(),
             lastMessagePreview: row['last_message_preview'] as String?,
             lastMessageSenderId: row['last_message_sender_id'] as String?,
+            lastMessageKind: row['last_message_kind'] as String?,
+            lastMessagePayload: row['last_message_payload'] is Map<String, dynamic>
+                ? row['last_message_payload'] as Map<String, dynamic>
+                : null,
             unreadCount: (row['unread_count'] as num?)?.toInt() ?? 0,
           ),
   ], pollInterval: seconds == null || seconds <= 0 ? null : Duration(milliseconds: (seconds * 1000).round()));

@@ -19,6 +19,7 @@ abstract class MessageRequest with _$MessageRequest {
     @Default(0) int messageCount,
     @Default(false) bool hasImage,
     String? lastMessagePreview,
+    String? lastMessageKind,
     DateTime? lastMessageAt,
     required DateTime createdAt,
   }) = _MessageRequest;

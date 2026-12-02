@@ -343,6 +343,8 @@ class ChatListCubit extends Cubit<ChatListState> {
     return room.copyWith(
       lastMessageAt: at,
       lastMessagePreview: preview.lastMessagePreview,
+      lastMessageKind: preview.lastMessageKind,
+      lastMessagePayload: preview.lastMessagePayload,
       lastMessageSenderId: preview.lastMessageSenderId,
       lastMessageStatus: mine ? ReceiptStatus.sent : null,
       unreadCount: preview.unreadCount,

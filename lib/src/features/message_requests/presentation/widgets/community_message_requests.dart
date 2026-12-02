@@ -228,7 +228,9 @@ class _RequestsView extends StatelessWidget {
                           request: request,
                           preview: [
                             if (request.hasImage) '📷',
-                            request.lastMessagePreview ?? l10n.attachment,
+                            request.lastMessageKind == 'attachment'
+                                ? l10n.attachment
+                                : request.lastMessagePreview ?? l10n.attachment,
                           ].join(' '),
                           timeLabel: l10n.relativeTime(time),
                           countLabel: l10n.messageRequestMessages(request.messageCount),

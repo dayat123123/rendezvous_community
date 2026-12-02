@@ -19,6 +19,8 @@ abstract class ChatRoom with _$ChatRoom {
     String? lastMessagePreview,
     String? lastMessageSenderId,
     ReceiptStatus? lastMessageStatus,
+    String? lastMessageKind,
+    Map<String, Object?>? lastMessagePayload,
     required DateTime createdAt,
     @Default(MemberRole.member) MemberRole myRole,
     @Default(false) bool muted,

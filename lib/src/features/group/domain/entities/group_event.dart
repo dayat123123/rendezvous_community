@@ -36,8 +36,9 @@ class GroupEvent {
     this.newOwner,
   });
 
-  factory GroupEvent.fromMessage(ChatMessage message) {
-    final payload = message.payload;
+  factory GroupEvent.fromMessage(ChatMessage message) => GroupEvent.fromPayload(message.payload);
+
+  factory GroupEvent.fromPayload(Map<String, Object?> payload) {
     final targets = switch (payload['targets']) {
       final List<Object?> list => [
         for (final item in list)

@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_builders.dart';
 import 'package:rendezvous_community/src/features/chat/domain/entities/chat_room.dart';
+import 'package:rendezvous_community/src/features/group/presentation/widgets/group_event_notice.dart';
 import 'package:rendezvous_community/src/features/chat/presentation/builders/community_chat_builders.dart';
 import 'package:rendezvous_community/src/features/chat/presentation/builders/community_chat_details.dart';
 import 'package:rendezvous_community/src/features/chat/presentation/widgets/receipt_icon.dart';
@@ -46,8 +47,17 @@ class RoomTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.communityL10n;
-    final preview = room.lastMessagePreview;
-    final fromMe = room.lastMessageSenderId != null && room.lastMessageSenderId == me?.id;
+    final preview = roomPreviewText(
+      l10n,
+      preview: room.lastMessagePreview,
+      kind: room.lastMessageKind,
+      payload: room.lastMessagePayload,
+      meId: me?.id,
+    );
+    final fromMe =
+        room.lastMessageSenderId != null &&
+        room.lastMessageSenderId == me?.id &&
+        !_selfDescribingKinds.contains(room.lastMessageKind);
     final hide = room.canHide ? onHide : null;
     final leave = room.canLeave ? onLeave : null;
     final deleteGroup = room.canDeleteGroup ? onDeleteGroup : null;
@@ -285,4 +295,27 @@ class _DefaultRoomTile extends StatelessWidget {
       ],
     );
   }
+}
+
+const _selfDescribingKinds = {'group_event', 'system', 'quick_reply', 'help_link', 'identity_request', 'csat'};
+
+String? roomPreviewText(
+  CommunityLocalizations l10n, {
+  required String? preview,
+  String? kind,
+  Map<String, Object?>? payload,
+  String? meId,
+}) {
+  final language = l10n.localeName.split('_').first;
+  return switch (kind) {
+    'attachment' => l10n.attachment,
+    'deleted' => l10n.messageDeleted,
+    'group_event' when payload != null => groupEventPayloadText(l10n, payload, fallback: preview ?? '', meId: meId),
+    'system' || 'quick_reply' || 'help_link' || 'identity_request' || 'csat' => switch (payload?['texts']) {
+      final Map<Object?, Object?> texts when texts[language] is String && (texts[language] as String).isNotEmpty =>
+        texts[language] as String,
+      _ => preview,
+    },
+    _ => preview,
+  };
 }

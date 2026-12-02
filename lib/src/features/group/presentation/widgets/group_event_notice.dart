@@ -6,10 +6,18 @@ import 'package:rendezvous_community/src/features/group/domain/entities/group_ev
 import 'package:rendezvous_community/src/shared/presentation/l10n/l10n.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 
-String groupEventText(CommunityLocalizations l10n, ChatMessage message, {String? meId}) {
-  final event = GroupEvent.fromMessage(message);
+String groupEventText(CommunityLocalizations l10n, ChatMessage message, {String? meId}) =>
+    groupEventPayloadText(l10n, message.payload, fallback: message.body ?? '', meId: meId);
+
+String groupEventPayloadText(
+  CommunityLocalizations l10n,
+  Map<String, Object?> payload, {
+  required String fallback,
+  String? meId,
+}) {
+  final event = GroupEvent.fromPayload(payload);
   final actor = event.actor;
-  if (actor == null) return (message.body ?? '');
+  if (actor == null) return fallback;
   String subject(GroupEventUser user) => user.id == meId ? l10n.groupEventYou : user.name;
   String object(GroupEventUser user) => user.id == meId ? l10n.groupEventYouObject : user.name;
   final who = subject(actor);
@@ -32,9 +40,9 @@ String groupEventText(CommunityLocalizations l10n, ChatMessage message, {String?
       (GroupSetting.onlyAdminsSend, false) => l10n.groupEventAllSend(who),
       (GroupSetting.onlyAdminsEdit, true) => l10n.groupEventOnlyAdminsEdit(who),
       (GroupSetting.onlyAdminsEdit, false) => l10n.groupEventAllEdit(who),
-      _ => (message.body ?? ''),
+      _ => fallback,
     },
-    _ => (message.body ?? ''),
+    _ => fallback,
   };
 }
 

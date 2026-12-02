@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$MessageRequest {
 
- String get roomId; UserSummary get sender; int get messageCount; bool get hasImage; String? get lastMessagePreview; DateTime? get lastMessageAt; DateTime get createdAt;
+ String get roomId; UserSummary get sender; int get messageCount; bool get hasImage; String? get lastMessagePreview; String? get lastMessageKind; DateTime? get lastMessageAt; DateTime get createdAt;
 /// Create a copy of MessageRequest
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $MessageRequestCopyWith<MessageRequest> get copyWith => _$MessageRequestCopyWith
 @override
 bool operator ==(Object other) {
   final _this = this as MessageRequest;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is MessageRequest&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.sender, _this.sender) || other.sender == _this.sender)&&(identical(other.messageCount, _this.messageCount) || other.messageCount == _this.messageCount)&&(identical(other.hasImage, _this.hasImage) || other.hasImage == _this.hasImage)&&(identical(other.lastMessagePreview, _this.lastMessagePreview) || other.lastMessagePreview == _this.lastMessagePreview)&&(identical(other.lastMessageAt, _this.lastMessageAt) || other.lastMessageAt == _this.lastMessageAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is MessageRequest&&(identical(other.roomId, _this.roomId) || other.roomId == _this.roomId)&&(identical(other.sender, _this.sender) || other.sender == _this.sender)&&(identical(other.messageCount, _this.messageCount) || other.messageCount == _this.messageCount)&&(identical(other.hasImage, _this.hasImage) || other.hasImage == _this.hasImage)&&(identical(other.lastMessagePreview, _this.lastMessagePreview) || other.lastMessagePreview == _this.lastMessagePreview)&&(identical(other.lastMessageKind, _this.lastMessageKind) || other.lastMessageKind == _this.lastMessageKind)&&(identical(other.lastMessageAt, _this.lastMessageAt) || other.lastMessageAt == _this.lastMessageAt)&&(identical(other.createdAt, _this.createdAt) || other.createdAt == _this.createdAt));
 }
 
 
 @override
 int get hashCode {
   final _this = this as MessageRequest;
-  return Object.hash(runtimeType,_this.roomId,_this.sender,_this.messageCount,_this.hasImage,_this.lastMessagePreview,_this.lastMessageAt,_this.createdAt);
+  return Object.hash(runtimeType,_this.roomId,_this.sender,_this.messageCount,_this.hasImage,_this.lastMessagePreview,_this.lastMessageKind,_this.lastMessageAt,_this.createdAt);
 }
 
 @override
 String toString() {
   final _this = this as MessageRequest;
-  return 'MessageRequest(roomId: ${_this.roomId}, sender: ${_this.sender}, messageCount: ${_this.messageCount}, hasImage: ${_this.hasImage}, lastMessagePreview: ${_this.lastMessagePreview}, lastMessageAt: ${_this.lastMessageAt}, createdAt: ${_this.createdAt})';
+  return 'MessageRequest(roomId: ${_this.roomId}, sender: ${_this.sender}, messageCount: ${_this.messageCount}, hasImage: ${_this.hasImage}, lastMessagePreview: ${_this.lastMessagePreview}, lastMessageKind: ${_this.lastMessageKind}, lastMessageAt: ${_this.lastMessageAt}, createdAt: ${_this.createdAt})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $MessageRequestCopyWith<$Res>  {
   factory $MessageRequestCopyWith(MessageRequest value, $Res Function(MessageRequest) _then) = _$MessageRequestCopyWithImpl;
 @useResult
 $Res call({
- String roomId, UserSummary sender, int messageCount, bool hasImage, String? lastMessagePreview, DateTime? lastMessageAt, DateTime createdAt
+ String roomId, UserSummary sender, int messageCount, bool hasImage, String? lastMessagePreview, String? lastMessageKind, DateTime? lastMessageAt, DateTime createdAt
 });
 
 
@@ -68,13 +68,14 @@ class _$MessageRequestCopyWithImpl<$Res>
 
 /// Create a copy of MessageRequest
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? roomId = null,Object? sender = null,Object? messageCount = null,Object? hasImage = null,Object? lastMessagePreview = freezed,Object? lastMessageAt = freezed,Object? createdAt = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? roomId = null,Object? sender = null,Object? messageCount = null,Object? hasImage = null,Object? lastMessagePreview = freezed,Object? lastMessageKind = freezed,Object? lastMessageAt = freezed,Object? createdAt = null,}) {
   return _then(MessageRequest(
 roomId: null == roomId ? _self.roomId : roomId // ignore: cast_nullable_to_non_nullable
 as String,sender: null == sender ? _self.sender : sender // ignore: cast_nullable_to_non_nullable
 as UserSummary,messageCount: null == messageCount ? _self.messageCount : messageCount // ignore: cast_nullable_to_non_nullable
 as int,hasImage: null == hasImage ? _self.hasImage : hasImage // ignore: cast_nullable_to_non_nullable
 as bool,lastMessagePreview: freezed == lastMessagePreview ? _self.lastMessagePreview : lastMessagePreview // ignore: cast_nullable_to_non_nullable
+as String?,lastMessageKind: freezed == lastMessageKind ? _self.lastMessageKind : lastMessageKind // ignore: cast_nullable_to_non_nullable
 as String?,lastMessageAt: freezed == lastMessageAt ? _self.lastMessageAt : lastMessageAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,
@@ -171,10 +172,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String roomId,  UserSummary sender,  int messageCount,  bool hasImage,  String? lastMessagePreview,  DateTime? lastMessageAt,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( String roomId,  UserSummary sender,  int messageCount,  bool hasImage,  String? lastMessagePreview,  String? lastMessageKind,  DateTime? lastMessageAt,  DateTime createdAt)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _MessageRequest() when $default != null:
-return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_that.lastMessagePreview,_that.lastMessageAt,_that.createdAt);case _:
+return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_that.lastMessagePreview,_that.lastMessageKind,_that.lastMessageAt,_that.createdAt);case _:
   return orElse();
 
 }
@@ -192,10 +193,10 @@ return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String roomId,  UserSummary sender,  int messageCount,  bool hasImage,  String? lastMessagePreview,  DateTime? lastMessageAt,  DateTime createdAt)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( String roomId,  UserSummary sender,  int messageCount,  bool hasImage,  String? lastMessagePreview,  String? lastMessageKind,  DateTime? lastMessageAt,  DateTime createdAt)  $default,) {final _that = this;
 switch (_that) {
 case _MessageRequest():
-return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_that.lastMessagePreview,_that.lastMessageAt,_that.createdAt);case _:
+return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_that.lastMessagePreview,_that.lastMessageKind,_that.lastMessageAt,_that.createdAt);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -212,10 +213,10 @@ return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_tha
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String roomId,  UserSummary sender,  int messageCount,  bool hasImage,  String? lastMessagePreview,  DateTime? lastMessageAt,  DateTime createdAt)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( String roomId,  UserSummary sender,  int messageCount,  bool hasImage,  String? lastMessagePreview,  String? lastMessageKind,  DateTime? lastMessageAt,  DateTime createdAt)?  $default,) {final _that = this;
 switch (_that) {
 case _MessageRequest() when $default != null:
-return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_that.lastMessagePreview,_that.lastMessageAt,_that.createdAt);case _:
+return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_that.lastMessagePreview,_that.lastMessageKind,_that.lastMessageAt,_that.createdAt);case _:
   return null;
 
 }
@@ -227,7 +228,7 @@ return $default(_that.roomId,_that.sender,_that.messageCount,_that.hasImage,_tha
 
 
 class _MessageRequest implements MessageRequest {
-  const _MessageRequest({required this.roomId, required this.sender, this.messageCount = 0, this.hasImage = false, this.lastMessagePreview, this.lastMessageAt, required this.createdAt});
+  const _MessageRequest({required this.roomId, required this.sender, this.messageCount = 0, this.hasImage = false, this.lastMessagePreview, this.lastMessageKind, this.lastMessageAt, required this.createdAt});
   
 
 @override final  String roomId;
@@ -235,6 +236,7 @@ class _MessageRequest implements MessageRequest {
 @override@JsonKey() final  int messageCount;
 @override@JsonKey() final  bool hasImage;
 @override final  String? lastMessagePreview;
+@override final  String? lastMessageKind;
 @override final  DateTime? lastMessageAt;
 @override final  DateTime createdAt;
 
@@ -248,18 +250,18 @@ _$MessageRequestCopyWith<_MessageRequest> get copyWith => __$MessageRequestCopyW
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MessageRequest&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.sender, sender) || other.sender == sender)&&(identical(other.messageCount, messageCount) || other.messageCount == messageCount)&&(identical(other.hasImage, hasImage) || other.hasImage == hasImage)&&(identical(other.lastMessagePreview, lastMessagePreview) || other.lastMessagePreview == lastMessagePreview)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _MessageRequest&&(identical(other.roomId, roomId) || other.roomId == roomId)&&(identical(other.sender, sender) || other.sender == sender)&&(identical(other.messageCount, messageCount) || other.messageCount == messageCount)&&(identical(other.hasImage, hasImage) || other.hasImage == hasImage)&&(identical(other.lastMessagePreview, lastMessagePreview) || other.lastMessagePreview == lastMessagePreview)&&(identical(other.lastMessageKind, lastMessageKind) || other.lastMessageKind == lastMessageKind)&&(identical(other.lastMessageAt, lastMessageAt) || other.lastMessageAt == lastMessageAt)&&(identical(other.createdAt, createdAt) || other.createdAt == createdAt));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,roomId,sender,messageCount,hasImage,lastMessagePreview,lastMessageAt,createdAt);
+    return Object.hash(runtimeType,roomId,sender,messageCount,hasImage,lastMessagePreview,lastMessageKind,lastMessageAt,createdAt);
 }
 
 @override
 String toString() {
-    return 'MessageRequest(roomId: $roomId, sender: $sender, messageCount: $messageCount, hasImage: $hasImage, lastMessagePreview: $lastMessagePreview, lastMessageAt: $lastMessageAt, createdAt: $createdAt)';
+    return 'MessageRequest(roomId: $roomId, sender: $sender, messageCount: $messageCount, hasImage: $hasImage, lastMessagePreview: $lastMessagePreview, lastMessageKind: $lastMessageKind, lastMessageAt: $lastMessageAt, createdAt: $createdAt)';
 }
 
 
@@ -270,7 +272,7 @@ abstract mixin class _$MessageRequestCopyWith<$Res> implements $MessageRequestCo
   factory _$MessageRequestCopyWith(_MessageRequest value, $Res Function(_MessageRequest) _then) = __$MessageRequestCopyWithImpl;
 @override @useResult
 $Res call({
- String roomId, UserSummary sender, int messageCount, bool hasImage, String? lastMessagePreview, DateTime? lastMessageAt, DateTime createdAt
+ String roomId, UserSummary sender, int messageCount, bool hasImage, String? lastMessagePreview, String? lastMessageKind, DateTime? lastMessageAt, DateTime createdAt
 });
 
 
@@ -287,13 +289,14 @@ class __$MessageRequestCopyWithImpl<$Res>
 
 /// Create a copy of MessageRequest
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? roomId = null,Object? sender = null,Object? messageCount = null,Object? hasImage = null,Object? lastMessagePreview = freezed,Object? lastMessageAt = freezed,Object? createdAt = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? roomId = null,Object? sender = null,Object? messageCount = null,Object? hasImage = null,Object? lastMessagePreview = freezed,Object? lastMessageKind = freezed,Object? lastMessageAt = freezed,Object? createdAt = null,}) {
   return _then(_MessageRequest(
 roomId: null == roomId ? _self.roomId : roomId // ignore: cast_nullable_to_non_nullable
 as String,sender: null == sender ? _self.sender : sender // ignore: cast_nullable_to_non_nullable
 as UserSummary,messageCount: null == messageCount ? _self.messageCount : messageCount // ignore: cast_nullable_to_non_nullable
 as int,hasImage: null == hasImage ? _self.hasImage : hasImage // ignore: cast_nullable_to_non_nullable
 as bool,lastMessagePreview: freezed == lastMessagePreview ? _self.lastMessagePreview : lastMessagePreview // ignore: cast_nullable_to_non_nullable
+as String?,lastMessageKind: freezed == lastMessageKind ? _self.lastMessageKind : lastMessageKind // ignore: cast_nullable_to_non_nullable
 as String?,lastMessageAt: freezed == lastMessageAt ? _self.lastMessageAt : lastMessageAt // ignore: cast_nullable_to_non_nullable
 as DateTime?,createdAt: null == createdAt ? _self.createdAt : createdAt // ignore: cast_nullable_to_non_nullable
 as DateTime,

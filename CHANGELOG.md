@@ -1,3 +1,8 @@
+## 2.11.0
+
+* **Pesan batas menampilkan angkanya** bila server (migrasi `0227`) mengirim `details` JSON: `price_alert_limit`, `price_alert_stock_limit`, `price_alert_stocks_limit`, `idea_limit`, `idea_follow_limit`, `pin_limit`, `too_many_targets`, `subscription_limit`, `too_many_links`, `too_many_mentions`, `too_many_stock_tags` (`max`), `query_too_short` (`min`), `edit_window_expired` dan `edit_window_closed` (`minutes`), `attachment_too_large` (`max_bytes`), `attachment_too_long` (`max_seconds`). `invalid_idea_levels` dengan `direction` dan `last_price` menjelaskan target harus di atas atau di bawah harga terakhir. Tanpa angka, teks lama tetap dipakai. Kode `too_many_links`, `too_many_mentions`, `too_many_stock_tags`, dan `subscription_limit` kini punya teks sendiri.
+* **Pratinjau chat mengikuti bahasa aplikasi** bila server (migrasi `0228`) mengirim `last_message_kind` dan `last_message_payload`. `ChatRoom`, `RoomPreview`, dan `MessageRequest` punya `lastMessageKind` (dan `lastMessagePayload` untuk room). Fungsi `roomPreviewText` menampilkan lampiran dan pesan terhapus dengan teks library, event grup dari payload-nya (`groupEventPayloadText`, `GroupEvent.fromPayload`), dan pesan sistem support dari `texts` sesuai bahasa. Pesan teks dan server lama tetap memakai pratinjau apa adanya. Awalan "Anda:" tidak ditambahkan ke event grup dan pesan sistem.
+
 ## 2.10.0
 
 * **Konten server mengikuti bahasa aplikasi.** Butuh server migrasi `0225` dan `0226`. Tanpa bahasa yang diatur, permintaan ke server sama seperti sebelumnya.

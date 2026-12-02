@@ -17,6 +17,7 @@ _MessageRequestModel _$MessageRequestModelFromJson(Map<String, dynamic> json) =>
       messageCount: (json['message_count'] as num?)?.toInt() ?? 0,
       hasImage: json['has_image'] as bool? ?? false,
       lastMessagePreview: json['last_message_preview'] as String?,
+      lastMessageKind: json['last_message_kind'] as String?,
       lastMessageAt: json['last_message_at'] == null
           ? null
           : DateTime.parse(json['last_message_at'] as String),
@@ -35,6 +36,7 @@ Map<String, dynamic> _$MessageRequestModelToJson(
   'message_count': instance.messageCount,
   'has_image': instance.hasImage,
   'last_message_preview': instance.lastMessagePreview,
+  'last_message_kind': instance.lastMessageKind,
   'last_message_at': instance.lastMessageAt?.toIso8601String(),
   'created_at': instance.createdAt.toIso8601String(),
 };
