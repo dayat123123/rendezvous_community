@@ -1,3 +1,11 @@
+## 2.10.0
+
+* **Konten server mengikuti bahasa aplikasi.** Butuh server migrasi `0225` dan `0226`. Tanpa bahasa yang diatur, permintaan ke server sama seperti sebelumnya.
+  * `RendezvousCommunity.create(language: ...)` dan `RendezvousCommunity.instance.setLanguage(code)` mengatur bahasa (`CommunityLanguage`: `en`, `en-US`, `en_GB` menjadi `en`; selain itu `id`). Mengganti bahasa langsung memuat ulang config klien.
+  * `p_language` dikirim ke `get_client_config` (judul, isi, dan tombol banner), `get_app_notice`, `get_legal_documents`, dan `get_pinned_posts`.
+  * Notifikasi pengumuman memakai `title_en` dan `body_en` untuk pembaca bahasa Inggris bila ada (`AppNotification.localizedTitle` dan `localizedBody`).
+  * Kartu riset (`PostInfoCard.documentEn`, `documentFor(languageCode)`) menampilkan `document_en` untuk pembaca bahasa Inggris bila ada, termasuk di `CommunityInfoCard` dan `infoCardBadge`.
+
 ## 2.9.2
 
 * **Teks dari server tidak lagi tampil dalam bahasa yang salah.**

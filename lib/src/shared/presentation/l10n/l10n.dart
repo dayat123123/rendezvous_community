@@ -33,8 +33,9 @@ extension CommunityShareTargetText on CommunityLocalizations {
 }
 
 extension CommunityInfoCardText on CommunityLocalizations {
-  String? infoCardBadge(PostInfoCard card) =>
-      card.source == InfoCardSource.research ? infoCardAutoSummary : card.document.badge;
+  String? infoCardBadge(PostInfoCard card) => card.source == InfoCardSource.research
+      ? infoCardAutoSummary
+      : card.documentFor(localeName.split('_').first).badge;
 }
 
 extension CommunityErrorText on CommunityLocalizations {

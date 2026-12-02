@@ -114,13 +114,23 @@ class InfoCardDocument {
 }
 
 class PostInfoCard {
-  const PostInfoCard({required this.source, required this.document, this.researchId, this.kind, this.stockCode});
+  const PostInfoCard({
+    required this.source,
+    required this.document,
+    this.researchId,
+    this.kind,
+    this.stockCode,
+    this.documentEn,
+  });
 
   final InfoCardSource source;
   final String? researchId;
   final String? kind;
   final String? stockCode;
   final InfoCardDocument document;
+  final InfoCardDocument? documentEn;
+
+  InfoCardDocument documentFor(String languageCode) => languageCode == 'en' ? documentEn ?? document : document;
 
   @override
   bool operator ==(Object other) =>
@@ -129,8 +139,9 @@ class PostInfoCard {
       other.researchId == researchId &&
       other.kind == kind &&
       other.stockCode == stockCode &&
-      other.document == document;
+      other.document == document &&
+      other.documentEn == documentEn;
 
   @override
-  int get hashCode => Object.hash(source, researchId, kind, stockCode, document);
+  int get hashCode => Object.hash(source, researchId, kind, stockCode, document, documentEn);
 }

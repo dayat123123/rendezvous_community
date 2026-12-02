@@ -115,8 +115,10 @@ abstract class AppNotification with _$AppNotification {
   Attachment? get postAttachment => _attachment(payload['post_attachment']);
   String? get imageUrl => _webUrl(payload['image_url']);
   bool get hasImage => postAttachment != null || imageUrl != null;
-  String? localizedTitle(String languageCode) => _localizedText(payload['title'], languageCode);
-  String? localizedBody(String languageCode) => _localizedText(payload['body'], languageCode);
+  String? localizedTitle(String languageCode) =>
+      _english(payload['title_en'], languageCode) ?? _localizedText(payload['title'], languageCode);
+  String? localizedBody(String languageCode) =>
+      _english(payload['body_en'], languageCode) ?? _localizedText(payload['body'], languageCode);
 }
 
 String? _webUrl(Object? value) {
@@ -154,6 +156,9 @@ Object? _decodeList(String value) {
     return null;
   }
 }
+
+String? _english(Object? value, String languageCode) =>
+    languageCode == 'en' && value is String && value.trim().isNotEmpty ? value : null;
 
 String? _localizedText(Object? value, String languageCode) {
   if (value is String) return value.isEmpty ? null : value;

@@ -9,6 +9,7 @@ export 'src/app/community_feature_scope.dart';
 export 'src/app/community_guest_support_scope.dart';
 export 'src/app/community_help_scope.dart';
 export 'src/app/community_host.dart';
+export 'src/app/community_language.dart';
 export 'src/app/community_image_scope.dart';
 export 'src/app/community_official_scope.dart';
 export 'src/app/community_offline_scope.dart';

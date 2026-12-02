@@ -11,6 +11,7 @@ import 'package:rendezvous_community/src/app/community_feature_scope.dart';
 import 'package:rendezvous_community/src/app/community_guest_support_scope.dart';
 import 'package:rendezvous_community/src/app/community_help_scope.dart';
 import 'package:rendezvous_community/src/app/community_host.dart';
+import 'package:rendezvous_community/src/app/community_language.dart';
 import 'package:rendezvous_community/src/app/community_offline_scope.dart';
 import 'package:rendezvous_community/src/app/community_scroll.dart';
 import 'package:rendezvous_community/src/app/community_support_scope.dart';
@@ -152,6 +153,7 @@ class RendezvousCommunity
         CommunityUserChanges {
   RendezvousCommunity._({
     required this.client,
+    required this.language,
     required this._tokens,
     required this._chatImpl,
     required this.callbacks,
@@ -331,7 +333,10 @@ class RendezvousCommunity
     CommunityScrollSettings scroll = CommunityScrollSettings.defaults,
     CommunityGuestSessionStore? guestSessionStore,
     http.Client? httpClient,
+    String? language,
   }) {
+    final communityLanguage = CommunityLanguage(language);
+    String? currentLanguage() => communityLanguage.value;
     final baseUrl = supabaseUrl.replaceAll(RegExp(r'/+$'), '');
     final tokens = TokenManager(
       bridge: AuthBridgeClient(
@@ -354,7 +359,7 @@ class RendezvousCommunity
     final cs = api.inSchema('cs_api');
     final support = SupportRepositoryImpl(cs: cs, realtime: realtime, notifications: notifications);
     final configService = ClientConfigService(
-      ClientConfigRepositoryImpl(api),
+      ClientConfigRepositoryImpl(api, language: currentLanguage),
       platform: platform?.name,
       appVersion: appVersion,
       onUpdateRequired: onUpdateRequired,
@@ -390,6 +395,7 @@ class RendezvousCommunity
 
     final social = RendezvousCommunity._(
       client: client,
+      language: communityLanguage,
       tokens: tokens,
       chatImpl: chatImpl,
       host: host,
@@ -409,7 +415,7 @@ class RendezvousCommunity
         postDrafts: postDrafts,
         onOfficialContact: onOfficialContact,
       ),
-      feed: FeedRepositoryImpl(api, realtime, feedCache),
+      feed: FeedRepositoryImpl(api, realtime, feedCache, null, currentLanguage),
       comments: CommentRepositoryImpl(api, realtime),
       polls: PollRepositoryImpl(api),
       profiles: ProfileRepositoryImpl(api, onMyProfileChanged: tokens.updateSessionUser),
@@ -436,7 +442,7 @@ class RendezvousCommunity
       guestSessions: guestSessionStore ?? MemoryGuestSessionStore(),
       help: HelpRepositoryImpl(cs: cs, cache: localValues),
       push: PushRegistrar(PushRepositoryImpl(api), currentUserId: () => tokens.currentSession?.user.id),
-      consent: CommunityConsent(LegalRepositoryImpl(api)),
+      consent: CommunityConsent(LegalRepositoryImpl(api, language: currentLanguage)),
       account: AccountRepositoryImpl(api, currentUsername: () => tokens.currentSession?.user.username),
       configService: configService,
       search: SearchRepositoryImpl(api),
@@ -455,7 +461,7 @@ class RendezvousCommunity
         PromoPopupHistoryRepositoryImpl(localValues),
         currentUserId: () => tokens.currentUserId,
       ),
-      notices: NoticeRepositoryImpl(api),
+      notices: NoticeRepositoryImpl(api, language: currentLanguage),
       stripViews: CommunityStripViews(
         BannerEventRepositoryImpl(api),
         PromoPopupHistoryRepositoryImpl(localValues, prefix: 'banner_strips:'),
@@ -524,6 +530,13 @@ class RendezvousCommunity
   }
 
   final SupabaseClient client;
+
+  final CommunityLanguage language;
+
+  void setLanguage(String? code) {
+    if (language.set(code)) unawaited(configService.refresh());
+  }
+
   final TokenManager _tokens;
   final ChatRepositoryImpl _chatImpl;
   final PushRegistrar _push;
