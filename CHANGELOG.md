@@ -1,3 +1,10 @@
+## 2.9.0
+
+* **Token seleksi di `CommunityStyle`.** Semua keadaan terpilih bawaan kini mengambil warna dari satu tempat, jadi host cukup mengatur sekali.
+  * Token baru: `selectedFill` (latar terpilih, bawaan `accentMuted`), `selectedWeight` (tebal label terpilih, bawaan `w600`), dan `menuSelectedFill` (latar item menu dan baris daftar terpilih, bawaan tidak ada). Helper `selectionFill`, `selectionSide` (border `accent` penuh), dan `selectionLabel(base)`.
+  * Dipakai oleh `CommunityTag`, chip alasan rating support, pilihan form intake support, chip masalah support tamu, chip durasi moderasi room, tab dan chip Trending, segmen sentimen saham, picker reaksi feed dan chat, chip jumlah reaksi pesan, pill like komentar, `CommunityActionPill` aktif, item `communityMenuItem` yang `checked` (termasuk pilihan durasi polling), sorotan saran mention/cashtag, dan room terpilih di daftar chat.
+  * Perubahan tampilan kecil: border terpilih yang sebelumnya transparan 35 sampai 50% kini memakai `accent` penuh, label terpilih memakai `selectedWeight`, dan chip alasan rating tidak lagi menampilkan tanda centang. Tombol vote "Ya/Tidak" artikel bantuan yang terpilih kini memakai gaya seleksi (latar, border, dan label `accent`), bukan tombol isi penuh.
+
 ## 2.8.0
 
 * **Alert harga ala Stockbit.** Butuh server migrasi `0223`. Selama `price_alert_config().enabled` mati, tidak ada yang tampil, jadi host tidak perlu mengubah apa pun.

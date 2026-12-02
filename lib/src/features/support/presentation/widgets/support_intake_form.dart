@@ -272,15 +272,12 @@ class _ChoiceField extends StatelessWidget {
               ChoiceChip(
                 label: Text(option.label),
                 selected: d.value == option.value,
-                selectedColor: style.accentMuted,
+                selectedColor: style.selectionFill,
                 backgroundColor: style.surface,
-                side: BorderSide(
-                  color: d.value == option.value ? style.accent : style.border,
-                  width: style.borderWidth,
-                ),
-                labelStyle: style.typography.label.copyWith(
-                  color: d.value == option.value ? style.accent : style.textPrimary,
-                ),
+                side: d.value == option.value ? style.selectionSide : style.borderSide,
+                labelStyle: d.value == option.value
+                    ? style.selectionLabel(style.typography.label)
+                    : style.typography.label.copyWith(color: style.textPrimary),
                 showCheckmark: false,
                 onSelected: d.enabled ? (selected) => d.onChanged(selected ? option.value : '') : null,
               ),

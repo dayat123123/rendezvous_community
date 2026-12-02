@@ -202,7 +202,7 @@ class _DefaultRoomTile extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         Material(
-          color: d.selected ? style.accentMuted : style.surface,
+          color: d.selected ? (style.menuSelectedFill ?? style.accentMuted) : style.surface,
           child: InkWell(
             onTap: d.onTap,
             onLongPress: d.onShowActions,

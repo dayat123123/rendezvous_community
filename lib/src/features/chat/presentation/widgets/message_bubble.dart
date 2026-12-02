@@ -967,10 +967,8 @@ class _DefaultReactionPicker extends StatelessWidget {
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    color: emoji == details.selected ? style.accentMuted : null,
-                    border: emoji == details.selected
-                        ? Border.all(color: style.accent.withValues(alpha: 0.4), width: style.borderWidth)
-                        : null,
+                    color: emoji == details.selected ? style.selectionFill : null,
+                    border: emoji == details.selected ? Border.fromBorderSide(style.selectionSide) : null,
                   ),
                   child: Center(
                     child: Text(emoji, style: TextStyle(fontSize: 20, height: 1, color: style.textPrimary)),
@@ -1020,12 +1018,9 @@ class _DefaultReactionChips extends StatelessWidget {
       children: [
         for (final r in details.reactions)
           Material(
-            color: r.mine ? style.accentMuted : style.surface,
+            color: r.mine ? style.selectionFill : style.surface,
             shape: StadiumBorder(
-              side: BorderSide(
-                color: r.mine ? style.accent.withValues(alpha: 0.5) : style.border,
-                width: style.borderWidth,
-              ),
+              side: BorderSide(color: r.mine ? style.accent : style.border, width: style.borderWidth),
             ),
             child: InkWell(
               customBorder: const StadiumBorder(),
@@ -1038,7 +1033,7 @@ class _DefaultReactionChips extends StatelessWidget {
                     widthFactor: 1,
                     child: Text(
                       '${r.emoji} ${r.count}',
-                      style: label.copyWith(color: r.mine ? style.accent : style.textPrimary),
+                      style: r.mine ? style.selectionLabel(label) : label.copyWith(color: style.textPrimary),
                     ),
                   ),
                 ),

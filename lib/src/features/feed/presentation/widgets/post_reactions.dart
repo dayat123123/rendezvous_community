@@ -75,10 +75,8 @@ class CommunityReactionPicker extends StatelessWidget {
                     child: DecoratedBox(
                       decoration: BoxDecoration(
                         shape: BoxShape.circle,
-                        color: emoji == current ? style.accentMuted : null,
-                        border: emoji == current
-                            ? Border.all(color: style.accent.withValues(alpha: 0.4), width: style.borderWidth)
-                            : null,
+                        color: emoji == current ? style.selectionFill : null,
+                        border: emoji == current ? Border.fromBorderSide(style.selectionSide) : null,
                       ),
                       child: Center(
                         child: Text(emoji, style: TextStyle(fontSize: 20, height: 1, color: style.textPrimary)),

@@ -34,6 +34,9 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     this.menuItemRadius = 0,
     this.menuAnimation,
     this.icons = const CommunityIcons(),
+    this.selectedFill,
+    this.selectedWeight = FontWeight.w600,
+    this.menuSelectedFill,
   });
 
   factory CommunityStyle.fallback(ThemeData theme) {
@@ -107,6 +110,15 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
   final double menuItemRadius;
   final AnimationStyle? menuAnimation;
   final CommunityIcons icons;
+  final Color? selectedFill;
+  final FontWeight selectedWeight;
+  final Color? menuSelectedFill;
+
+  Color get selectionFill => selectedFill ?? accentMuted;
+
+  BorderSide get selectionSide => BorderSide(color: accent, width: borderWidth);
+
+  TextStyle selectionLabel(TextStyle base) => base.copyWith(color: accent, fontWeight: selectedWeight);
 
   double get sectionGap => spacing.sm;
 
@@ -172,6 +184,9 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     double? menuItemRadius,
     AnimationStyle? menuAnimation,
     CommunityIcons? icons,
+    Color? selectedFill,
+    FontWeight? selectedWeight,
+    Color? menuSelectedFill,
   }) => CommunityStyle(
     background: background ?? this.background,
     surface: surface ?? this.surface,
@@ -200,6 +215,9 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     menuItemRadius: menuItemRadius ?? this.menuItemRadius,
     menuAnimation: menuAnimation ?? this.menuAnimation,
     icons: icons ?? this.icons,
+    selectedFill: selectedFill ?? this.selectedFill,
+    selectedWeight: selectedWeight ?? this.selectedWeight,
+    menuSelectedFill: menuSelectedFill ?? this.menuSelectedFill,
   );
 
   @override
@@ -234,6 +252,9 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
       menuItemRadius: lerpDouble(menuItemRadius, other.menuItemRadius, t)!,
       menuAnimation: t < 0.5 ? menuAnimation : other.menuAnimation,
       icons: icons.lerp(other.icons, t),
+      selectedFill: Color.lerp(selectedFill, other.selectedFill, t),
+      selectedWeight: t < 0.5 ? selectedWeight : other.selectedWeight,
+      menuSelectedFill: Color.lerp(menuSelectedFill, other.menuSelectedFill, t),
     );
   }
 }
