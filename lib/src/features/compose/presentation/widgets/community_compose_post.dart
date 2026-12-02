@@ -282,13 +282,13 @@ class _ComposeViewState extends State<_ComposeView> {
   }
 
   Future<void> _pickImage() async {
-    const group = XTypeGroup(
-      label: 'images',
+    final group = XTypeGroup(
+      label: context.communityL10n.attachmentGroupImages,
       extensions: ['jpg', 'jpeg', 'png', 'webp', 'gif'],
       mimeTypes: ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
       uniformTypeIdentifiers: ['public.image'],
     );
-    final file = await openFile(acceptedTypeGroups: const [group]);
+    final file = await openFile(acceptedTypeGroups: [group]);
     if (file == null || !mounted) return;
     final bytes = await file.readAsBytes();
     if (!mounted) return;

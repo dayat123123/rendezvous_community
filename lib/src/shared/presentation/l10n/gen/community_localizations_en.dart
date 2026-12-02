@@ -4203,4 +4203,68 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
 
   @override
   String get errorPriceAlertNotFound => 'Alert not found.';
+
+  @override
+  String errorAlertAlreadyMetPrice(String code, String price) {
+    return '$code is at $price now, so this alert is already met.';
+  }
+
+  @override
+  String errorAlertAlreadyMetMove(String code, String change) {
+    return '$code has already moved $change today, so this alert is already met.';
+  }
+
+  @override
+  String get errorRiskOutdated => 'The risk statement was updated. Read it again before continuing.';
+
+  @override
+  String get errorTermsOutdated => 'The Terms & Conditions were updated. Read them again before continuing.';
+
+  @override
+  String get errorCannotSubscribe => 'You can\'t subscribe to this trader right now.';
+
+  @override
+  String get errorSubscriptionNotFound => 'Subscription not found.';
+
+  @override
+  String get errorNotEligible => 'You don\'t meet the requirements for this yet.';
+
+  @override
+  String get errorAlreadyApplied => 'Your application or participation is still in progress.';
+
+  @override
+  String get errorConfirmationRequired => 'This change needs your confirmation first.';
+
+  @override
+  String get errorCommentNotFound => 'Comment not found.';
+
+  @override
+  String notifIdeaResult(String code, String status) {
+    return '$code idea: $status';
+  }
+
+  @override
+  String notifIdeaMove(String change) {
+    return 'Price $change from the reference price.';
+  }
+
+  @override
+  String notifIdeaMoveDays(int days, String change) {
+    return 'After $days trading days, price $change from the reference price.';
+  }
+
+  @override
+  String get notifAppealSanctionLifted => 'Your sanction has been lifted.';
+
+  @override
+  String get notifAppealContentRestored => 'Your content has been restored.';
+
+  @override
+  String get notifAppealUpheld => 'The moderation decision stands.';
+
+  @override
+  String get tradeShareCheckOther => 'Other requirement';
+
+  @override
+  String get supportKindOther => 'sensitive data';
 }

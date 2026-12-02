@@ -110,7 +110,7 @@ class _AttachmentTileState extends State<_AttachmentTile> {
         HelpAttachmentKind.image => l10n.helpAttachmentImage,
         HelpAttachmentKind.video => l10n.video,
       },
-      sizeLabel: documentSize(a.size),
+      sizeLabel: documentSize(a.size, locale: l10n.localeName),
       semanticLabel: l10n.helpAttachmentOpen(a.name),
       preview: a.kind == HelpAttachmentKind.image ? _Thumbnail(attachment: a) : null,
       opening: _opening,

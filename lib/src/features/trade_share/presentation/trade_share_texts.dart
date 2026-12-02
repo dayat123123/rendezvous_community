@@ -44,7 +44,7 @@ extension TradeShareTexts on CommunityLocalizations {
     TradeShareCheckCode.cooldown => tradeShareCheckCooldown,
     TradeShareCheckCode.linkedAccount => tradeShareCheckAccount,
     TradeShareCheckCode.termsAvailable => tradeShareCheckTerms,
-    _ => code,
+    _ => tradeShareCheckOther,
   };
 
   String? tradeCheckHint(String code, {DateTime? cooldownUntil, CommunityHost? host}) => switch (code) {

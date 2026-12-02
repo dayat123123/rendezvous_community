@@ -113,7 +113,7 @@ void main() {
       expect(find.text('Laporan Tahunan 2025.pdf'), findsOneWidget);
       expect(find.text('PDF · 117 KB'), findsOneWidget);
       expect(find.text('Data.xlsx'), findsOneWidget);
-      expect(find.textContaining('2.3 MB'), findsOneWidget);
+      expect(find.textContaining('2,3 MB'), findsOneWidget);
       expect(find.textContaining('Laporan tahunan sudah terbit.'), findsOneWidget);
     });
 

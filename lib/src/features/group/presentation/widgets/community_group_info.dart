@@ -93,7 +93,7 @@ class _GroupInfoView extends StatelessWidget {
           hasPhoto: hasPhoto,
           busy: state.busy,
           onEditInfo: state.canEditInfo ? () => _editInfo(context, room) : null,
-          onChangePhoto: state.canEditInfo ? () => _pickPhoto(cubit) : null,
+          onChangePhoto: state.canEditInfo ? () => _pickPhoto(cubit, context.communityL10n) : null,
           onRemovePhoto: state.canEditInfo && hasPhoto ? cubit.removePhoto : null,
           editInfoLabel: l10n.groupEditInfo,
           changePhotoLabel: l10n.groupChangePhoto,
@@ -160,9 +160,9 @@ class _GroupInfoView extends StatelessWidget {
     }
   }
 
-  Future<void> _pickPhoto(GroupInfoCubit cubit) async {
-    const group = XTypeGroup(label: 'images', extensions: ['jpg', 'jpeg', 'png', 'webp']);
-    final file = await openFile(acceptedTypeGroups: const [group]);
+  Future<void> _pickPhoto(GroupInfoCubit cubit, CommunityLocalizations l10n) async {
+    final group = XTypeGroup(label: l10n.attachmentGroupImages, extensions: const ['jpg', 'jpeg', 'png', 'webp']);
+    final file = await openFile(acceptedTypeGroups: [group]);
     if (file == null) return;
     await cubit.changePhoto(await file.readAsBytes(), mimeFromName(file.name, file.mimeType));
   }

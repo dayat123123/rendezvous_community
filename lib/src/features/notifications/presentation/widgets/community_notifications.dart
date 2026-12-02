@@ -10,6 +10,8 @@ import 'package:rendezvous_community/src/features/appeals/presentation/widgets/c
 import 'package:rendezvous_community/src/features/chat/presentation/widgets/room_moderation.dart'
     show roomModerationTime;
 import 'package:rendezvous_community/src/features/feed/domain/entities/post.dart';
+import 'package:rendezvous_community/src/features/idea/domain/entities/post_idea.dart';
+import 'package:rendezvous_community/src/features/idea/presentation/widgets/post_idea_card.dart';
 import 'package:rendezvous_community/src/features/notices/domain/entities/community_notice.dart';
 import 'package:rendezvous_community/src/features/notices/presentation/community_notice_page.dart';
 import 'package:rendezvous_community/src/features/notifications/domain/entities/app_notification.dart';
@@ -221,7 +223,7 @@ String notificationTradeShareTitle(CommunityLocalizations l10n, AppNotification 
       'auto_resumed' => l10n.notifTradeAutoResumed,
       'subscription_request' => l10n.notifTradeRequest(name),
       'subscription_approved' => l10n.notifTradeRequestApproved(name),
-      _ => n.title ?? l10n.notifTradeUpdate,
+      _ => n.localizedTitle(_language(l10n)) ?? l10n.notifTradeUpdate,
     };
 
 String? notificationTradeShareBody(CommunityLocalizations l10n, AppNotification n) => switch (n.tradeAction) {
@@ -229,8 +231,43 @@ String? notificationTradeShareBody(CommunityLocalizations l10n, AppNotification 
   'auto_paused' => l10n.notifTradeAutoPausedBody,
   'auto_resumed' => l10n.notifTradeAutoResumedBody,
   'subscription_request' => l10n.notifTradeRequestBody,
-  'rejected' || 'suspended' || 'revoked' => n.tradeReason ?? n.body,
-  _ => n.body,
+  'rejected' || 'suspended' || 'revoked' => n.tradeReason ?? n.localizedBody(_language(l10n)),
+  _ => n.localizedBody(_language(l10n)),
+};
+
+String _language(CommunityLocalizations l10n) => l10n.localeName.split('_').first;
+
+String notificationIdeaTitle(CommunityLocalizations l10n, AppNotification n) {
+  final status = IdeaStatus.parse(n.payload['status'] as String?);
+  final code = n.stockCode;
+  if (status != null && code != null && code.isNotEmpty) {
+    return l10n.notifIdeaResult('\$$code', l10n.ideaStatusLabel(status));
+  }
+  return n.localizedTitle(_language(l10n)) ?? l10n.notifTypeIdea;
+}
+
+String? notificationIdeaBody(CommunityLocalizations l10n, AppNotification n) {
+  final status = IdeaStatus.parse(n.payload['status'] as String?);
+  if (status == IdeaStatus.voided) {
+    final reason = l10n.ideaVoidReason(n.payload['void_reason'] as String? ?? '');
+    if (reason.isNotEmpty) return reason;
+  }
+  final change = n.payload['change_pct'];
+  if (status != null && status != IdeaStatus.voided && change is num) {
+    final move = l10n.ideaPercent(change.toDouble());
+    final days = n.payload['days_used'];
+    return status == IdeaStatus.expired && days is num
+        ? l10n.notifIdeaMoveDays(days.toInt(), move)
+        : l10n.notifIdeaMove(move);
+  }
+  return n.localizedBody(_language(l10n));
+}
+
+String? notificationAppealBody(CommunityLocalizations l10n, AppNotification n) => switch (n.appealStatus) {
+  'accepted' when n.targetType == 'sanction' => l10n.notifAppealSanctionLifted,
+  'accepted' => l10n.notifAppealContentRestored,
+  'rejected' => l10n.notifAppealUpheld,
+  _ => n.localizedBody(_language(l10n)),
 };
 
 class _NotificationFilter extends StatefulWidget {
@@ -593,7 +630,8 @@ class _NotificationTile extends StatelessWidget {
       ),
       NotificationType.mention => l10n.notifMention(name),
       NotificationType.quote => l10n.notifQuotedPost(names),
-      NotificationType.idea => n.eventCount > 1 ? l10n.notifIdeasFinished(n.eventCount) : n.title ?? l10n.notifTypeIdea,
+      NotificationType.idea =>
+        n.eventCount > 1 ? l10n.notifIdeasFinished(n.eventCount) : notificationIdeaTitle(l10n, n),
       NotificationType.priceAlert => n.localizedTitle(language) ?? l10n.notifTypePriceAlert,
       NotificationType.like when n.targetType == 'post' => switch (n.reactionEmoji) {
         final String emoji when emoji != postLikeReaction => l10n.notifReactedPost(names, emoji),
@@ -603,13 +641,14 @@ class _NotificationTile extends StatelessWidget {
       NotificationType.like => l10n.notifLike(name, n.actorCount < 1 ? 1 : n.actorCount, n.otherActors),
       NotificationType.follow => l10n.notifFollowedYou(names),
       NotificationType.message => l10n.notifMessage(name, n.eventCount),
-      NotificationType.announcement => n.title ?? l10n.notifAnnouncement(name),
+      NotificationType.announcement => n.localizedTitle(language) ?? l10n.notifAnnouncement(name),
       NotificationType.appeal => n.appealStatus == 'accepted' ? l10n.notifAppealAccepted : l10n.notifAppealRejected,
       NotificationType.followedPost =>
         n.eventCount > 1 ? l10n.notifFollowedPostMany(name, n.eventCount) : l10n.notifFollowedPost(name),
       NotificationType.watchlistDigest => l10n.notifWatchlistDigest,
       NotificationType.moderation => notificationModerationTitle(l10n, n),
-      NotificationType.tradeActivity => activityText?.title ?? n.title ?? l10n.notifTypeTradeActivity,
+      NotificationType.tradeActivity =>
+        activityText?.title ?? n.localizedTitle(language) ?? l10n.notifTypeTradeActivity,
       NotificationType.tradeShare => notificationTradeShareTitle(l10n, n, name),
     };
     final icon = switch (n.type) {
@@ -635,17 +674,17 @@ class _NotificationTile extends StatelessWidget {
       NotificationType.tradeShare => n.tradeAction == 'subscription_request' ? icons.tradeBell : icons.tradeShare,
     };
     final snippet = switch (n.type) {
-      NotificationType.announcement => n.body,
-      NotificationType.appeal => n.note ?? n.body,
+      NotificationType.announcement => n.localizedBody(language),
+      NotificationType.appeal => n.note ?? notificationAppealBody(l10n, n),
       NotificationType.watchlistDigest => notificationDigestText(l10n, n),
       NotificationType.moderation when n.isRoomMute => roomMuteNotificationText(l10n, n),
       NotificationType.moderation => [
         if ((n.excerpt ?? '').isNotEmpty) n.excerpt!,
         n.appealable ? l10n.notifModerationAppealable : l10n.notifModerationAppealed,
       ].join('\n'),
-      NotificationType.tradeActivity => activityText?.body ?? n.body,
+      NotificationType.tradeActivity => activityText?.body ?? n.localizedBody(language),
       NotificationType.tradeShare => notificationTradeShareBody(l10n, n),
-      NotificationType.idea => n.eventCount > 1 ? null : n.body,
+      NotificationType.idea => n.eventCount > 1 ? null : notificationIdeaBody(l10n, n),
       NotificationType.priceAlert => n.localizedBody(language),
       _ => n.snippet,
     };

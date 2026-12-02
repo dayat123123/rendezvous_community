@@ -171,7 +171,7 @@ class _VideoTileState extends State<_VideoTile> {
       attachment: a,
       name: _name(l10n),
       durationLabel: duration,
-      sizeLabel: documentSize(a.size),
+      sizeLabel: documentSize(a.size, locale: context.communityL10n.localeName),
       color: widget.color,
       playsInApp: widget.playsInApp,
       opening: _opening,

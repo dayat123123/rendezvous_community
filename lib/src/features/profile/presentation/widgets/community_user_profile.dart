@@ -288,8 +288,11 @@ class _ProfileHeader extends StatelessWidget {
             children: [
               TextButton.icon(
                 onPressed: () async {
-                  const group = XTypeGroup(label: 'images', extensions: ['jpg', 'jpeg', 'png', 'webp']);
-                  final file = await openFile(acceptedTypeGroups: const [group]);
+                  final group = XTypeGroup(
+                    label: l10n.attachmentGroupImages,
+                    extensions: const ['jpg', 'jpeg', 'png', 'webp'],
+                  );
+                  final file = await openFile(acceptedTypeGroups: [group]);
                   if (file == null) return;
                   await cubit.changeAvatar(await file.readAsBytes(), mimeFromName(file.name, file.mimeType));
                 },

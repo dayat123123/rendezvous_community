@@ -180,7 +180,7 @@ void main() {
       await tester.tap(find.text('Jam tenang'));
       await tester.pumpAndSettle();
       expect(features.notificationPreferences.updates.single.$2!.enabled, isTrue);
-      expect(find.text('Mulai 22:00'), findsOneWidget);
+      expect(find.text('Mulai 22.00'), findsOneWidget);
     });
   });
 

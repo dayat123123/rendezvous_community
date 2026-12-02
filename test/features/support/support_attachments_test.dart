@@ -257,7 +257,7 @@ void main() {
       expect(find.text('PDF · 178 KB'), findsOneWidget);
       expect(find.text('Word · 23 KB'), findsOneWidget);
       expect(find.text('Excel · 50 KB'), findsOneWidget);
-      expect(find.text('PowerPoint · 2.3 MB'), findsOneWidget);
+      expect(find.text('PowerPoint · 2,3 MB'), findsOneWidget);
       expect(find.text('CSV · 900 B'), findsOneWidget);
       expect(find.text('Teks · 2 KB'), findsOneWidget);
       for (final icon in [
@@ -326,7 +326,7 @@ void main() {
       await tester.pump();
 
       expect(find.text('0:42'), findsOneWidget);
-      expect(find.text('3.2 MB'), findsOneWidget);
+      expect(find.text('3,2 MB'), findsOneWidget);
       expect(find.byIcon(Icons.play_arrow_rounded), findsOneWidget);
 
       await tester.tap(find.bySemanticsLabel('Putar video 0:42'));

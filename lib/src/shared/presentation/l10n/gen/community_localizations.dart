@@ -7369,6 +7369,114 @@ abstract class CommunityLocalizations {
   /// In id, this message translates to:
   /// **'Alert tidak ditemukan.'**
   String get errorPriceAlertNotFound;
+
+  /// No description provided for @errorAlertAlreadyMetPrice.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga {code} sekarang {price}, kondisi alert sudah terpenuhi.'**
+  String errorAlertAlreadyMetPrice(String code, String price);
+
+  /// No description provided for @errorAlertAlreadyMetMove.
+  ///
+  /// In id, this message translates to:
+  /// **'{code} sudah bergerak {change} hari ini, kondisi alert sudah terpenuhi.'**
+  String errorAlertAlreadyMetMove(String code, String change);
+
+  /// No description provided for @errorRiskOutdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Pernyataan risiko sudah diperbarui. Baca ulang sebelum melanjutkan.'**
+  String get errorRiskOutdated;
+
+  /// No description provided for @errorTermsOutdated.
+  ///
+  /// In id, this message translates to:
+  /// **'Syarat & Ketentuan sudah diperbarui. Baca ulang sebelum melanjutkan.'**
+  String get errorTermsOutdated;
+
+  /// No description provided for @errorCannotSubscribe.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda belum bisa berlangganan trader ini.'**
+  String get errorCannotSubscribe;
+
+  /// No description provided for @errorSubscriptionNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Langganan tidak ditemukan.'**
+  String get errorSubscriptionNotFound;
+
+  /// No description provided for @errorNotEligible.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda belum memenuhi syarat untuk ini.'**
+  String get errorNotEligible;
+
+  /// No description provided for @errorAlreadyApplied.
+  ///
+  /// In id, this message translates to:
+  /// **'Pengajuan atau keikutsertaan Anda masih berjalan.'**
+  String get errorAlreadyApplied;
+
+  /// No description provided for @errorConfirmationRequired.
+  ///
+  /// In id, this message translates to:
+  /// **'Perubahan ini perlu dikonfirmasi dulu.'**
+  String get errorConfirmationRequired;
+
+  /// No description provided for @errorCommentNotFound.
+  ///
+  /// In id, this message translates to:
+  /// **'Komentar tidak ditemukan.'**
+  String get errorCommentNotFound;
+
+  /// No description provided for @notifIdeaResult.
+  ///
+  /// In id, this message translates to:
+  /// **'Ide {code}: {status}'**
+  String notifIdeaResult(String code, String status);
+
+  /// No description provided for @notifIdeaMove.
+  ///
+  /// In id, this message translates to:
+  /// **'Harga {change} dari harga acuan.'**
+  String notifIdeaMove(String change);
+
+  /// No description provided for @notifIdeaMoveDays.
+  ///
+  /// In id, this message translates to:
+  /// **'Setelah {days} hari bursa, harga {change} dari harga acuan.'**
+  String notifIdeaMoveDays(int days, String change);
+
+  /// No description provided for @notifAppealSanctionLifted.
+  ///
+  /// In id, this message translates to:
+  /// **'Sanksi Anda telah dicabut.'**
+  String get notifAppealSanctionLifted;
+
+  /// No description provided for @notifAppealContentRestored.
+  ///
+  /// In id, this message translates to:
+  /// **'Konten Anda telah dipulihkan.'**
+  String get notifAppealContentRestored;
+
+  /// No description provided for @notifAppealUpheld.
+  ///
+  /// In id, this message translates to:
+  /// **'Keputusan moderasi tetap berlaku.'**
+  String get notifAppealUpheld;
+
+  /// No description provided for @tradeShareCheckOther.
+  ///
+  /// In id, this message translates to:
+  /// **'Syarat lainnya'**
+  String get tradeShareCheckOther;
+
+  /// No description provided for @supportKindOther.
+  ///
+  /// In id, this message translates to:
+  /// **'data sensitif'**
+  String get supportKindOther;
 }
 
 class _CommunityLocalizationsDelegate extends LocalizationsDelegate<CommunityLocalizations> {

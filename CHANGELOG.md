@@ -1,3 +1,14 @@
+## 2.9.2
+
+* **Teks dari server tidak lagi tampil dalam bahasa yang salah.**
+  * `alert_already_met` kini selalu memakai teks library sesuai bahasa aplikasi. Bila server (migrasi `0224`) mengirim `details` berupa JSON `{"stock_code","price"}` atau `{"stock_code","change_pct"}`, kode saham dan harga atau persennya ikut ditampilkan dengan format angka bahasa aplikasi. Kalimat lama dari server diabaikan. Helper baru `errorDetails(String?)` membaca JSON di `details`.
+  * Kode galat yang sebelumnya jatuh ke teks umum kini punya teks sendiri: `risk_outdated`, `terms_outdated`, `cannot_subscribe`, `subscription_not_found`, `not_eligible`, `already_applied`, `confirmation_required`, `comment_not_found`.
+  * Notifikasi ide dibangun dari kodenya (`stock_code`, `status`, `void_reason`, `change_pct`, dan `days_used` bila ada) lewat `notificationIdeaTitle` dan `notificationIdeaBody`. Notifikasi banding memakai `notificationAppealBody` dari `status` dan `target_type`. Teks server hanya dipakai bila kodenya tidak ada.
+  * Judul dan isi pengumuman, aktivitas trade, dan berbagi trade kini membaca `{id,en}` sesuai bahasa aplikasi (`localizedTitle` dan `localizedBody`), tidak hanya string.
+  * Syarat Berbagi Trade dan jenis data sensitif support yang belum dikenal kini tampil sebagai "Syarat lainnya" dan "data sensitif", bukan kode mentah.
+* Format angka dan jam mengikuti bahasa aplikasi: ukuran file (`documentSize`, `attachmentLimitLabel` menerima `locale:`), persen pertumbuhan trending (`formatGrowth(locale:)`), dan jam tenang notifikasi. Tanpa `locale` hasilnya sama seperti sebelumnya.
+* Label filter berkas di dialog pilih gambar (foto grup, avatar, gambar postingan) kini memakai teks terjemahan.
+
 ## 2.9.1
 
 * Token baru `CommunityStyle.selectedBorderColor` dan `selectedLabelColor` (bawaan `accent`). `selectionSide` dan `selectionLabel` memakainya, jadi host bisa membuat keadaan terpilih netral (misalnya abu) tanpa warna aksen. Border chip jumlah reaksi pesan kini juga lewat `selectionSide`.

@@ -97,7 +97,7 @@ void main() {
         ..saveError = const CommunityException(
           CommunityErrorKind.invalidInput,
           code: 'alert_already_met',
-          message: r'Harga $BBCA sekarang 10.500, kondisi alert sudah terpenuhi',
+          message: '{"stock_code":"BBCA","price":10500}',
         );
       final cubit = PriceAlertFormCubit(repository, stockCode: 'BBCA');
       addTearDown(cubit.close);
@@ -107,7 +107,7 @@ void main() {
       expect(await cubit.save(), isNull);
       expect(cubit.state.saving, isFalse);
       expect(cubit.state.errorId, 1);
-      expect(_id.errorMessage(cubit.state.error!), r'Harga $BBCA sekarang 10.500, kondisi alert sudah terpenuhi');
+      expect(_id.errorMessage(cubit.state.error!), r'Harga $BBCA sekarang 10.500, kondisi alert sudah terpenuhi.');
 
       cubit.setTarget(10750);
       expect(cubit.state.error, isNull);
