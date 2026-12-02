@@ -74,4 +74,15 @@ void main() {
     expect(chip.side, style.selectionSide);
     expect(chip.labelStyle!.fontWeight, FontWeight.w800);
   });
+
+  test('selection border and label colors can be neutral', () {
+    final base = CommunityStyle.fallback(ThemeData());
+    const grey = Color(0x73000000);
+    const ink = Color(0xFF111111);
+    final neutral = base.copyWith(selectedBorderColor: grey, selectedLabelColor: ink);
+    expect(neutral.selectionSide, BorderSide(color: grey, width: base.borderWidth));
+    expect(neutral.selectionLabel(const TextStyle()).color, ink);
+    expect(neutral.lerp(neutral, 0.5).selectedBorderColor, grey);
+    expect(base.selectionSide.color, base.accent);
+  });
 }

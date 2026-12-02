@@ -37,6 +37,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     this.selectedFill,
     this.selectedWeight = FontWeight.w600,
     this.menuSelectedFill,
+    this.selectedBorderColor,
+    this.selectedLabelColor,
   });
 
   factory CommunityStyle.fallback(ThemeData theme) {
@@ -113,12 +115,15 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
   final Color? selectedFill;
   final FontWeight selectedWeight;
   final Color? menuSelectedFill;
+  final Color? selectedBorderColor;
+  final Color? selectedLabelColor;
 
   Color get selectionFill => selectedFill ?? accentMuted;
 
-  BorderSide get selectionSide => BorderSide(color: accent, width: borderWidth);
+  BorderSide get selectionSide => BorderSide(color: selectedBorderColor ?? accent, width: borderWidth);
 
-  TextStyle selectionLabel(TextStyle base) => base.copyWith(color: accent, fontWeight: selectedWeight);
+  TextStyle selectionLabel(TextStyle base) =>
+      base.copyWith(color: selectedLabelColor ?? accent, fontWeight: selectedWeight);
 
   double get sectionGap => spacing.sm;
 
@@ -187,6 +192,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     Color? selectedFill,
     FontWeight? selectedWeight,
     Color? menuSelectedFill,
+    Color? selectedBorderColor,
+    Color? selectedLabelColor,
   }) => CommunityStyle(
     background: background ?? this.background,
     surface: surface ?? this.surface,
@@ -218,6 +225,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
     selectedFill: selectedFill ?? this.selectedFill,
     selectedWeight: selectedWeight ?? this.selectedWeight,
     menuSelectedFill: menuSelectedFill ?? this.menuSelectedFill,
+    selectedBorderColor: selectedBorderColor ?? this.selectedBorderColor,
+    selectedLabelColor: selectedLabelColor ?? this.selectedLabelColor,
   );
 
   @override
@@ -255,6 +264,8 @@ class CommunityStyle extends ThemeExtension<CommunityStyle> {
       selectedFill: Color.lerp(selectedFill, other.selectedFill, t),
       selectedWeight: t < 0.5 ? selectedWeight : other.selectedWeight,
       menuSelectedFill: Color.lerp(menuSelectedFill, other.menuSelectedFill, t),
+      selectedBorderColor: Color.lerp(selectedBorderColor, other.selectedBorderColor, t),
+      selectedLabelColor: Color.lerp(selectedLabelColor, other.selectedLabelColor, t),
     );
   }
 }

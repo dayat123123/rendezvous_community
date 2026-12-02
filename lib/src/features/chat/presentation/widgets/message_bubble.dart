@@ -1019,9 +1019,7 @@ class _DefaultReactionChips extends StatelessWidget {
         for (final r in details.reactions)
           Material(
             color: r.mine ? style.selectionFill : style.surface,
-            shape: StadiumBorder(
-              side: BorderSide(color: r.mine ? style.accent : style.border, width: style.borderWidth),
-            ),
+            shape: StadiumBorder(side: r.mine ? style.selectionSide : style.borderSide),
             child: InkWell(
               customBorder: const StadiumBorder(),
               onTap: onReact == null ? null : () => onReact(r.emoji),
