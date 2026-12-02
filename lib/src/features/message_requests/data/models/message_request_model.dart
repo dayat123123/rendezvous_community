@@ -17,6 +17,7 @@ abstract class MessageRequestModel with _$MessageRequestModel {
     @Default(0) int messageCount,
     @Default(false) bool hasImage,
     String? lastMessagePreview,
+    String? lastMessageKind,
     DateTime? lastMessageAt,
     required DateTime createdAt,
   }) = _MessageRequestModel;
@@ -37,6 +38,7 @@ abstract class MessageRequestModel with _$MessageRequestModel {
     messageCount: messageCount,
     hasImage: hasImage,
     lastMessagePreview: lastMessagePreview,
+    lastMessageKind: lastMessageKind,
     lastMessageAt: lastMessageAt,
     createdAt: createdAt,
   );

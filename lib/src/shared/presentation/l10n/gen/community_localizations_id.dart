@@ -4236,4 +4236,106 @@ class CommunityLocalizationsId extends CommunityLocalizations {
 
   @override
   String get supportKindOther => 'data sensitif';
+
+  @override
+  String get errorTooManyLinks => 'Terlalu banyak tautan dalam teks ini.';
+
+  @override
+  String errorTooManyLinksMax(int max) {
+    return 'Maksimal $max tautan dalam satu teks.';
+  }
+
+  @override
+  String get errorTooManyMentions => 'Terlalu banyak mention dalam teks ini.';
+
+  @override
+  String errorTooManyMentionsMax(int max) {
+    return 'Maksimal $max mention dalam satu teks.';
+  }
+
+  @override
+  String get errorTooManyStockTags => 'Terlalu banyak tag saham dalam teks ini.';
+
+  @override
+  String errorTooManyStockTagsMax(int max) {
+    return 'Maksimal $max tag saham dalam satu teks.';
+  }
+
+  @override
+  String get errorSubscriptionLimit => 'Batas langganan trader Anda sudah tercapai.';
+
+  @override
+  String errorSubscriptionLimitMax(int max) {
+    return 'Maksimal $max langganan trader.';
+  }
+
+  @override
+  String errorPriceAlertLimitMax(int max) {
+    return 'Maksimal $max alert aktif.';
+  }
+
+  @override
+  String errorPriceAlertStockLimitMax(int max) {
+    return 'Maksimal $max alert aktif untuk satu saham.';
+  }
+
+  @override
+  String errorPriceAlertStocksLimitMax(int max) {
+    return 'Alert bisa dipasang di maksimal $max saham.';
+  }
+
+  @override
+  String errorIdeaLimitMax(int max) {
+    return 'Maksimal $max ide aktif.';
+  }
+
+  @override
+  String errorIdeaFollowLimitMax(int max) {
+    return 'Anda bisa mengikuti maksimal $max ide.';
+  }
+
+  @override
+  String errorPinLimitMax(int max) {
+    return 'Maksimal $max chat bisa disematkan. Lepas sematan chat lain terlebih dahulu.';
+  }
+
+  @override
+  String errorTooManyTargetsMax(int max) {
+    return 'Maksimal $max tujuan untuk sekali kirim.';
+  }
+
+  @override
+  String errorQueryTooShortMin(int min) {
+    return 'Ketik minimal $min karakter.';
+  }
+
+  @override
+  String errorEditWindowExpiredMinutes(int minutes) {
+    return 'Hanya bisa diedit dalam $minutes menit setelah dikirim.';
+  }
+
+  @override
+  String errorEditWindowClosedMinutes(int minutes) {
+    return 'Pesan hanya bisa diedit dalam $minutes menit setelah dikirim.';
+  }
+
+  @override
+  String errorAttachmentTooLargeMax(String size) {
+    return 'Lampiran melebihi batas $size untuk chat ini.';
+  }
+
+  @override
+  String errorAttachmentTooLongMax(int seconds) {
+    return 'Durasi video maksimal $seconds detik. Kirim video yang lebih pendek.';
+  }
+
+  @override
+  String errorIdeaTargetAbove(String price) {
+    return 'Untuk ide bullish, target harus di atas harga terakhir ($price).';
+  }
+
+  @override
+  String errorIdeaTargetBelow(String price) {
+    return 'Untuk ide bearish, target harus di bawah harga terakhir ($price).';
+  }
 }

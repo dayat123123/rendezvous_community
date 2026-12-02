@@ -4267,4 +4267,190 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
 
   @override
   String get supportKindOther => 'sensitive data';
+
+  @override
+  String get errorTooManyLinks => 'This text has too many links.';
+
+  @override
+  String errorTooManyLinksMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can add up to $max links per text.',
+      one: 'You can add 1 link per text.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorTooManyMentions => 'This text mentions too many people.';
+
+  @override
+  String errorTooManyMentionsMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can mention up to $max people per text.',
+      one: 'You can mention 1 person per text.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorTooManyStockTags => 'This text tags too many stocks.';
+
+  @override
+  String errorTooManyStockTagsMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can tag up to $max stocks per text.',
+      one: 'You can tag 1 stock per text.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get errorSubscriptionLimit => 'You\'ve reached your trader subscription limit.';
+
+  @override
+  String errorSubscriptionLimitMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can subscribe to up to $max traders.',
+      one: 'You can subscribe to 1 trader.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorPriceAlertLimitMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can have up to $max active alerts.',
+      one: 'You can have 1 active alert.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorPriceAlertStockLimitMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can have up to $max active alerts per stock.',
+      one: 'You can have 1 active alert per stock.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorPriceAlertStocksLimitMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can set alerts on up to $max stocks.',
+      one: 'You can set alerts on 1 stock.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorIdeaLimitMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can have up to $max active ideas.',
+      one: 'You can have 1 active idea.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorIdeaFollowLimitMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can follow up to $max ideas.',
+      one: 'You can follow 1 idea.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorPinLimitMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can pin up to $max chats. Unpin another chat first.',
+      one: 'You can pin 1 chat. Unpin it first.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorTooManyTargetsMax(int max) {
+    String _temp0 = intl.Intl.pluralLogic(
+      max,
+      locale: localeName,
+      other: 'You can send to up to $max recipients at a time.',
+      one: 'You can send to 1 recipient at a time.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorQueryTooShortMin(int min) {
+    String _temp0 = intl.Intl.pluralLogic(
+      min,
+      locale: localeName,
+      other: 'Type at least $min characters.',
+      one: 'Type at least 1 character.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorEditWindowExpiredMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'This can only be edited within $minutes minutes of posting.',
+      one: 'This can only be edited within 1 minute of posting.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorEditWindowClosedMinutes(int minutes) {
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: 'Messages can only be edited within $minutes minutes of sending.',
+      one: 'Messages can only be edited within 1 minute of sending.',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String errorAttachmentTooLargeMax(String size) {
+    return 'The attachment is larger than the $size this chat allows.';
+  }
+
+  @override
+  String errorAttachmentTooLongMax(int seconds) {
+    return 'Videos can be up to $seconds seconds long. Send a shorter video.';
+  }
+
+  @override
+  String errorIdeaTargetAbove(String price) {
+    return 'For a bullish idea, the target must be above the last price ($price).';
+  }
+
+  @override
+  String errorIdeaTargetBelow(String price) {
+    return 'For a bearish idea, the target must be below the last price ($price).';
+  }
 }

@@ -7477,6 +7477,138 @@ abstract class CommunityLocalizations {
   /// In id, this message translates to:
   /// **'data sensitif'**
   String get supportKindOther;
+
+  /// No description provided for @errorTooManyLinks.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu banyak tautan dalam teks ini.'**
+  String get errorTooManyLinks;
+
+  /// No description provided for @errorTooManyLinksMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} tautan dalam satu teks.'**
+  String errorTooManyLinksMax(int max);
+
+  /// No description provided for @errorTooManyMentions.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu banyak mention dalam teks ini.'**
+  String get errorTooManyMentions;
+
+  /// No description provided for @errorTooManyMentionsMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} mention dalam satu teks.'**
+  String errorTooManyMentionsMax(int max);
+
+  /// No description provided for @errorTooManyStockTags.
+  ///
+  /// In id, this message translates to:
+  /// **'Terlalu banyak tag saham dalam teks ini.'**
+  String get errorTooManyStockTags;
+
+  /// No description provided for @errorTooManyStockTagsMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} tag saham dalam satu teks.'**
+  String errorTooManyStockTagsMax(int max);
+
+  /// No description provided for @errorSubscriptionLimit.
+  ///
+  /// In id, this message translates to:
+  /// **'Batas langganan trader Anda sudah tercapai.'**
+  String get errorSubscriptionLimit;
+
+  /// No description provided for @errorSubscriptionLimitMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} langganan trader.'**
+  String errorSubscriptionLimitMax(int max);
+
+  /// No description provided for @errorPriceAlertLimitMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} alert aktif.'**
+  String errorPriceAlertLimitMax(int max);
+
+  /// No description provided for @errorPriceAlertStockLimitMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} alert aktif untuk satu saham.'**
+  String errorPriceAlertStockLimitMax(int max);
+
+  /// No description provided for @errorPriceAlertStocksLimitMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Alert bisa dipasang di maksimal {max} saham.'**
+  String errorPriceAlertStocksLimitMax(int max);
+
+  /// No description provided for @errorIdeaLimitMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} ide aktif.'**
+  String errorIdeaLimitMax(int max);
+
+  /// No description provided for @errorIdeaFollowLimitMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Anda bisa mengikuti maksimal {max} ide.'**
+  String errorIdeaFollowLimitMax(int max);
+
+  /// No description provided for @errorPinLimitMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} chat bisa disematkan. Lepas sematan chat lain terlebih dahulu.'**
+  String errorPinLimitMax(int max);
+
+  /// No description provided for @errorTooManyTargetsMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Maksimal {max} tujuan untuk sekali kirim.'**
+  String errorTooManyTargetsMax(int max);
+
+  /// No description provided for @errorQueryTooShortMin.
+  ///
+  /// In id, this message translates to:
+  /// **'Ketik minimal {min} karakter.'**
+  String errorQueryTooShortMin(int min);
+
+  /// No description provided for @errorEditWindowExpiredMinutes.
+  ///
+  /// In id, this message translates to:
+  /// **'Hanya bisa diedit dalam {minutes} menit setelah dikirim.'**
+  String errorEditWindowExpiredMinutes(int minutes);
+
+  /// No description provided for @errorEditWindowClosedMinutes.
+  ///
+  /// In id, this message translates to:
+  /// **'Pesan hanya bisa diedit dalam {minutes} menit setelah dikirim.'**
+  String errorEditWindowClosedMinutes(int minutes);
+
+  /// No description provided for @errorAttachmentTooLargeMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Lampiran melebihi batas {size} untuk chat ini.'**
+  String errorAttachmentTooLargeMax(String size);
+
+  /// No description provided for @errorAttachmentTooLongMax.
+  ///
+  /// In id, this message translates to:
+  /// **'Durasi video maksimal {seconds} detik. Kirim video yang lebih pendek.'**
+  String errorAttachmentTooLongMax(int seconds);
+
+  /// No description provided for @errorIdeaTargetAbove.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk ide bullish, target harus di atas harga terakhir ({price}).'**
+  String errorIdeaTargetAbove(String price);
+
+  /// No description provided for @errorIdeaTargetBelow.
+  ///
+  /// In id, this message translates to:
+  /// **'Untuk ide bearish, target harus di bawah harga terakhir ({price}).'**
+  String errorIdeaTargetBelow(String price);
 }
 
 class _CommunityLocalizationsDelegate extends LocalizationsDelegate<CommunityLocalizations> {

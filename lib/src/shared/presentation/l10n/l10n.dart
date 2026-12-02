@@ -61,18 +61,18 @@ extension CommunityErrorText on CommunityLocalizations {
       'invalid_idea_draft' => ideaInvalidDraft,
       'idea_stock_mismatch' => errorIdeaStockMismatch,
       'invalid_idea_price' => errorInvalidIdeaPrice,
-      'invalid_idea_levels' => errorInvalidIdeaLevels,
+      'invalid_idea_levels' => ideaLevelsError(mapped.message),
       'idea_index_not_allowed' => errorIdeaIndexNotAllowed,
       'idea_stock_not_mentioned' => errorIdeaStockNotMentioned,
       'idea_new_account' => errorIdeaNewAccount,
       'idea_stock_excluded' => errorIdeaStockExcluded,
       'idea_special_board' => errorIdeaSpecialBoard,
       'idea_unknown_stock' => errorIdeaUnknownStock,
-      'idea_limit' => errorIdeaLimit,
+      'idea_limit' => _limit(mapped, 'max', errorIdeaLimitMax, errorIdeaLimit),
       'idea_not_found' => errorIdeaNotFound,
       'idea_own' => errorIdeaOwn,
       'idea_finished' => errorIdeaFinished,
-      'idea_follow_limit' => errorIdeaFollowLimit,
+      'idea_follow_limit' => _limit(mapped, 'max', errorIdeaFollowLimitMax, errorIdeaFollowLimit),
       'price_alerts_disabled' => errorPriceAlertsDisabled,
       'invalid_price_alert' ||
       'invalid_alert_stock' ||
@@ -95,9 +95,13 @@ extension CommunityErrorText on CommunityLocalizations {
       'already_applied' => errorAlreadyApplied,
       'confirmation_required' => errorConfirmationRequired,
       'comment_not_found' => errorCommentNotFound,
-      'price_alert_limit' => errorPriceAlertLimit,
-      'price_alert_stock_limit' => errorPriceAlertStockLimit,
-      'price_alert_stocks_limit' => errorPriceAlertStocksLimit,
+      'too_many_links' => _limit(mapped, 'max', errorTooManyLinksMax, errorTooManyLinks),
+      'too_many_mentions' => _limit(mapped, 'max', errorTooManyMentionsMax, errorTooManyMentions),
+      'too_many_stock_tags' => _limit(mapped, 'max', errorTooManyStockTagsMax, errorTooManyStockTags),
+      'subscription_limit' => _limit(mapped, 'max', errorSubscriptionLimitMax, errorSubscriptionLimit),
+      'price_alert_limit' => _limit(mapped, 'max', errorPriceAlertLimitMax, errorPriceAlertLimit),
+      'price_alert_stock_limit' => _limit(mapped, 'max', errorPriceAlertStockLimitMax, errorPriceAlertStockLimit),
+      'price_alert_stocks_limit' => _limit(mapped, 'max', errorPriceAlertStocksLimitMax, errorPriceAlertStocksLimit),
       'price_alert_not_found' => errorPriceAlertNotFound,
       'quoted_post_not_found' => errorQuotedPostNotFound,
       'quote_not_allowed' => errorQuoteNotAllowed,
@@ -107,8 +111,11 @@ extension CommunityErrorText on CommunityLocalizations {
       'invalid_comment_setting' => errorInvalidCommentSetting,
       'secret_request_blocked' => errorSecretRequestBlocked,
       'attachment_not_allowed' => errorAttachmentNotAllowed,
-      'attachment_too_large' => errorAttachmentTooLarge,
-      'attachment_too_long' => errorAttachmentTooLong,
+      'attachment_too_large' => switch (errorDetails(mapped.message)?['max_bytes']) {
+        final num bytes when bytes > 0 => errorAttachmentTooLargeMax(_megabytes(bytes)),
+        _ => errorAttachmentTooLarge,
+      },
+      'attachment_too_long' => _limit(mapped, 'max_seconds', errorAttachmentTooLongMax, errorAttachmentTooLong),
       'kind_disabled' => errorKindDisabled,
       'policy_unavailable' => errorPolicyUnavailable,
       'office_macro' => errorOfficeMacro,
@@ -147,13 +154,13 @@ extension CommunityErrorText on CommunityLocalizations {
       },
       'dm_not_allowed' => errorDmNotAllowed,
       'dm_request_limit' => errorDmRequestLimit,
-      'pin_limit' => errorPinLimit,
+      'pin_limit' => _limit(mapped, 'max', errorPinLimitMax, errorPinLimit),
       'official_no_dm' => errorOfficialNoDm,
       'group_admins_only' => errorGroupAdminsOnly,
       'group_admins_only_edit' => errorGroupAdminsOnlyEdit,
       'member_not_found' => errorGroupMemberNotFound,
       'social_disabled' => errorSocialDisabled,
-      'edit_window_expired' => errorEditWindowExpired,
+      'edit_window_expired' => _limit(mapped, 'minutes', errorEditWindowExpiredMinutes, errorEditWindowExpired),
       'poll_not_editable' => errorPollNotEditable,
       'image_blocked' => errorImageBlocked,
       'classifier_unavailable' || 'moderation_unavailable' => errorImageCheckUnavailable,
@@ -161,12 +168,12 @@ extension CommunityErrorText on CommunityLocalizations {
       'appeal_window_closed' => errorAppealWindowClosed,
       'appeal_not_allowed' => errorAppealNotAllowed,
       'invalid_reason' => errorAppealReason,
-      'query_too_short' => errorQueryTooShort,
+      'query_too_short' => _limit(mapped, 'min', errorQueryTooShortMin, errorQueryTooShort),
       'query_too_long' => errorQueryTooLong,
       'invalid_query' => errorHelpQuery,
       'article_not_found' => errorHelpArticleNotFound,
       'share_not_allowed' => errorShareNotAllowed,
-      'too_many_targets' => errorTooManyTargets,
+      'too_many_targets' => _limit(mapped, 'max', errorTooManyTargetsMax, errorTooManyTargets),
       'duplicate_target' => errorDuplicateTarget,
       'blocked' => errorBlockedTarget,
       'not_member' => errorNotMember,
@@ -184,7 +191,7 @@ extension CommunityErrorText on CommunityLocalizations {
       'not_group' => errorNotGroup,
       'support_message_locked' => errorSupportMessageLocked,
       'not_editable' => errorNotEditable,
-      'edit_window_closed' => errorEditWindowClosed,
+      'edit_window_closed' => _limit(mapped, 'minutes', errorEditWindowClosedMinutes, errorEditWindowClosed),
       'not_room_moderator' => errorNotRoomModerator,
       'room_moderator_suspended' => errorRoomModeratorSuspended,
       'protected_account' || 'moderator_target' || 'self_target' => errorRoomModTarget,
@@ -205,6 +212,26 @@ extension CommunityErrorText on CommunityLocalizations {
         CommunityErrorKind.unavailable => errorUnavailable,
         CommunityErrorKind.unknown => errorUnknown,
       },
+    };
+  }
+
+  String _limit(CommunityException error, String key, String Function(int) withValue, String fallback) =>
+      switch (errorDetails(error.message)?[key]) {
+        final num value when value > 0 => withValue(value.toInt()),
+        _ => fallback,
+      };
+
+  String _megabytes(num bytes) => '${NumberFormat('#,##0.#', localeName).format(bytes / (1024 * 1024))} MB';
+
+  String ideaLevelsError(String? details) {
+    final data = errorDetails(details);
+    final price = data?['last_price'];
+    if (price is! num) return errorInvalidIdeaLevels;
+    final text = NumberFormat.decimalPattern(localeName).format(price);
+    return switch (data?['direction']) {
+      'bullish' => errorIdeaTargetAbove(text),
+      'bearish' => errorIdeaTargetBelow(text),
+      _ => errorInvalidIdeaLevels,
     };
   }
 

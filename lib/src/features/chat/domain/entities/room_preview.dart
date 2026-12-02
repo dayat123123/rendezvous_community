@@ -4,6 +4,8 @@ class RoomPreview {
     this.lastMessageAt,
     this.lastMessagePreview,
     this.lastMessageSenderId,
+    this.lastMessageKind,
+    this.lastMessagePayload,
     this.unreadCount = 0,
   });
 
@@ -11,6 +13,8 @@ class RoomPreview {
   final DateTime? lastMessageAt;
   final String? lastMessagePreview;
   final String? lastMessageSenderId;
+  final String? lastMessageKind;
+  final Map<String, Object?>? lastMessagePayload;
   final int unreadCount;
 }
 
