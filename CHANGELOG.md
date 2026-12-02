@@ -1,3 +1,7 @@
+## 2.9.1
+
+* Token baru `CommunityStyle.selectedBorderColor` dan `selectedLabelColor` (bawaan `accent`). `selectionSide` dan `selectionLabel` memakainya, jadi host bisa membuat keadaan terpilih netral (misalnya abu) tanpa warna aksen. Border chip jumlah reaksi pesan kini juga lewat `selectionSide`.
+
 ## 2.9.0
 
 * **Token seleksi di `CommunityStyle`.** Semua keadaan terpilih bawaan kini mengambil warna dari satu tempat, jadi host cukup mengatur sekali.
