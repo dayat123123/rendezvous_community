@@ -175,29 +175,43 @@ CommunityPopupMenuItem<T> communityMenuItem<T>(
   final iconColor = danger ? style.danger : color ?? style.textSecondary;
   final leading = checked == null ? icon : (checked ? style.icons.check : null);
   final hasLeading = checked != null || icon != null;
+  final fill = checked == true ? style.menuSelectedFill : null;
+  final row = Row(
+    children: [
+      if (hasLeading) ...[
+        if (leading == null)
+          SizedBox.square(dimension: style.menuIconSize)
+        else
+          Icon(leading, size: style.menuIconSize, color: iconColor),
+        const SizedBox(width: communityMenuIconGap),
+      ],
+      Flexible(
+        child: Text(
+          label,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+          style: style.typography.body.copyWith(
+            fontSize: 12,
+            color: textColor,
+            fontWeight: checked == true ? style.selectedWeight : null,
+          ),
+        ),
+      ),
+    ],
+  );
   return CommunityPopupMenuItem<T>(
     key: key,
     value: value,
     enabled: enabled,
     height: style.menuItemHeight,
-    child: Row(
-      children: [
-        if (hasLeading) ...[
-          if (leading == null)
-            SizedBox.square(dimension: style.menuIconSize)
-          else
-            Icon(leading, size: style.menuIconSize, color: iconColor),
-          const SizedBox(width: communityMenuIconGap),
-        ],
-        Flexible(
-          child: Text(
-            label,
-            maxLines: 1,
-            overflow: TextOverflow.ellipsis,
-            style: style.typography.body.copyWith(fontSize: 12, color: textColor),
+    child: fill == null
+        ? row
+        : DecoratedBox(
+            decoration: BoxDecoration(color: fill, borderRadius: BorderRadius.circular(style.menuItemRadius)),
+            child: Padding(
+              padding: EdgeInsets.symmetric(horizontal: style.spacing.xs),
+              child: row,
+            ),
           ),
-        ),
-      ],
-    ),
   );
 }

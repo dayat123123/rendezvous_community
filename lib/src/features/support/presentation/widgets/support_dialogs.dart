@@ -145,16 +145,13 @@ class _DefaultSurveyReasons extends StatelessWidget {
               FilterChip(
                 label: Text(reason.label),
                 selected: d.selected.contains(reason.code),
-                selectedColor: style.accentMuted,
+                selectedColor: style.selectionFill,
                 backgroundColor: style.surface,
-                checkmarkColor: style.accent,
-                side: BorderSide(
-                  color: d.selected.contains(reason.code) ? style.accent : style.border,
-                  width: style.borderWidth,
-                ),
-                labelStyle: style.typography.label.copyWith(
-                  color: d.selected.contains(reason.code) ? style.accent : style.textPrimary,
-                ),
+                showCheckmark: false,
+                side: d.selected.contains(reason.code) ? style.selectionSide : style.borderSide,
+                labelStyle: d.selected.contains(reason.code)
+                    ? style.selectionLabel(style.typography.label)
+                    : style.typography.label.copyWith(color: style.textPrimary),
                 onSelected: (_) => d.onToggle(reason.code),
               ),
           ],

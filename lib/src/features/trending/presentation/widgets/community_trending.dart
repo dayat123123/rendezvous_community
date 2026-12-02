@@ -201,7 +201,7 @@ class _DefaultTrendingTabs extends StatelessWidget {
     final spacing = style.spacing;
     final onSelect = details.onSelect;
     final selectedColor = WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.selected) ? style.accentMuted : style.surface,
+      (states) => states.contains(WidgetState.selected) ? style.selectionFill : style.surface,
     );
     final foreground = WidgetStateProperty.resolveWith(
       (states) => states.contains(WidgetState.selected) ? style.accent : style.textSecondary,
@@ -234,14 +234,12 @@ class _DefaultTrendingTabs extends StatelessWidget {
                 selected: tab == details.selected,
                 showCheckmark: false,
                 backgroundColor: style.chip,
-                selectedColor: style.accentMuted,
-                labelStyle: style.typography.label.copyWith(
-                  color: tab == details.selected ? style.accent : style.onChip,
-                ),
+                selectedColor: style.selectionFill,
+                labelStyle: tab == details.selected
+                    ? style.selectionLabel(style.typography.label)
+                    : style.typography.label.copyWith(color: style.onChip),
                 shape: const StadiumBorder(),
-                side: tab == details.selected
-                    ? BorderSide(color: style.accent.withValues(alpha: 0.35), width: style.borderWidth)
-                    : style.borderSide,
+                side: tab == details.selected ? style.selectionSide : style.borderSide,
                 onSelected: (_) => onSelect(tab),
               ),
         ],

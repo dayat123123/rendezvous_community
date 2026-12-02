@@ -68,7 +68,7 @@ class _DefaultActionPill extends StatelessWidget {
     final side = active ? BorderSide(color: tint.withValues(alpha: 0.35), width: style.borderWidth) : style.borderSide;
     final buttonStyle = TextButton.styleFrom(
       foregroundColor: foreground,
-      backgroundColor: active ? (details.activeColor?.withValues(alpha: 0.10) ?? style.accentMuted) : style.pill,
+      backgroundColor: active ? (details.activeColor?.withValues(alpha: 0.10) ?? style.selectionFill) : style.pill,
       disabledForegroundColor: style.textTertiary,
       disabledBackgroundColor: style.pill,
       textStyle: style.typography.label,

@@ -38,16 +38,16 @@ class _DefaultTag extends StatelessWidget {
       selected: selected,
       showCheckmark: false,
       backgroundColor: style.chip,
-      selectedColor: style.accentMuted,
+      selectedColor: style.selectionFill,
       disabledColor: style.chip,
       isEnabled: true,
-      labelStyle: style.typography.label.copyWith(color: foreground),
+      labelStyle: selected
+          ? style.selectionLabel(style.typography.label)
+          : style.typography.label.copyWith(color: foreground),
       labelPadding: EdgeInsets.symmetric(horizontal: style.spacing.xxs),
       padding: EdgeInsets.symmetric(horizontal: icon == null ? style.spacing.sm : style.spacing.xs + style.spacing.xxs),
       shape: const StadiumBorder(),
-      side: selected
-          ? BorderSide(color: style.accent.withValues(alpha: 0.35), width: style.borderWidth)
-          : style.borderSide,
+      side: selected ? style.selectionSide : style.borderSide,
       visualDensity: onTap == null ? VisualDensity.compact : const VisualDensity(horizontal: -2),
       materialTapTargetSize: onTap == null ? MaterialTapTargetSize.shrinkWrap : MaterialTapTargetSize.padded,
     );

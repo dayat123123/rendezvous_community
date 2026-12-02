@@ -180,7 +180,12 @@ void main() {
     );
     await tester.pumpAndSettle();
 
-    expect(find.widgetWithText(FilledButton, 'Ya'), findsOneWidget);
+    final yes = find.ancestor(
+      of: find.text('Ya'),
+      matching: find.byWidgetPredicate((w) => w is Semantics && (w.properties.selected ?? false)),
+    );
+    expect(yes, findsOneWidget);
+    expect(find.widgetWithText(FilledButton, 'Ya'), findsNothing);
     expect(find.text('Komentar Anda sudah terkirim.'), findsOneWidget);
   });
 

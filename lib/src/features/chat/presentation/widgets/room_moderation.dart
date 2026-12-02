@@ -194,12 +194,12 @@ class _DefaultModerationDialog extends StatelessWidget {
                         selected: option.value == d.duration,
                         showCheckmark: false,
                         shape: const StadiumBorder(),
-                        side: option.value == d.duration ? BorderSide(color: style.accent) : style.borderSide,
+                        side: option.value == d.duration ? style.selectionSide : style.borderSide,
                         backgroundColor: style.chip,
-                        selectedColor: style.accentMuted,
-                        labelStyle: style.typography.label.copyWith(
-                          color: option.value == d.duration ? style.accent : style.onChip,
-                        ),
+                        selectedColor: style.selectionFill,
+                        labelStyle: option.value == d.duration
+                            ? style.selectionLabel(style.typography.label)
+                            : style.typography.label.copyWith(color: style.onChip),
                         onSelected: (_) => onDurationChanged(option.value),
                       ),
                   ],

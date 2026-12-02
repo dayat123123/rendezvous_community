@@ -249,15 +249,12 @@ class _DefaultGuestForm extends StatelessWidget {
                     key: ValueKey('guest-problem-${problem.code}'),
                     label: Text(problem.label),
                     selected: d.selectedProblem == problem.code,
-                    selectedColor: style.accentMuted,
+                    selectedColor: style.selectionFill,
                     backgroundColor: style.surface,
-                    side: BorderSide(
-                      color: d.selectedProblem == problem.code ? style.accent : style.border,
-                      width: style.borderWidth,
-                    ),
-                    labelStyle: style.typography.label.copyWith(
-                      color: d.selectedProblem == problem.code ? style.accent : style.textPrimary,
-                    ),
+                    side: d.selectedProblem == problem.code ? style.selectionSide : style.borderSide,
+                    labelStyle: d.selectedProblem == problem.code
+                        ? style.selectionLabel(style.typography.label)
+                        : style.typography.label.copyWith(color: style.textPrimary),
                     showCheckmark: false,
                     onSelected: d.busy ? null : (_) => d.onSelectProblem(problem.code),
                   ),

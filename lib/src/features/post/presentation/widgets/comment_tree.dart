@@ -536,7 +536,7 @@ class _CommentLikes extends StatelessWidget {
       padding: EdgeInsetsDirectional.only(end: style.spacing.xs),
       child: DecoratedBox(
         decoration: BoxDecoration(
-          color: active ? style.accentMuted : style.surface,
+          color: active ? style.selectionFill : style.surface,
           borderRadius: style.radii.pillRadius,
           border: Border.fromBorderSide(style.borderSide),
         ),

@@ -98,7 +98,7 @@ class _DefaultStockSentiment extends StatelessWidget {
     final breakdown = details.breakdown;
     final errorMessage = details.errorMessage;
     final selected = WidgetStateProperty.resolveWith(
-      (states) => states.contains(WidgetState.selected) ? style.accentMuted : style.surface,
+      (states) => states.contains(WidgetState.selected) ? style.selectionFill : style.surface,
     );
     final foreground = WidgetStateProperty.resolveWith(
       (states) => states.contains(WidgetState.selected) ? style.accent : style.textSecondary,

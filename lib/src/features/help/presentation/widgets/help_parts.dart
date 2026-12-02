@@ -358,8 +358,13 @@ class _VoteButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final style = CommunityStyle.of(context);
     final button = selected
-        ? FilledButton.icon(
-            style: style.primaryButtonStyle(),
+        ? OutlinedButton.icon(
+            style: style.secondaryButtonStyle().copyWith(
+              backgroundColor: WidgetStatePropertyAll(style.selectionFill),
+              foregroundColor: WidgetStatePropertyAll(style.accent),
+              side: WidgetStatePropertyAll(style.selectionSide),
+              textStyle: WidgetStatePropertyAll(style.selectionLabel(style.typography.label.copyWith(fontSize: 14))),
+            ),
             onPressed: onPressed ?? () {},
             icon: Icon(icon, size: 18),
             label: Text(label),

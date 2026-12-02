@@ -346,7 +346,7 @@ class _DefaultSuggestion extends StatelessWidget {
     return ListTile(
       dense: true,
       selected: details.highlighted,
-      selectedTileColor: style.accentMuted,
+      selectedTileColor: style.menuSelectedFill ?? style.accentMuted,
       leading: details.leading,
       title: Text(details.title, style: style.typography.author.copyWith(fontWeight: FontWeight.w600)),
       subtitle: subtitle == null
