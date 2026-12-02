@@ -6,13 +6,16 @@ import 'package:rendezvous_community/src/features/legal/domain/repositories/lega
 const _featureKinds = {'trade_share_terms', 'trade_share_risk'};
 
 class LegalRepositoryImpl implements LegalRepository {
-  LegalRepositoryImpl(this._api);
+  LegalRepositoryImpl(this._api, {String? Function()? language}) : _language = language;
 
   final SocialRemoteDataSource _api;
+  final String? Function()? _language;
 
   @override
   Future<List<LegalDocument>> getDocuments() async {
-    final rows = await _api.rpcRows('get_legal_documents');
+    final rows = await _api.rpcRows('get_legal_documents', {
+      if (_language?.call() case final language?) 'p_language': language,
+    });
     return [
       for (final row in rows)
         if (!_featureKinds.contains(row['kind'])) LegalDocumentModel.fromJson(row).toEntity(),

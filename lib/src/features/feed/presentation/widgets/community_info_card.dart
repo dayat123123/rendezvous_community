@@ -45,7 +45,7 @@ class _CommunityInfoCardState extends State<CommunityInfoCard> {
     final spacing = style.spacing;
     final l10n = context.communityL10n;
     final card = widget.card;
-    final doc = card.document;
+    final doc = card.documentFor(l10n.localeName.split('_').first);
     final code = card.stockCode;
     final headline = doc.headline;
     final subtitle = doc.subtitle;

@@ -38,8 +38,9 @@ class FeedRepositoryImpl
         PostReactionRepository,
         QuoteRepository,
         IdeaRepository {
-  FeedRepositoryImpl(this._api, [this._realtime, this._cache, DateTime Function()? clock])
-    : _clock = clock ?? DateTime.now;
+  FeedRepositoryImpl(this._api, [this._realtime, this._cache, DateTime Function()? clock, String? Function()? language])
+    : _clock = clock ?? DateTime.now,
+      _language = language;
 
   static const _filtersMaxAge = Duration(minutes: 5);
 
@@ -47,6 +48,7 @@ class FeedRepositoryImpl
   final RealtimeGateway? _realtime;
   final FeedLocalCache? _cache;
   final DateTime Function() _clock;
+  final String? Function()? _language;
   final _commentSettings = StreamController<CommentSettings>.broadcast();
   List<FeedFilter>? _filters;
   DateTime? _filtersAt;
@@ -223,6 +225,7 @@ class FeedRepositoryImpl
       _ => null,
     };
     if (params == null) return const [];
+    if (_language?.call() case final language?) params['p_language'] = language;
     final rows = await _api.rpcRows('get_pinned_posts', params);
     return [
       for (final row in rows)

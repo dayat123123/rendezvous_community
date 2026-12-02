@@ -26,6 +26,7 @@ PostInfoCard? _card(Map<dynamic, dynamic> json) {
     kind: research ? _text(json['kind']) : null,
     stockCode: _text(json['stock_code'])?.toUpperCase(),
     document: document,
+    documentEn: _document(json['document_en']),
   );
 }
 
