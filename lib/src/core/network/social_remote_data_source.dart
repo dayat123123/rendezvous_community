@@ -32,6 +32,19 @@ abstract interface class SocialRemoteDataSource {
 
   Future<void> delete(String table, Map<String, Object> match);
 
+  Future<void> insertManyIgnoringDuplicates(
+    String table,
+    List<Map<String, Object?>> rows, {
+    required String onConflict,
+  });
+
+  Future<void> deleteWhereIn(
+    String table, {
+    required Map<String, Object> match,
+    required String column,
+    required List<Object> values,
+  });
+
   Future<List<Map<String, dynamic>>> select(
     String table, {
     required String columns,
@@ -171,6 +184,21 @@ class SupabaseSocialDataSource implements SocialRemoteDataSource {
   @override
   Future<void> delete(String table, Map<String, Object> match) =>
       _run(() async => await _client.from(table).delete().match(match));
+
+  @override
+  Future<void> insertManyIgnoringDuplicates(
+    String table,
+    List<Map<String, Object?>> rows, {
+    required String onConflict,
+  }) => _run(() async => await _client.from(table).upsert(rows, onConflict: onConflict, ignoreDuplicates: true));
+
+  @override
+  Future<void> deleteWhereIn(
+    String table, {
+    required Map<String, Object> match,
+    required String column,
+    required List<Object> values,
+  }) => _run(() async => await _client.from(table).delete().match(match).inFilter(column, values));
 
   @override
   Future<List<Map<String, dynamic>>> select(

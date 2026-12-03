@@ -1,3 +1,8 @@
+## 2.13.0
+
+* **Pantau banyak saham sekaligus.** `StockRepository.watchMany(codes)` dan `unwatchMany(codes)` (extension, jadi implementasi `StockRepository` milik host tidak perlu diubah) merapikan kode (trim, huruf besar, buang duplikat dan format tidak valid), lalu menulis ke `stock_watchers` per 100 kode dalam satu request. Saham yang sudah dipantau diabaikan. Bila satu kode ditolak server (`23514`), batch itu diulang per kode dan kode yang tidak dikenal dilewati. `stockWatchCodes(codes)` tersedia untuk merapikan kode dengan aturan yang sama.
+* **Pengaturan pantau otomatis saham watchlist** lewat `RendezvousCommunity.instance.stockWatchSettings`: `watchlistAutoWatch()` (default `false`, `null` bila server belum punya migrasi `0229`) dan `setWatchlistAutoWatch(enabled)`.
+
 ## 2.12.0
 
 * Widget baru `CommunitySelectedChip` untuk item yang sudah dipilih: bentuk pil setinggi 26, avatar opsional di kiri (`avatarRadius` 9), label, dan tombol hapus ×. Warnanya dari token seleksi `CommunityStyle` (`selectionFill`, `selectionSide`, `selectionLabel`), jadi mengikuti host. Dipakai di pemilih kartu saham/index chat, dialog grup baru bawaan, dan filter saham halaman Alert harga, menggantikan `InputChip`.

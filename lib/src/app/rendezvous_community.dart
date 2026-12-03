@@ -111,7 +111,9 @@ import 'package:rendezvous_community/src/features/push/domain/services/push_regi
 import 'package:rendezvous_community/src/features/search/data/repositories/search_repository_impl.dart';
 import 'package:rendezvous_community/src/features/search/domain/repositories/search_repository.dart';
 import 'package:rendezvous_community/src/features/stocks/data/repositories/stock_repository_impl.dart';
+import 'package:rendezvous_community/src/features/stocks/data/repositories/stock_watch_settings_impl.dart';
 import 'package:rendezvous_community/src/features/stocks/domain/repositories/stock_repository.dart';
+import 'package:rendezvous_community/src/features/stocks/domain/repositories/stock_watch_settings.dart';
 import 'package:rendezvous_community/src/features/support/data/repositories/support_chat_repository.dart';
 import 'package:rendezvous_community/src/features/support/data/repositories/support_repository_impl.dart';
 import 'package:rendezvous_community/src/features/support/domain/repositories/support_repository.dart';
@@ -163,6 +165,7 @@ class RendezvousCommunity
     required this.polls,
     required this.profiles,
     required this.stocks,
+    required this.stockWatchSettings,
     required this.notifications,
     required this.moderation,
     required this.media,
@@ -420,6 +423,7 @@ class RendezvousCommunity
       polls: PollRepositoryImpl(api),
       profiles: ProfileRepositoryImpl(api, onMyProfileChanged: tokens.updateSessionUser),
       stocks: StockRepositoryImpl(api),
+      stockWatchSettings: StockWatchSettingsImpl(api),
       notifications: notifications,
       moderation: ModerationRepositoryImpl(api),
       media: MediaRepositoryImpl(api),
@@ -676,6 +680,7 @@ class RendezvousCommunity
   final ProfileRepository profiles;
   @override
   final StockRepository stocks;
+  final StockWatchSettings stockWatchSettings;
   @override
   ChatRepository get chat => _chatImpl;
   @override
