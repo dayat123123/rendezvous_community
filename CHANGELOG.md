@@ -1,3 +1,7 @@
+## 2.13.1
+
+* **Perbaikan `watchMany` dan `unwatchMany`.** Bila dipanggil lewat tipe `StockRepository` (misalnya `RendezvousCommunity.instance.stocks`), extension memanggil dirinya sendiri sampai stack overflow sehingga request tidak pernah terkirim. Kini diteruskan ke implementasi batch dengan benar.
+
 ## 2.13.0
 
 * **Pantau banyak saham sekaligus.** `StockRepository.watchMany(codes)` dan `unwatchMany(codes)` (extension, jadi implementasi `StockRepository` milik host tidak perlu diubah) merapikan kode (trim, huruf besar, buang duplikat dan format tidak valid), lalu menulis ke `stock_watchers` per 100 kode dalam satu request. Saham yang sudah dipantau diabaikan. Bila satu kode ditolak server (`23514`), batch itu diulang per kode dan kode yang tidak dikenal dilewati. `stockWatchCodes(codes)` tersedia untuk merapikan kode dengan aturan yang sama.

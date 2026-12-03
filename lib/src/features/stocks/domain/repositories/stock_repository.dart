@@ -28,16 +28,14 @@ List<String> stockWatchCodes(Iterable<String> codes) {
 
 extension StockRepositoryBatch on StockRepository {
   Future<void> watchMany(Iterable<String> codes) async {
-    final self = this;
-    if (self is StockWatchBatch) return self.watchMany(codes);
+    if (this case final StockWatchBatch batch) return batch.watchMany(codes);
     for (final code in stockWatchCodes(codes)) {
       await watch(code);
     }
   }
 
   Future<void> unwatchMany(Iterable<String> codes) async {
-    final self = this;
-    if (self is StockWatchBatch) return self.unwatchMany(codes);
+    if (this case final StockWatchBatch batch) return batch.unwatchMany(codes);
     for (final code in stockWatchCodes(codes)) {
       await unwatch(code);
     }
