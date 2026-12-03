@@ -323,6 +323,7 @@ export 'src/features/stocks/domain/entities/stock.dart';
 export 'src/features/stocks/domain/entities/stock_info.dart';
 export 'src/features/stocks/domain/entities/stock_suggestion.dart';
 export 'src/features/stocks/domain/repositories/stock_repository.dart';
+export 'src/features/stocks/domain/repositories/stock_watch_settings.dart';
 export 'src/features/stocks/presentation/widgets/community_stock_feed.dart' show CommunityStockFeed;
 export 'src/features/support/domain/entities/support_ticket.dart';
 export 'src/features/support/domain/entities/support_transcript.dart';

@@ -9,8 +9,11 @@ import 'package:rendezvous_community/src/features/stocks/data/models/stock_model
 import 'package:rendezvous_community/src/features/stocks/domain/entities/stock.dart';
 import 'package:rendezvous_community/src/features/stocks/domain/repositories/stock_repository.dart';
 
-class StockRepositoryImpl implements StockRepository, MarketInstrumentRepository {
+class StockRepositoryImpl implements StockRepository, StockWatchBatch, MarketInstrumentRepository {
   StockRepositoryImpl(this._api);
+
+  static const _table = 'stock_watchers';
+  static const _batchSize = 100;
 
   final SocialRemoteDataSource _api;
 
@@ -23,13 +26,59 @@ class StockRepositoryImpl implements StockRepository, MarketInstrumentRepository
   @override
   Future<void> watch(String code) async {
     final me = await _api.requireUserId();
-    await _api.insertIgnoringDuplicate('stock_watchers', {'user_id': me, 'stock_code': code.toUpperCase()});
+    await _api.insertIgnoringDuplicate(_table, {'user_id': me, 'stock_code': code.toUpperCase()});
   }
 
   @override
   Future<void> unwatch(String code) async {
     final me = await _api.requireUserId();
-    await _api.delete('stock_watchers', {'user_id': me, 'stock_code': code.toUpperCase()});
+    await _api.delete(_table, {'user_id': me, 'stock_code': code.toUpperCase()});
+  }
+
+  @override
+  Future<void> watchMany(Iterable<String> codes) async {
+    final list = stockWatchCodes(codes);
+    if (list.isEmpty) return;
+    final me = await _api.requireUserId();
+    for (final batch in _batches(list)) {
+      try {
+        await _api.insertManyIgnoringDuplicates(_table, [
+          for (final code in batch) {'user_id': me, 'stock_code': code},
+        ], onConflict: 'user_id,stock_code');
+      } on CommunityException catch (e) {
+        if (e.code != _invalidCode) rethrow;
+        await _watchEach(me, batch);
+      }
+    }
+  }
+
+  @override
+  Future<void> unwatchMany(Iterable<String> codes) async {
+    final list = stockWatchCodes(codes);
+    if (list.isEmpty) return;
+    final me = await _api.requireUserId();
+    for (final batch in _batches(list)) {
+      await _api.deleteWhereIn(_table, match: {'user_id': me}, column: 'stock_code', values: batch);
+    }
+  }
+
+  static const _invalidCode = '23514';
+
+  Future<void> _watchEach(String me, List<String> codes) async {
+    for (final code in codes) {
+      try {
+        await _api.insertIgnoringDuplicate(_table, {'user_id': me, 'stock_code': code});
+      } on CommunityException catch (e) {
+        if (e.code != _invalidCode) rethrow;
+        CommunityLoggers.feed.event(Level.INFO, 'Skipped watching an unknown stock code', fields: {'code': code});
+      }
+    }
+  }
+
+  static Iterable<List<String>> _batches(List<String> codes) sync* {
+    for (var i = 0; i < codes.length; i += _batchSize) {
+      yield codes.sublist(i, i + _batchSize > codes.length ? codes.length : i + _batchSize);
+    }
   }
 
   @override
