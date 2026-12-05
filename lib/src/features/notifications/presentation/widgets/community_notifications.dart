@@ -147,10 +147,12 @@ bool openCommunityNotification(BuildContext context, AppNotification n) {
   }
   final noticeId = n.noticeId;
   if (noticeId != null) {
+    final language = _language(context.communityL10n);
+    final payload = {...n.payload, 'title': n.localizedTitle(language), 'body': n.localizedBody(language)};
     unawaited(
       openCommunityNotice(
         context,
-        notice: CommunityNotice.fromJson(n.payload, id: noticeId, notificationId: n.id, sentAt: n.createdAt),
+        notice: CommunityNotice.fromJson(payload, id: noticeId, notificationId: n.id, sentAt: n.createdAt),
       ),
     );
     return true;

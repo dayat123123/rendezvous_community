@@ -479,11 +479,12 @@ Future<void> pumpFeatureApp(
   CommunityDependencies? dependencies,
   CommunityFeatureDependencies? features,
   CommunityHost? host,
+  Locale locale = const Locale('id'),
 }) async {
   final scoped = features == null ? child : CommunityFeatureScope(dependencies: features, child: child);
   await tester.pumpWidget(
     MaterialApp(
-      locale: const Locale('id'),
+      locale: locale,
       localizationsDelegates: communityLocalizationsDelegates,
       supportedLocales: CommunityLocalizations.supportedLocales,
       home: Scaffold(

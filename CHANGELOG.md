@@ -1,3 +1,7 @@
+## 2.13.2
+
+* **Halaman Informasi mengikuti bahasa aplikasi.** Info yang dibuka dari daftar notifikasi kini memakai judul dan isi sesuai bahasa aktif (`title_en`/`body_en` atau peta bahasa), sama seperti yang tampil di daftar. Sebelumnya selalu memakai `title`/`body` mentah sehingga tampil bahasa Indonesia meski aplikasi berbahasa Inggris.
+
 ## 2.13.1
 
 * **Perbaikan `watchMany` dan `unwatchMany`.** Bila dipanggil lewat tipe `StockRepository` (misalnya `RendezvousCommunity.instance.stocks`), extension memanggil dirinya sendiri sampai stack overflow sehingga request tidak pernah terkirim. Kini diteruskan ke implementasi batch dengan benar.

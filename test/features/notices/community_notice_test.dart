@@ -187,6 +187,41 @@ void main() {
     expect(find.text('Buka simulasi'), findsOneWidget);
   });
 
+  testWidgets('the info page opened from a notification speaks the same language as the list', (tester) async {
+    final english = NotificationModel.fromJson({
+      'id': 'n-2',
+      'type': 'announcement',
+      'actor_id': null,
+      'payload': {
+        'notice_id': 'nt-2',
+        'title': 'Bursa libur Sabtu, 5 Desember 2026',
+        'title_en': 'Market closed Saturday, 5 December 2026',
+        'body': 'Perdagangan dibuka kembali Senin, 7 Desember 2026.',
+        'body_en': 'Trading resumes Monday, 7 December 2026.',
+      },
+      'event_count': 1,
+      'read_at': null,
+      'created_at': '2026-12-04T09:40:00Z',
+      'cursor': 'c-2',
+    }).toEntity()!;
+    await pumpFeatureApp(
+      tester,
+      const CommunityNotificationList(),
+      dependencies: FakeDependencies(notifications: _Notifications([english])),
+      features: FakeFeatureDependencies(),
+      locale: const Locale('en'),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Market closed Saturday, 5 December 2026'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Information'), findsOneWidget);
+    expect(find.text('Market closed Saturday, 5 December 2026'), findsOneWidget);
+    expect(find.text('Trading resumes Monday, 7 December 2026.'), findsOneWidget);
+    expect(find.text('Bursa libur Sabtu, 5 Desember 2026'), findsNothing);
+  });
+
   testWidgets('a notice push loads the info page from the server', (tester) async {
     final features = FakeFeatureDependencies();
     features.notices.notices['nt-9'] = const CommunityNotice(id: 'nt-9', title: 'Pemeliharaan', body: 'Pukul 22.00');
