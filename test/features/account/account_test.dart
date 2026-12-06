@@ -7,6 +7,7 @@ import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:rendezvous_community/rendezvous_community.dart';
+import 'package:rendezvous_community/src/core/network/social_remote_data_source.dart';
 import 'package:rendezvous_community/src/features/account/data/repositories/account_repository_impl.dart';
 
 import '../../support/legal_fakes.dart';
@@ -14,7 +15,20 @@ import '../../support/mock_api.dart';
 
 void main() {
   group('AccountRepositoryImpl', () {
-    test('exports pretty-printed UTF-8 JSON named after the user and the day', () async {
+    AccountRepositoryImpl repository(
+      SocialRemoteDataSource api, {
+      String? Function()? currentUsername,
+      DateTime Function()? clock,
+      List<Duration>? sleeps,
+    }) => AccountRepositoryImpl(
+      api,
+      currentUsername: currentUsername,
+      clock: clock,
+      exportWait: const Duration(seconds: 6),
+      sleep: (duration) async => sleeps?.add(duration),
+    );
+
+    test('waits for the background export and saves pretty-printed UTF-8 JSON', () async {
       final api = mockApi();
       final data = {
         'exported_at': '2026-11-03T02:00:00Z',
@@ -23,10 +37,18 @@ void main() {
           {'id': 'p-1', 'body': r'$BBCA naik'},
         ],
       };
-      when(() => api.rpcValue('export_my_data')).thenAnswer((_) async => data);
+      final statuses = ['processing', 'ready'];
+      when(() => api.rpcValue('request_data_export')).thenAnswer((_) async => {'id': 'e-1', 'status': 'queued'});
+      when(
+        () => api.rpcValue('data_export_status', {'p_id': 'e-1'}),
+      ).thenAnswer((_) async => {'id': 'e-1', 'status': statuses.removeAt(0)});
+      when(() => api.rpcValue('download_data_export', {'p_id': 'e-1'})).thenAnswer((_) async => data);
+      final sleeps = <Duration>[];
 
-      final export = await AccountRepositoryImpl(api, clock: () => DateTime(2026, 11, 3, 9)).exportMyData();
+      final export = await repository(api, clock: () => DateTime(2026, 11, 3, 9), sleeps: sleeps).exportMyData();
 
+      expect(sleeps, [const Duration(seconds: 2), const Duration(seconds: 2)]);
+      verifyNever(() => api.rpcValue('export_my_data'));
       expect(export.fileName, 'data-komunitas-budi_santoso-20261103.json');
       final text = utf8.decode(export.bytes);
       expect(jsonDecode(text), data);
@@ -35,22 +57,61 @@ void main() {
       expect(CommunityDataExport.mimeType, 'application/json');
     });
 
-    test('falls back to the session username and then to the user id', () async {
+    test('downloads a ready export right away', () async {
       final api = mockApi();
+      when(() => api.rpcValue('request_data_export')).thenAnswer((_) async => {'id': 'e-2', 'status': 'ready'});
+      when(() => api.rpcValue('download_data_export', {'p_id': 'e-2'})).thenAnswer((_) async => {'profile': null});
+      final sleeps = <Duration>[];
+
+      await repository(api, sleeps: sleeps).exportMyData();
+
+      expect(sleeps, isEmpty);
+      verifyNever(() => api.rpcValue('data_export_status', any()));
+    });
+
+    test('stops waiting with export_pending while the server is still working', () async {
+      final api = mockApi();
+      when(() => api.rpcValue('request_data_export')).thenAnswer((_) async => {'id': 'e-3', 'status': 'queued'});
+      when(
+        () => api.rpcValue('data_export_status', {'p_id': 'e-3'}),
+      ).thenAnswer((_) async => {'id': 'e-3', 'status': 'processing'});
+
+      await expectLater(
+        repository(api).exportMyData(),
+        throwsA(
+          isA<CommunityException>()
+              .having((e) => e.kind, 'kind', CommunityErrorKind.unavailable)
+              .having((e) => e.code, 'code', 'export_pending'),
+        ),
+      );
+      verify(() => api.rpcValue('data_export_status', {'p_id': 'e-3'})).called(3);
+    });
+
+    test('reports a failed export', () async {
+      final api = mockApi();
+      when(() => api.rpcValue('request_data_export')).thenAnswer((_) async => {'id': 'e-4', 'status': 'failed'});
+
+      await expectLater(
+        repository(api).exportMyData(),
+        throwsA(isA<CommunityException>().having((e) => e.code, 'code', 'export_failed')),
+      );
+    });
+
+    test('falls back to the direct export on servers without background exports', () async {
+      final api = mockApi();
+      when(
+        () => api.rpcValue('request_data_export'),
+      ).thenThrow(const CommunityException(CommunityErrorKind.unknown, code: 'PGRST202'));
       when(() => api.rpcValue('export_my_data')).thenAnswer((_) async => {'profile': null});
       when(() => api.currentUserId).thenReturn('72689cd3-ea55-584f-9e84-c257af0564e0');
       final day = DateTime(2026, 1, 9);
 
       expect(
-        (await AccountRepositoryImpl(
-          api,
-          currentUsername: () => 'sari_invest',
-          clock: () => day,
-        ).exportMyData()).fileName,
+        (await repository(api, currentUsername: () => 'sari_invest', clock: () => day).exportMyData()).fileName,
         'data-komunitas-sari_invest-20260109.json',
       );
       expect(
-        (await AccountRepositoryImpl(api, clock: () => day).exportMyData()).fileName,
+        (await repository(api, clock: () => day).exportMyData()).fileName,
         'data-komunitas-72689cd3-ea55-584f-9e84-c257af0564e0-20260109.json',
       );
     });
@@ -177,6 +238,22 @@ void main() {
 
       expect(saved, isEmpty);
       expect(find.text('Unduh data dibatasi 3 kali sehari. Coba lagi besok.'), findsOneWidget);
+    });
+
+    testWidgets('says the export is still being prepared', (tester) async {
+      account.exportError = const CommunityException(CommunityErrorKind.unavailable, code: 'export_pending');
+      await pumpSettings(tester);
+
+      await tester.tap(find.text('Unduh data saya'));
+      await tester.pumpAndSettle();
+
+      expect(saved, isEmpty);
+      expect(
+        find.text(
+          'Data Anda sedang disiapkan. Kami akan mengirim notifikasi saat siap, lalu ketuk Unduh data saya lagi.',
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('deleting asks to type HAPUS, shows progress, then calls the host', (tester) async {

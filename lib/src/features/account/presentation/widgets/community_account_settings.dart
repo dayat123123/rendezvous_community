@@ -137,10 +137,12 @@ class _AccountSettingsView extends StatelessWidget {
       listenWhen: (a, b) => a.actionErrorId != b.actionErrorId && b.failedAction == AccountAction.export,
       listener: (context, state) {
         final error = state.actionError!;
-        showCommunityMessage(
-          context,
-          mapError(error).kind == CommunityErrorKind.rateLimited ? l10n.accountExportLimit : l10n.errorMessage(error),
-        );
+        final mapped = mapError(error);
+        showCommunityMessage(context, switch (mapped) {
+          _ when mapped.kind == CommunityErrorKind.rateLimited => l10n.accountExportLimit,
+          _ when mapped.code == 'export_pending' => l10n.accountExportPending,
+          _ => l10n.errorMessage(error),
+        });
       },
       builder: (context, state) {
         final cubit = context.read<AccountSettingsCubit>();

@@ -66,7 +66,7 @@ CommunityLegalDocumentReader(document: all.first);            // pembaca sebagai
 `CommunityAccountSettings` (tanpa Scaffold) atau `openCommunityAccountSettings(context)` (halaman dengan AppBar "Privasi & akun") berisi:
 
 - **Dokumen hukum:** tautan ke setiap dokumen yang berlaku, plus banner bila ada yang belum disetujui.
-- **Unduh data saya:** memanggil `export_my_data` dan menyimpan JSON rapi bernama `data-komunitas-<username>-<yyyyMMdd>.json`. Windows/macOS/Linux memakai dialog simpan; Android/iOS/web membagikan file (web mengunduh bila Web Share API tidak ada). Server membatasi 3 kali sehari; batas ini ditampilkan sebagai pesan yang jelas.
+- **Unduh data saya:** meminta ekspor ke server (`request_data_export`), menunggu sampai siap (`data_export_status`, paling lama 2 menit), mengambil hasilnya (`download_data_export`), lalu menyimpan JSON rapi bernama `data-komunitas-<username>-<yyyyMMdd>.json`. Windows/macOS/Linux memakai dialog simpan; Android/iOS/web membagikan file (web mengunduh bila Web Share API tidak ada). Server membatasi 3 kali sehari; batas ini ditampilkan sebagai pesan yang jelas. Bila server belum selesai dalam 2 menit, nasabah diberi tahu bahwa data sedang disiapkan; server mengirim push `data_export` saat siap dan ketukan berikutnya langsung mengunduh hasil yang sama. Server tanpa migrasi `0236` tetap memakai `export_my_data`.
 - **Hapus akun komunitas:** menjelaskan dampaknya (post, komentar, dan chat hilang dari tampilan; salinan diarsipkan untuk regulator; pengikut/blokir/bisukan dihapus; riwayat CS tetap; akun trading tidak tersentuh; profil baru yang kosong dibuat saat masuk lagi), meminta mengetik `HAPUS`, menampilkan proses, lalu memanggil `onAccountDeleted`.
 
 ```dart

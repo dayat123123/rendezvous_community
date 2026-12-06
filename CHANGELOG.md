@@ -1,3 +1,10 @@
+## 2.14.0
+
+* **Unduh data saya diproses di latar belakang.** Butuh server migrasi `0236`. `exportMyData()` kini meminta ekspor lewat `request_data_export`, menunggu dengan memeriksa `data_export_status` tiap 2 detik (paling lama 2 menit, diatur lewat `exportPollInterval` dan `exportWait` di `AccountRepositoryImpl`), lalu mengambil hasilnya lewat `download_data_export`. Pemanggil tidak perlu diubah.
+  * Bila server belum selesai dalam waktu tunggu, `exportMyData()` melempar `CommunityException` jenis `unavailable` dengan kode `export_pending`. `CommunityAccountSettings` menampilkan pesan bahwa data sedang disiapkan dan nasabah akan mendapat notifikasi push `data_export` (data `export_id`) saat siap. Mengetuk Unduh data saya lagi memakai ekspor yang sama, tanpa menambah hitungan batas harian.
+  * Ekspor yang gagal di server melempar kode `export_failed`.
+  * Server lama tanpa `request_data_export` (`PGRST202`) tetap memakai `export_my_data` seperti sebelumnya.
+
 ## 2.13.2
 
 * **Halaman Informasi mengikuti bahasa aplikasi.** Info yang dibuka dari daftar notifikasi kini memakai judul dan isi sesuai bahasa aktif (`title_en`/`body_en` atau peta bahasa), sama seperti yang tampil di daftar. Sebelumnya selalu memakai `title`/`body` mentah sehingga tampil bahasa Indonesia meski aplikasi berbahasa Inggris.
