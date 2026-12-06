@@ -326,6 +326,7 @@
   "accountExportHint": "Salinan data komunitas Anda dalam format JSON. Bisa diunduh 3 kali sehari.",
   "accountExportSaved": "Data komunitas Anda sudah diunduh.",
   "accountExportLimit": "Unduh data dibatasi 3 kali sehari. Coba lagi besok.",
+  "accountExportPending": "Data Anda sedang disiapkan. Kami akan mengirim notifikasi saat siap, lalu ketuk Unduh data saya lagi.",
   "accountDelete": "Hapus akun komunitas",
   "accountDeleteHint": "Menghapus profil dan konten komunitas Anda. Akun trading tidak terpengaruh.",
   "accountDeleteTitle": "Hapus akun komunitas?",

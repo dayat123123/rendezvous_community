@@ -945,6 +945,10 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get accountExportLimit => 'Data downloads are limited to 3 per day. Please try again tomorrow.';
 
   @override
+  String get accountExportPending =>
+      'Your data is being prepared. We will notify you when it is ready, then tap Download my data again.';
+
+  @override
   String get accountDelete => 'Delete community account';
 
   @override

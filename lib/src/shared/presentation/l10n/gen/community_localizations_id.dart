@@ -937,6 +937,10 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get accountExportLimit => 'Unduh data dibatasi 3 kali sehari. Coba lagi besok.';
 
   @override
+  String get accountExportPending =>
+      'Data Anda sedang disiapkan. Kami akan mengirim notifikasi saat siap, lalu ketuk Unduh data saya lagi.';
+
+  @override
   String get accountDelete => 'Hapus akun komunitas';
 
   @override

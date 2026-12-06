@@ -1688,6 +1688,12 @@ abstract class CommunityLocalizations {
   /// **'Unduh data dibatasi 3 kali sehari. Coba lagi besok.'**
   String get accountExportLimit;
 
+  /// No description provided for @accountExportPending.
+  ///
+  /// In id, this message translates to:
+  /// **'Data Anda sedang disiapkan. Kami akan mengirim notifikasi saat siap, lalu ketuk Unduh data saya lagi.'**
+  String get accountExportPending;
+
   /// No description provided for @accountDelete.
   ///
   /// In id, this message translates to:
