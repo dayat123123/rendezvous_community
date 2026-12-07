@@ -14,7 +14,7 @@ dependencies:
   rendezvous_community:
     git:
       url: https://github.com/dayat123123/rendezvous_community.git
-      ref: v2.13.1             # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
+      ref: v2.15.0             # pin tag rilis; server dengan migrasi 0098 butuh >= 1.5.0
   flutter_localizations:
     sdk: flutter
 ```
@@ -236,6 +236,7 @@ ThemeData oltThemeWithCommunity(ThemeData base) => base.copyWith(
 Field `CommunityIcons` yang tidak diisi tetap memakai ikon Material bawaan. Bila OLT sudah memasang `CommunityStyle` sendiri, tambahkan `danger`, `menuItemHeight`, `menuIconSize`, dan `icons` ke `copyWith` style itu.
 
 - **Cache gambar (1.4.0):** gambar diunduh sekali, didekode seukuran tampilan, dan disimpan di disk per user (bawaan 200 MB, 30 hari). Atur lewat `RendezvousCommunity.initialize(imageCache: CommunityImageCacheConfig(maxBytes: ..., maxAge: ...))`; `CommunityImageCacheConfig.disabled()` mematikan cache disk. Cache ikut terhapus bersama cache offline saat `signOut()`, `deleteMyAccount()`, `clearLocalCache()`, dan ganti user. Lampiran chat CS tidak pernah disimpan ke disk.
+- **Alamat media mengikuti server yang dipakai (2.15.0):** foto profil, foto grup, gambar banner/popup/notifikasi, dan gambar FAQ disimpan server sebagai URL lengkap sesuai alamat saat diunggah (mis. `http://192.168.0.235:8000/storage/v1/...`). Library kini mengganti asal URL storage (`/storage/v1/object/...`, `/storage/v1/render/image/...`, `/media/v1/object/...`) dengan `supabaseUrl` yang diberikan ke `initialize`, sehingga gambar tetap tampil saat aplikasi pindah ke domain lain, tunnel, atau kembali ke alamat LAN. URL lain (situs luar) tidak diubah. Bila UI host menampilkan sendiri `avatarUrl` atau URL storage lain, pakai `RendezvousCommunity.instance.resolveMediaUrl(url)` sebelum dimuat.
 
 ## 5. Tempatkan widget
 

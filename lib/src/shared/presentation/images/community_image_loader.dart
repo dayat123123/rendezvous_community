@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/painting.dart';
 import 'package:http/http.dart' as http;
 import 'package:rendezvous_community/src/core/network/authorized_image.dart';
+import 'package:rendezvous_community/src/core/network/storage_url.dart';
 import 'package:rendezvous_community/src/core/storage/image_disk_cache.dart';
 
 class CommunityImageLoadException implements Exception {
@@ -23,6 +24,7 @@ class CommunityImageLoader {
     this.attempts = 2,
     this.deniedFor = const Duration(minutes: 5),
     this.freshFor = const Duration(minutes: 10),
+    this.storageBase,
     DateTime Function()? clock,
   }) : _client = client,
        _ownsClient = client == null,
@@ -37,6 +39,7 @@ class CommunityImageLoader {
   final int attempts;
   final Duration deniedFor;
   final Duration freshFor;
+  final String? storageBase;
   final DateTime Function() _clock;
   http.Client? _client;
   final bool _ownsClient;
@@ -48,6 +51,8 @@ class CommunityImageLoader {
   ImageDiskCache get disk => _disk;
 
   int get generation => _generation;
+
+  String resolveUrl(String url) => rebaseStorageUrl(url, storageBase);
 
   void remember(Object key) => _memoryKeys.add(key);
 
@@ -84,7 +89,7 @@ class CommunityImageLoader {
       final target = await resolve();
       final client = _client ??= http.Client();
       try {
-        return await client.get(Uri.parse(target.url), headers: target.headers).timeout(timeout);
+        return await client.get(Uri.parse(resolveUrl(target.url)), headers: target.headers).timeout(timeout);
       } on TimeoutException {
         if (attempt >= attempts) rethrow;
       }

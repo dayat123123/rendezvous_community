@@ -1,3 +1,10 @@
+## 2.15.0
+
+* **Foto dan gambar tetap tampil saat alamat server berubah.** Server menyimpan foto profil, foto grup, akun resmi, gambar banner/popup/notifikasi, dan gambar FAQ sebagai URL lengkap sesuai alamat saat diunggah. Bila aplikasi kemudian memakai alamat lain (domain baru, tunnel seperti Tailscale Funnel, atau kembali ke `http://192.168.0.235:8000`), gambar tersebut tidak termuat. Kini asal URL storage (`/storage/v1/object/...`, `/storage/v1/render/image/...`, `/media/v1/object/...`) diganti dengan `supabaseUrl` dari `initialize` saat dimuat. URL situs luar tidak diubah. Data di server tidak perlu diubah.
+  * `CommunityImageLoader` menerima `storageBase` dan punya `resolveUrl(url)`; `initialize` mengisinya dari `supabaseUrl`.
+  * Baru: `RendezvousCommunity.instance.resolveMediaUrl(url)` untuk UI host yang menampilkan sendiri `avatarUrl` atau URL storage lain.
+  * Cache gambar memakai kunci tanpa host (`storage:<bucket>/<path>`), jadi gambar yang sudah tersimpan tetap terpakai setelah pindah alamat.
+
 ## 2.14.1
 
 * **Label tombol bagikan post lebih umum.** `shareToChat` kini "Bagikan" / "Share" (sebelumnya "Kirim ke chat" / "Send to chat"), karena dialognya juga untuk mengirim ke orang, grup, room saham atau indeks, mengutip, dan menyalin link. Nama key tidak berubah.

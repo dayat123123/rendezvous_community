@@ -1,5 +1,6 @@
 import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:rendezvous_community/src/app/community_image_scope.dart';
 import 'package:rendezvous_community/src/features/help/domain/services/help_markdown.dart';
 import 'package:rendezvous_community/src/shared/presentation/theme/community_style.dart';
 import 'package:rendezvous_community/src/shared/presentation/widgets/link_opener.dart';
@@ -158,7 +159,7 @@ class HelpMarkdownImage extends StatelessWidget {
       child: ConstrainedBox(
         constraints: BoxConstraints(maxHeight: maxHeight),
         child: Image.network(
-          uri.toString(),
+          CommunityImageScope.of(context).resolveUrl(uri.toString()),
           fit: BoxFit.contain,
           semanticLabel: alt.isEmpty ? null : alt,
           excludeFromSemantics: alt.isEmpty,
