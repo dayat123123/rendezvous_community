@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:rendezvous_community/src/app/community_builders.dart';
 import 'package:rendezvous_community/src/app/community_dependencies.dart';
 import 'package:rendezvous_community/src/app/community_feature_scope.dart';
+import 'package:rendezvous_community/src/app/community_image_scope.dart';
 import 'package:rendezvous_community/src/app/community_scope.dart';
 import 'package:rendezvous_community/src/core/error/error_mapper.dart';
 import 'package:rendezvous_community/src/features/account/presentation/widgets/settings_visuals.dart';
@@ -237,7 +238,7 @@ class _DefaultNoticeView extends StatelessWidget {
           ClipRRect(
             borderRadius: BorderRadius.circular(12),
             child: Image.network(
-              image,
+              CommunityImageScope.of(context).resolveUrl(image),
               fit: BoxFit.cover,
               semanticLabel: d.title,
               errorBuilder: (_, _, _) => const SizedBox.shrink(),

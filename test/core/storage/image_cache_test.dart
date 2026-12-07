@@ -176,6 +176,34 @@ void main() {
       expect(disk.writes, ['storage:attachments/a.jpg']);
     });
 
+    test('fetches stored storage URLs from the configured server', () async {
+      final requested = <Uri>[];
+      final loader = CommunityImageLoader(
+        storageBase: 'https://social.example.net',
+        client: MockClient((request) async {
+          requested.add(request.url);
+          return http.Response.bytes(_bytes(4), 200);
+        }),
+      );
+
+      await loader.load(
+        cacheKey: 'storage:avatars/u/a.jpg',
+        resolve: () async =>
+            const AuthorizedImage('http://192.168.0.235:8000/storage/v1/object/public/avatars/u/a.jpg', {}),
+        persist: false,
+      );
+      await loader.load(
+        cacheKey: 'https://cdn.example.org/b.png',
+        resolve: () async => const AuthorizedImage('https://cdn.example.org/b.png', {}),
+        persist: false,
+      );
+
+      expect(requested.map((u) => '$u'), [
+        'https://social.example.net/storage/v1/object/public/avatars/u/a.jpg',
+        'https://cdn.example.org/b.png',
+      ]);
+    });
+
     test('non-persistent images never touch the disk', () async {
       final disk = _RecordingDisk();
       final loader = CommunityImageLoader(

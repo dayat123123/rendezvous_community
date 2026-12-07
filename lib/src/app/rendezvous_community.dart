@@ -394,6 +394,7 @@ class RendezvousCommunity
                   config: imageCache,
                 ),
       client: httpClient,
+      storageBase: baseUrl,
     );
 
     final social = RendezvousCommunity._(
@@ -604,6 +605,8 @@ class RendezvousCommunity
   final MessageOutbox? outbox;
 
   final CommunityImageLoader images;
+
+  String resolveMediaUrl(String url) => images.resolveUrl(url);
   final Future<void> Function() _clearDownloads;
 
   final CommunityScrollSettings scroll;
