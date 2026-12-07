@@ -2831,7 +2831,7 @@ abstract class CommunityLocalizations {
   /// No description provided for @shareToChat.
   ///
   /// In id, this message translates to:
-  /// **'Kirim ke chat'**
+  /// **'Bagikan'**
   String get shareToChat;
 
   /// No description provided for @sharePickRoom.

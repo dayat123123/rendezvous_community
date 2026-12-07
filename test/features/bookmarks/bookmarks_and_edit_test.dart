@@ -157,7 +157,7 @@ void main() {
       await openMenu(tester, samplePost(), features);
       expect(find.text('Edit'), findsOneWidget);
       expect(find.text('Simpan'), findsWidgets);
-      expect(find.text('Kirim ke chat'), findsOneWidget);
+      expect(find.text('Bagikan'), findsOneWidget);
     });
 
     testWidgets('the edit item disappears after the window and when the flag is off', (tester) async {

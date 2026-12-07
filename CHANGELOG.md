@@ -1,3 +1,7 @@
+## 2.14.1
+
+* **Label tombol bagikan post lebih umum.** `shareToChat` kini "Bagikan" / "Share" (sebelumnya "Kirim ke chat" / "Send to chat"), karena dialognya juga untuk mengirim ke orang, grup, room saham atau indeks, mengutip, dan menyalin link. Nama key tidak berubah.
+
 ## 2.14.0
 
 * **Unduh data saya diproses di latar belakang.** Butuh server migrasi `0236`. `exportMyData()` kini meminta ekspor lewat `request_data_export`, menunggu dengan memeriksa `data_export_status` tiap 2 detik (paling lama 2 menit, diatur lewat `exportPollInterval` dan `exportWait` di `AccountRepositoryImpl`), lalu mengambil hasilnya lewat `download_data_export`. Pemanggil tidak perlu diubah.

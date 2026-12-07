@@ -1572,7 +1572,7 @@ class CommunityLocalizationsEn extends CommunityLocalizations {
   String get reactionAdd => 'React';
 
   @override
-  String get shareToChat => 'Send to chat';
+  String get shareToChat => 'Share';
 
   @override
   String get sharePickRoom => 'Send to…';

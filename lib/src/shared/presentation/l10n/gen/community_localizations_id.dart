@@ -1563,7 +1563,7 @@ class CommunityLocalizationsId extends CommunityLocalizations {
   String get reactionAdd => 'Beri reaksi';
 
   @override
-  String get shareToChat => 'Kirim ke chat';
+  String get shareToChat => 'Bagikan';
 
   @override
   String get sharePickRoom => 'Kirim ke…';
