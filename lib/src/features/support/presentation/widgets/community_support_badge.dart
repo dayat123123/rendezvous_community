@@ -21,8 +21,8 @@ class SupportUnreadCubit extends Cubit<int> {
 
   Future<void> start() async {
     _subscriptions
-      ..add(_chat.watchRoomActivity().listen(_onActivity))
-      ..add(_supportChat.watchUnreadChanges().listen((_) => refresh()));
+      ..add(_chat.watchRoomActivity().listen(_onActivity, onError: (Object _) {}))
+      ..add(_supportChat.watchUnreadChanges().listen((_) => refresh(), onError: (Object _) {}));
     await refresh();
   }
 

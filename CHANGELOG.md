@@ -1,3 +1,7 @@
+## 2.15.1
+
+* **Tidak ada lagi error `CommunityException(unauthenticated)` yang tidak tertangani saat host belum punya sesi sosial.** Badge Support Chat (`SupportUnreadCubit`) dan notifikasi lokal Support (`SupportRepository.notices`) kini mengabaikan error dari stream realtime, sama seperti daftar chat. Sebelumnya, bila token provider host belum mengembalikan token, `watchRoomActivity` dan `watchNotifications` gagal dengan `unauthenticated` dan error itu muncul sebagai Unhandled Exception di aplikasi. Jumlah belum dibaca tetap dimuat ulang seperti biasa saat sesi sudah ada.
+
 ## 2.15.0
 
 * **Foto dan gambar tetap tampil saat alamat server berubah.** Server menyimpan foto profil, foto grup, akun resmi, gambar banner/popup/notifikasi, dan gambar FAQ sebagai URL lengkap sesuai alamat saat diunggah. Bila aplikasi kemudian memakai alamat lain (domain baru, tunnel seperti Tailscale Funnel, atau kembali ke `http://192.168.0.235:8000`), gambar tersebut tidak termuat. Kini asal URL storage (`/storage/v1/object/...`, `/storage/v1/render/image/...`, `/media/v1/object/...`) diganti dengan `supabaseUrl` dari `initialize` saat dimuat. URL situs luar tidak diubah. Data di server tidak perlu diubah.

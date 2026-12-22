@@ -186,7 +186,7 @@ class SupportRepositoryImpl implements SupportRepository {
     }
 
     unawaited(poll());
-    final subscription = _notifications.watchNotifications().listen((_) => poll());
+    final subscription = _notifications.watchNotifications().listen((_) => poll(), onError: (Object _) {});
     multi.onCancel = subscription.cancel;
   });
 

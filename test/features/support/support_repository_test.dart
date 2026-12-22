@@ -157,4 +157,20 @@ void main() {
     await sub.cancel();
     await changes.close();
   });
+
+  test('local notifications survive a watch that fails before sign-in', () async {
+    when(
+      () => notifications.watchNotifications(),
+    ).thenAnswer((_) => Stream.error(const CommunityException.unauthenticated('not signed in')));
+    when(
+      () => notifications.getNotifications(limit: any(named: 'limit')),
+    ).thenAnswer((_) async => Paged([notification('n-1')]));
+
+    final received = <SupportNotice>[];
+    final sub = repo.notices().listen(received.add);
+    await pumpEventQueue();
+
+    expect(received, isEmpty);
+    await sub.cancel();
+  });
 }
