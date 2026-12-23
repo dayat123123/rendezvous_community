@@ -25,6 +25,7 @@ import 'package:rendezvous_community/src/core/logging/community_logger.dart';
 import 'package:rendezvous_community/src/core/network/community_connectivity.dart';
 import 'package:rendezvous_community/src/core/network/realtime_gateway.dart';
 import 'package:rendezvous_community/src/core/network/social_remote_data_source.dart';
+import 'package:rendezvous_community/src/core/network/timeout_http_client.dart';
 import 'package:rendezvous_community/src/core/storage/image_disk_cache.dart';
 import 'package:rendezvous_community/src/core/storage/local_values.dart';
 import 'package:rendezvous_community/src/core/storage/offline_cache.dart';
@@ -349,7 +350,12 @@ class RendezvousCommunity
       ),
       tokenProvider: tokenProvider,
     );
-    final client = SupabaseClient(baseUrl, anonKey, accessToken: tokens.accessToken, httpClient: httpClient);
+    final client = SupabaseClient(
+      baseUrl,
+      anonKey,
+      accessToken: tokens.accessToken,
+      httpClient: TimeoutHttpClient(httpClient ?? http.Client()),
+    );
     final api = SupabaseSocialDataSource(
       client,
       tokens,

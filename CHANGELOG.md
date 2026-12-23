@@ -1,3 +1,7 @@
+## 2.15.2
+
+* **Permintaan ke server kini punya batas waktu.** Bila koneksi terbuka tetapi server tidak pernah menjawab (misalnya relay tunnel yang macet), membuat post, memuat feed, trending, chat, dan panggilan data lain sebelumnya menunggu tanpa batas sehingga tombol dan loading berputar terus. Kini permintaan REST/RPC gagal setelah 30 detik dan unggahan atau unduhan Storage setelah 90 detik, dengan `CommunityException` jenis `network`, sama seperti saat internet putus. Batas waktu ini juga dipasang di atas `httpClient` milik host. Realtime tidak berubah.
+
 ## 2.15.1
 
 * **Tidak ada lagi error `CommunityException(unauthenticated)` yang tidak tertangani saat host belum punya sesi sosial.** Badge Support Chat (`SupportUnreadCubit`) dan notifikasi lokal Support (`SupportRepository.notices`) kini mengabaikan error dari stream realtime, sama seperti daftar chat. Sebelumnya, bila token provider host belum mengembalikan token, `watchRoomActivity` dan `watchNotifications` gagal dengan `unauthenticated` dan error itu muncul sebagai Unhandled Exception di aplikasi. Jumlah belum dibaca tetap dimuat ulang seperti biasa saat sesi sudah ada.
